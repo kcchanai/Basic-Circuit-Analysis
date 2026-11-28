@@ -2,7 +2,15 @@
 
 **What you should be able to do.** Recover a physical branch current from mesh currents and trace the KVL path around a supermesh.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report)
+**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+
+## Bloom’s Taxonomy in this lab
+
+Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+
+- **Analyze** which way each clockwise mesh current passes through the shared resistor.
+- **Evaluate** your predicted branch current against the downward probe reading. Which signed difference accounts for it?
+- **Create** a clockwise route on your Part B schematic that a classmate could follow to check KVL around the outside of the center current source.
 
 ## Read first
 

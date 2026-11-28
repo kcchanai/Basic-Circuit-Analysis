@@ -2,7 +2,15 @@
 
 **What you should be able to do.** Use the same branch readings to check Ohm’s law, KCL, KVL and power.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report)
+**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+
+## Bloom’s Taxonomy in this lab
+
+Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+
+- **Analyze** the current split at A. Which arrow enters the node, and which two leave?
+- **Evaluate** your signs by checking the incoming-positive KCL sum at A and the signed voltage-drop sum around the clockwise loop. Does each sum equal zero within rounding?
+- **Create** a set of arrows and polarity marks on your schematic that lets a classmate reconstruct both checks.
 
 ## Read first
 

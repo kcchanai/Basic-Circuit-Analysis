@@ -2,7 +2,15 @@
 
 **What you should be able to do.** Predict the inductor state at both edges and use voltage and current signs to track energy delivery.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report)
+**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+
+## Bloom’s Taxonomy in this lab
+
+Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+
+- **Analyze** what happens to the common coil current and to each coil’s voltage when the source turns off.
+- **Evaluate** whether the coils absorb or deliver energy just after turn-off using your current arrow and measured voltage polarities.
+- **Create** a probe plan using A, M and ground. Choose the node order for each coil drop so you can compare their signed sum with the measured total.
 
 ## Read first
 

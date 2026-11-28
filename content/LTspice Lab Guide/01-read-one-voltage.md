@@ -2,7 +2,15 @@
 
 **What you should be able to do.** Identify both terminals of a signed voltage reading.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report)
+**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+
+## Bloom’s Taxonomy in this lab
+
+My goal as your instructor is to help you teach yourself the next circuit you meet. Today, start with a question you can settle with one measurement. Try it yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+
+- **Analyze** the reading V(p) by locating both the probe node and its reference.
+- **Evaluate** your predicted sign using the 3 V circuit. Which terminal is at the higher voltage?
+- **Create** a lead-placement plan that would reverse the sign with the same 3 V source. Which lead goes at P?
 
 ## Read first
 

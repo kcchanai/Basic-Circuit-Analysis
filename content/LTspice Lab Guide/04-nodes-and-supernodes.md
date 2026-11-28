@@ -2,7 +2,15 @@
 
 **What you should be able to do.** Write node equations for two unknowns, then combine a supernode current balance with a dependent-source constraint.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report)
+**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+
+## Bloom’s Taxonomy in this lab
+
+Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+
+- **Analyze** the supernode by tracing which branches cross its boundary and which branch stays inside.
+- **Evaluate** your A and B readings at both control settings. Do they satisfy the boundary-current balance and the controlled source’s voltage constraint?
+- **Create** a probe plan on your schematic. Mark the supernode boundary and label the two voltage measurements you would use to verify the gain.
 
 ## Read first
 

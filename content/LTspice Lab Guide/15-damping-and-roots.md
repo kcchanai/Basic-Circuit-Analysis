@@ -2,7 +2,15 @@
 
 **What you should be able to do.** Predict the damping class in each topology and recover frequency and decay rate from measured peaks.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report)
+**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+
+## Bloom’s Taxonomy in this lab
+
+Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+
+- **Analyze** how a change in resistance affects damping in the series and parallel circuits.
+- **Evaluate** your predicted damping classes against the three labeled inductor-current traces in Part B.
+- **Create** a settling criterion for the overlay. Choose a tolerance around the final current. Which trace enters that band first and stays inside for the rest of the plot?
 
 ## Read first
 

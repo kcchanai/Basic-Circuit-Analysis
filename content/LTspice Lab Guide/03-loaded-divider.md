@@ -2,7 +2,15 @@
 
 **What you should be able to do.** Use the connections to predict the midpoint voltage and both return currents.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report)
+**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+
+## Bloom’s Taxonomy in this lab
+
+Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+
+- **Analyze** what changes in the lower leg when the sensor is connected. Which resistors now share both nodes?
+- **Evaluate** which divider is more sensitive to its load using the fractional change in midpoint voltage.
+- **Create** a before-and-after table that lets a reader compare the two dividers fairly despite their different supply voltages.
 
 ## Read first
 

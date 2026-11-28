@@ -2,7 +2,15 @@
 
 **What you should be able to do.** Check whether an equivalent still predicts the output when the load changes.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report)
+**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+
+## Bloom’s Taxonomy in this lab
+
+Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+
+- **Analyze** what changes when the load goes from 4 kΩ to 1 kΩ.
+- **Evaluate** your 1 kΩ load-voltage prediction using V(t).
+- **Create** a one-probe check for the smaller load. Use your caption to tell a classmate where to probe and what change to look for.
 
 ## Read first
 

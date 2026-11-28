@@ -2,10 +2,36 @@
 
 Submit **one PDF for each lab**. Keep the LTspice schematic in your work folder so you can rerun it. In the report, show what you predicted, what your circuit did and which measurement supports your explanation. The **PDF lab report** section at the end of each handout lists that week’s evidence.
 
+## Teach yourself a new circuit
+
+When a circuit looks unfamiliar, start with one question you want to settle. **Remember** a relevant law, **understand** it by explaining it in your own words, and **apply** it to predict a sign or value. Aim for the three higher levels of Bloom’s revised taxonomy below. Return to a definition or a simpler circuit whenever that helps you move forward. [Krathwohl’s overview of Bloom’s revised taxonomy](https://doi.org/10.1207/s15430421tip4104_2)
+
+- **Analyze** how the pieces relate. Trace a current path or compare two runs while holding one condition fixed. Try asking a tutor, “Ask me one question at a time about how the branches at this node are connected. Wait while I trace them.”
+- **Evaluate** a claim against evidence. Decide what result would make you change your mind. “Here is my prediction and the current arrow I chose. Ask me which signed reading would test my prediction, then wait for my reasoning.”
+- **Create** a way to answer a question. Imagine a change, plan the comparison, then build a circuit or draw a figure that makes the result clear. “I want my capacitor to charge more slowly. My first idea is to change the resistor. Suggest another approach, then let me design a test for my timing goal.”
+
+You can ask yourself the same questions on paper. After a run, close the worked example and explain what you would expect if one component changed. That gives you a way to tell which part you can now do on your own. Use the weekly **PDF lab report** section to see which evidence to submit.
+
+## Choose how to write your report
+
+You are the engineer responsible for the report. You choose what to test, build and run the Part B circuit, select the evidence and approve the final explanation. Both writing options use the same criteria for the prediction, measurements and reasoning.
+
+**Write it yourself.** Type the report or write it by hand. For a handwritten report, scan or photograph your pages legibly, include the required LTspice screenshots and plots, and combine them into one PDF. Read one caption as if you were a classmate. Could you identify the probe, its reference and the reading that supports the claim? Revise whatever would leave your reader guessing.
+
+**Direct an AI assistant.** Take the role of a senior engineer briefing a junior colleague. You may have AI draft the entire report and produce successive revisions. You supply the engineering judgment at each stage.
+
+1. **Brief the assistant** with your question, design choices, predictions, labeled figure and readings. For example, “Draft a report for an ECE 211 classmate using the evidence I supplied. Distinguish my predictions, the readings I measured, and any recorded values from the handout. Mark a gap with ‘reading needed’ so I can fill it.”
+2. **Review the draft yourself** before asking AI to revise it. Pick a sentence or figure. Which claim can you verify? Where would a classmate need more detail, and what wording or label could confuse them? Write a specific revision instruction in your own words. If the passage is already clear, identify the detail worth keeping and why.
+3. **Direct the revision and check it.** Give AI your instructions and any missing evidence. Compare the revised numbers, units, signs, node labels and conclusion with your own LTspice results. Repeat where needed and approve the version you can explain.
+
+For the transient example later in this guide, you might write, “The draft calls 3.20 ms the time constant. My cursor shows clock time. Label the source edge at 1.00 ms and show the elapsed 2.20 ms in the caption.” Check that the next draft actually makes that correction.
+
+Use an existing interpretation sentence or figure caption to show a decision you made and the reading that supports it. If AI helped write the report, briefly identify its role there. In a one-page week, the caption is enough.
+
 ## Page format
 
 - Put **ECE 211, the lab number and title, your name and the date** at the top of page one. Start your work immediately below the heading. Add page numbers if the report runs to more than one page.
-- Use letter-size pages, about 1-inch margins and 11–12 pt body text. Aim for **2–3 pages for a regular lab**. Give a plot another page if that helps the reader see its traces and units.
+- Use letter-size pages with about 1-inch margins. Use 11–12 pt type or handwriting that is equally legible at normal PDF size. Aim for **2–3 pages for a regular lab**. Give a plot another page if that helps the reader see its traces and units.
 - Name the file using the two-digit lab number and your last name, as in `ECE211_Lab03_Lee.pdf`. Export your document to PDF, reopen it and check that the schematic, plot scales, signs and subscripts are legible at normal size.
 
 ## Standard report

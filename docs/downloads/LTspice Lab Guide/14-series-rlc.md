@@ -2,7 +2,15 @@
 
 **What you should be able to do.** Use initial conditions and signed loop drops to explain natural and step responses of a series RLC circuit.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report)
+**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+
+## Bloom’s Taxonomy in this lab
+
+Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+
+- **Analyze** where the energy initially stored in the capacitor can go during the first part of the response.
+- **Evaluate** the claim that zero capacitor voltage means zero loop current. What does your current trace show at the first voltage zero?
+- **Create** an annotation at that crossing that accounts for the energy still in the inductor and the energy already dissipated in the resistor.
 
 ## Read first
 

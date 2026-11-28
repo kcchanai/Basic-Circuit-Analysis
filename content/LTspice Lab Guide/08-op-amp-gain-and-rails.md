@@ -2,7 +2,15 @@
 
 **What you should be able to do.** Predict two signed gains and explain what happens to the input pins when the output saturates.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report)
+**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+
+## Bloom’s Taxonomy in this lab
+
+Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+
+- **Analyze** how the feedback path connects OUT to the inverting input N.
+- **Evaluate** the gain-of-three prediction at both Part B input settings. What do the two input-pin voltages tell you when the output reaches its rail?
+- **Create** two annotations on your sweep that show a reader where the gain prediction works and where clipping begins.
 
 ## Read first
 

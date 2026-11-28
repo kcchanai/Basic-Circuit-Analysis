@@ -2,7 +2,15 @@
 
 **What you should be able to do.** Identify the circuit and source history for each recorded response and verify one final value.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report)
+**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+
+## Bloom’s Taxonomy in this lab
+
+Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+
+- **Analyze** the connections and source history in one of the four cases.
+- **Evaluate** your Part B final-voltage prediction against V(A) at 100 ms.
+- **Create** a one-sentence rule for predicting the endpoint of a DC-driven series RLC loop. Use your Part B caption to show how the rule applies.
 
 ## Read first
 

@@ -2,7 +2,15 @@
 
 **What you should be able to do.** Predict how each input contributes to a weighted sum and to a difference.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report)
+**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+
+## Bloom’s Taxonomy in this lab
+
+Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+
+- **Analyze** what happens to the input difference when you raise both source voltages equally.
+- **Evaluate** your explanation against the readings at P and OUT across the two runs. Which voltage moves, and why?
+- **Create** a third input pair on paper that would change P while keeping OUT at the same value. Choose values that keep the amplifier in its linear range.
 
 ## Read first
 

@@ -2,7 +2,15 @@
 
 **What you should be able to do.** Predict the capacitor state at both source changes, measure a time constant on each edge and check charge transfer.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report)
+**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+
+## Bloom’s Taxonomy in this lab
+
+Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+
+- **Analyze** the two pulse edges by comparing the sign of capacitor current with the slope of capacitor voltage.
+- **Evaluate** a reported time constant by identifying the source-edge time and the cursor time. Which elapsed interval should agree with RC?
+- **Create** a timing test for a voltage threshold you choose on the rising trace. Specify two cursor positions so a classmate can reproduce the delay.
 
 ## Read first
 

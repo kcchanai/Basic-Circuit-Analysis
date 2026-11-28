@@ -2,9 +2,11 @@
 
 Kapiʻolani Community College · ECE 211 Circuit Analysis
 
+**A note from your instructor.** My role is to help you learn how to teach yourself. I want you to be able to face a circuit we never covered, ask a useful question and decide what measurement would settle it. Each lab opens with three prompts from Bloom’s revised taxonomy. Use them to **analyze** how the circuit works, **evaluate** a claim against evidence and **create** a test or explanation of your own. If you get stuck, bring me your prediction and the reading that surprised you. [How to practice on your own or with an AI tutor](pdf-lab-report-guide.md#teach-yourself-a-new-circuit)
+
 Each week pairs a supplied LTspice schematic with a circuit you draw yourself. Read the linked chapter sections first. In **Part A**, make a prediction and investigate the starter. In **Part B**, choose **File → New Schematic**, wire the related circuit from the drawing, and check your prediction with a measurement. Each handout’s **PDF lab report** section lists the readings, figures and explanation to include.
 
-**Submit one PDF each week.** Insert a labeled screenshot of your Part B LTspice schematic into the report and keep the editable circuit in your work folder. The guide includes a table you can copy and two illustrated examples. [PDF lab report format and examples](pdf-lab-report-guide.md)
+**Submit one PDF each week.** You may write by hand, type, or direct AI through a first draft and revisions. In each case, insert a labeled screenshot of your Part B LTspice schematic, check the final explanation against your own readings and keep the editable circuit in your work folder. [Writing options, PDF format and illustrated examples](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 **Weeks 1, 7, 12, and 16 use a one-page report.** Week 1 gives you time to get LTspice running, even if you register after classes begin. In Weeks 7 and 12, a short review lab leaves time to study for each midterm. Week 16 follows the same pattern for the final exam.
 

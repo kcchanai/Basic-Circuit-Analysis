@@ -2,7 +2,15 @@
 
 **What you should be able to do.** Use initial conditions and a node-current balance to explain natural and step responses of a parallel RLC circuit.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report)
+**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+
+## Bloom’s Taxonomy in this lab
+
+Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+
+- **Analyze** how the source current divides among the three branches at the voltage peak.
+- **Evaluate** the incoming-positive KCL sum using currents sampled at that same instant.
+- **Create** a way to mark the peak on the aligned plots so a reader can see how the voltage slope explains the capacitor-current reading.
 
 ## Read first
 

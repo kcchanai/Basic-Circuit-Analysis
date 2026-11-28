@@ -2,7 +2,15 @@
 
 **What you should be able to do.** Locate the start of clipping and measure one first-order time constant.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report)
+**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+
+## Bloom’s Taxonomy in this lab
+
+Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+
+- **Analyze** where the output begins to clip on the amplifier sweep.
+- **Evaluate** your Part B timing prediction against the elapsed time to reach 0.632 V.
+- **Create** a one-cursor timing check a classmate could repeat from your caption. Name its starting event and the voltage threshold.
 
 ## Read first
 

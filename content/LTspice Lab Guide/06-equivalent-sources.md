@@ -2,7 +2,15 @@
 
 **What you should be able to do.** Transform a source pair, measure an active port and use two equivalent models to predict a load reading.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report)
+**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+
+## Bloom’s Taxonomy in this lab
+
+Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+
+- **Analyze** which voltages and currents an external load can reveal about the network at its terminals.
+- **Evaluate** your Thévenin and Norton models by comparing their load readings with the original circuit’s prediction.
+- **Create** a second load test on paper. Choose a load other than 6 kΩ and predict a reading that could expose a model that only happened to match at 6 kΩ.
 
 ## Read first
 
