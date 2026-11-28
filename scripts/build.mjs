@@ -118,6 +118,9 @@ const md = new MarkdownIt({
 const renderMath = (display) => (tokens, idx) => {
   const markup = katex.renderToString(tokens[idx].content, {
     displayMode: display,
+    // Several displays use a double quad to separate independent equations.
+    // Keep that space on one line and allow a break there on narrow screens.
+    macros: display ? { "\\qquad": "\\allowbreak\\hskip2em\\relax" } : {},
     output: "htmlAndMathml",
     throwOnError: true,
     strict: "ignore",
@@ -130,7 +133,47 @@ const renderMath = (display) => (tokens, idx) => {
 md.renderer.rules.math_inline = renderMath(false);
 md.renderer.rules.math_block = renderMath(true);
 md.renderer.rules.math_inline_double = renderMath(true);
-md.renderer.rules.table_open = () => '<div class="table-scroll"><table>\n';
+md.renderer.rules.table_open = (tokens, idx, options, env) => {
+  // Wide tables with few rows can turn on their side. Longer ones repeat
+  // their column headings alongside the values when the reader is narrow.
+  const headers = [];
+  let rows = 0;
+  for (let i = idx + 1; tokens[i].type !== "table_close"; i++) {
+    if (tokens[i].type === "th_open") headers.push(tokens[i + 1]);
+    if (tokens[i].type === "tr_open") rows++;
+  }
+  env.cellHeadings = [];
+  let attributes = "";
+  if (headers.length >= 3) {
+    if (rows <= 3) {
+      attributes = ` class="comparison-table" style="--columns: ${headers.length}"`;
+    } else {
+      attributes = ' class="record-table"';
+      for (const header of headers) header.type = "record_heading";
+    }
+  }
+  return `<div class="table-scroll"><table${attributes}>\n`;
+};
+md.renderer.rules.record_heading = (tokens, idx, options, env, renderer) => {
+  const heading = renderer.renderInline(tokens[idx].children, options, env);
+  env.cellHeadings.push(heading);
+  return heading;
+};
+md.renderer.rules.tr_open = (tokens, idx, options, env, renderer) => {
+  env.tableColumn = 0;
+  return renderer.renderToken(tokens, idx, options);
+};
+md.renderer.rules.th_open = (tokens, idx, options, env, renderer) => {
+  tokens[idx].attrSet("scope", "col");
+  return renderer.renderToken(tokens, idx, options);
+};
+md.renderer.rules.td_open = (tokens, idx, options, env, renderer) => {
+  const heading = env.cellHeadings[env.tableColumn++];
+  const open = renderer.renderToken(tokens, idx, options);
+  return heading
+    ? open + `<span class="cell-heading" aria-hidden="true" inert>${heading}</span>`
+    : open;
+};
 md.renderer.rules.table_close = () => "</table></div>\n";
 const plain = (tokens = []) =>
   tokens
