@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 12 · Exam 2 review — read two familiar plots · ECE 211</title><meta name="description" content="Exam 2 review — read two familiar plots · ECE 211 Circuit Analysis course materials.">
+<link rel="stylesheet" href="../assets/katex/katex.min.css"><link rel="stylesheet" href="../assets/course.css">
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">Ω</span><span>Circuit Analysis</span></a>
+<nav class="primary-nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="../textbook/index.html">Textbook</a><a href="index.html" aria-current="location">Weekly labs</a><a href="report-guide.html">Report guide</a></nav></div></header>
+<main id="main" tabindex="-1"><div class="wrap read-head"><div class="crumb"><a href="index.html">Weekly labs</a><span aria-hidden="true">/</span><span>Week 12</span></div>
+  <h1 id="week-12--exam-2-review--read-two-familiar-plots">Exam 2 review — read two familiar plots</h1>
+  <div class="read-meta"><span>Op amps and first-order circuits</span><span>One-page report</span><a href="../downloads/LTspice%20Lab%20Guide/12-op-amp-rc-review.md" download="12-op-amp-rc-review.md">Download Markdown</a></div></div>
+  <div class="wrap reader-layout"><aside class="reader-rail">
+  <div class="desktop-contents"><p class="rail-title">On this page</p><nav aria-label="On this page"><a class="depth-2" href="#read-first">Read first</a><a class="depth-2" href="#starter-files">Starter files</a><a class="depth-2" href="#part-a--investigate-the-starter">Part A · Investigate the starter</a><a class="depth-2" href="#part-b--read-one-time-constant-on-your-own-rc">Part B · Read one time constant on your own RC</a><a class="depth-2" href="#pdf-lab-report">PDF lab report</a></nav></div>
+  <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page"><a class="depth-2" href="#read-first">Read first</a><a class="depth-2" href="#starter-files">Starter files</a><a class="depth-2" href="#part-a--investigate-the-starter">Part A · Investigate the starter</a><a class="depth-2" href="#part-b--read-one-time-constant-on-your-own-rc">Part B · Read one time constant on your own RC</a><a class="depth-2" href="#pdf-lab-report">PDF lab report</a></nav></details>
+  </aside><div class="read-column"><article class="prose"><p><strong>What you should be able to do.</strong> Locate the start of clipping and measure one first-order time constant.</p>
+<p><strong>Deliverable</strong> · <a href="#pdf-lab-report">PDF lab report and required evidence</a></p>
+<h2 id="read-first">Read first</h2>
+<ul>
+<li>Chapter 5 · <a href="../textbook/05-operational-amplifiers.html#output-saturation-and-clipping">Output saturation and clipping</a>.</li>
+<li>Chapter 7 · <a href="../textbook/07-first-order-transients.html#measure-the-time-constant-on-the-voltage-trace">Measure the time constant on the voltage trace</a>.</li>
+</ul>
+<h2 id="starter-files">Starter files</h2>
+<ul>
+<li><a href="../downloads/LTspice%20Lab%20Guide/starters/08-gain-and-rails.asc" download="08-gain-and-rails.asc">08-gain-and-rails.asc</a> · <a href="../downloads/LTspice%20Lab%20Guide/starters/08-gain-and-rails.plt" download="08-gain-and-rails.plt">saved traces</a></li>
+<li><a href="../downloads/LTspice%20Lab%20Guide/starters/10-capacitor-pulse.asc" download="10-capacitor-pulse.asc">10-capacitor-pulse.asc</a> · <a href="../downloads/LTspice%20Lab%20Guide/starters/10-capacitor-pulse.plt" download="10-capacitor-pulse.plt">saved traces</a></li>
+</ul>
+<p>Keep each saved-trace file beside its matching schematic. Open the <strong>.asc</strong> file in LTspice and select <strong>Simulate → Run</strong>. Click a trace name to attach a reading cursor.</p>
+<h2 id="part-a--investigate-the-starter">Part A · Investigate the starter</h2>
+<p><strong>Allow 10–15 minutes for both parts before Exam 2.</strong></p>
+<p><a class="figure-open" href="../media/6c8c78b939237ede0e986e.png" title="Open full-size figure"><img src="../media/6c8c78b939237ede0e986e.png" alt="Two recorded LTspice plots. The inverting output descends from zero until it levels at the negative rail. The RC trace begins at 0.60 V and rises toward 3 V after the 1 ms edge. Sample readings follow the image in the text." width="1258" height="1173" loading="lazy" decoding="async"></a></p>
+<p><em>The upper horizontal axis is input voltage. The lower one is simulation time. Read from the switch time when measuring the RC interval.</em></p>
+<p>Read the two recorded starter plots. On the amplifier trace mark the positive input where the output first reaches its negative rail. On the capacitor trace mark 63.2% of the rise from 0.60 to 3.00 V. Subtract the 1 ms switching time to find <span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span></span>. Open either linked starter and check one of your marks with a cursor.</p>
+<p><strong>Text readings from the same plots.</strong> At inputs +1.20, +1.25 and +1.30 V, the amplifier gives about −4.80, −5.00 and −5.00 V. At simulation times 21, 31 and 41 ms, the capacitor reads about 1.77, 2.12 and 2.37 V.</p>
+<h2 id="part-b--read-one-time-constant-on-your-own-rc">Part B · Read one time constant on your own RC</h2>
+<p>Choose <strong>File → New Schematic</strong> and save the blank sheet as <strong>w12-build.asc</strong> in your own work folder.</p>
+<p><a class="figure-open" href="../media/0b33b91134d7f7e5276a2b.png" title="Open full-size figure"><img src="../media/0b33b91134d7f7e5276a2b.png" alt="A 0-to-1 V step drives a 1 kΩ resistor and 1 µF capacitor. Probe A at the top of the grounded capacitor." width="1653" height="744" loading="lazy" decoding="async"></a></p>
+<p><em>The pulse stays high over the entire 5 ms plot. One cursor on A is enough.</em></p>
+<ol>
+<li>Wire a grounded source <strong>V1</strong>, <strong>1k</strong> series resistor and <strong>1u</strong> capacitor in a loop. Label the capacitor’s top terminal <strong>A</strong> and ground its bottom terminal. Set V1 to <code>PULSE(0 1 0 1u 1u 10m 20m)</code>. Place <code>.tran 0 5m 0 5u</code>.</li>
+<li>Predict <span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">RC</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></span>. Run, click A, and use one cursor to find when <strong>V(A)</strong> reaches about 0.632 V. The 1 V step starts at the start of the run.</li>
+</ol>
+<h2 id="pdf-lab-report">PDF lab report</h2>
+<p>Submit <strong>one PDF</strong> named <code>ECE211_Lab12_Lastname.pdf</code>, replacing <code>Lastname</code> with your last name. Use the <a href="report-guide.html#one-page-report">one-page report format</a> to keep this op amp and RC review brief and leave time to study for Exam 2.</p>
+<ul>
+<li><strong>Part A.</strong> Give the amplifier input voltage at clipping and its signed rail voltage. Give the starter RC time constant measured from the 1 ms edge. Mark which reading you checked in LTspice.</li>
+<li><strong>Part B.</strong> Insert a screenshot of your own RC circuit with A labeled. Use the caption to give the predicted <span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">RC</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></span> and the measured time to reach 0.632 V.</li>
+</ul>
+<p><a href="semester-outline.html">Return to the semester outline</a></p>
+</article>
+<section class="related"><div class="section-top"><h2>Assigned chapters</h2><a href="../textbook/index.html">All chapters</a></div><div><a href="../textbook/05-operational-amplifiers.html">Chapter 5 · Predicting what an operational amplifier will do</a><a href="../textbook/07-first-order-transients.html">Chapter 7 · Following a circuit through a switch</a></div></section>
+<nav class="pager" aria-label="Reading order"><a href="11-rl-switching.html"><small>Previous · Week 11</small><span>Where does the coil’s energy go when the drive turns off?</span></a><a href="13-parallel-rlc.html"><small>Next · Week 13</small><span>Why can a sustained current step produce a voltage pulse?</span></a></nav>
+  </div></div></main>
+<footer><div class="wrap foot-inner"><span><b>ECE 211</b> · Kapiʻolani Community College</span><span>Course materials · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></div></footer></body></html>

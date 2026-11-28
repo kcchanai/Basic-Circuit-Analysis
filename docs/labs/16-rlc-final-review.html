@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 16 · Final review — identify four familiar RLC cases · ECE 211</title><meta name="description" content="Final review — identify four familiar RLC cases · ECE 211 Circuit Analysis course materials.">
+<link rel="stylesheet" href="../assets/katex/katex.min.css"><link rel="stylesheet" href="../assets/course.css">
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">Ω</span><span>Circuit Analysis</span></a>
+<nav class="primary-nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="../textbook/index.html">Textbook</a><a href="index.html" aria-current="location">Weekly labs</a><a href="report-guide.html">Report guide</a></nav></div></header>
+<main id="main" tabindex="-1"><div class="wrap read-head"><div class="crumb"><a href="index.html">Weekly labs</a><span aria-hidden="true">/</span><span>Week 16</span></div>
+  <h1 id="week-16--final-review--identify-four-familiar-rlc-cases">Final review — identify four familiar RLC cases</h1>
+  <div class="read-meta"><span>Second-order RLC circuits</span><span>One-page report</span><a href="../downloads/LTspice%20Lab%20Guide/16-rlc-final-review.md" download="16-rlc-final-review.md">Download Markdown</a></div></div>
+  <div class="wrap reader-layout"><aside class="reader-rail">
+  <div class="desktop-contents"><p class="rail-title">On this page</p><nav aria-label="On this page"><a class="depth-2" href="#read-first">Read first</a><a class="depth-2" href="#starter-files">Starter files</a><a class="depth-2" href="#part-a--investigate-the-starter">Part A · Investigate the starter</a><a class="depth-2" href="#part-b--check-the-final-voltage-of-a-series-rlc">Part B · Check the final voltage of a series RLC</a><a class="depth-2" href="#pdf-lab-report">PDF lab report</a></nav></div>
+  <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page"><a class="depth-2" href="#read-first">Read first</a><a class="depth-2" href="#starter-files">Starter files</a><a class="depth-2" href="#part-a--investigate-the-starter">Part A · Investigate the starter</a><a class="depth-2" href="#part-b--check-the-final-voltage-of-a-series-rlc">Part B · Check the final voltage of a series RLC</a><a class="depth-2" href="#pdf-lab-report">PDF lab report</a></nav></details>
+  </aside><div class="read-column"><article class="prose"><p><strong>What you should be able to do.</strong> Identify the circuit and source history for each recorded response and verify one final value.</p>
+<p><strong>Deliverable</strong> · <a href="#pdf-lab-report">PDF lab report and required evidence</a></p>
+<h2 id="read-first">Read first</h2>
+<ul>
+<li>Chapter 8 · <a href="../textbook/08-second-order-transients.html#compare-the-four-worked-responses">Compare the four worked responses</a>.</li>
+</ul>
+<h2 id="starter-files">Starter files</h2>
+<p>Choose one driven case for Part A. <a href="../downloads/LTspice%20Lab%20Guide/starters/13b-parallel-drive.asc" download="13b-parallel-drive.asc">Case B schematic</a> · <a href="../downloads/LTspice%20Lab%20Guide/starters/13b-parallel-drive.plt" download="13b-parallel-drive.plt">Case B saved traces</a> · <a href="../downloads/LTspice%20Lab%20Guide/starters/14b-series-drive.asc" download="14b-series-drive.asc">Case C schematic</a> · <a href="../downloads/LTspice%20Lab%20Guide/starters/14b-series-drive.plt" download="14b-series-drive.plt">Case C saved traces</a></p>
+<h2 id="part-a--investigate-the-starter">Part A · Investigate the starter</h2>
+<p><strong>Allow about 15 minutes for both parts before the final.</strong></p>
+<p><a class="figure-open" href="../media/42b76c51294d003de79a0e.png" title="Open full-size figure"><img src="../media/42b76c51294d003de79a0e.png" alt="Four schematics and their recorded LTspice responses. A shows a charged loop and decaying capacitor voltage. B shows a current step into three branches and inductor current approaching 20 mA. C shows a driven loop and capacitor voltage approaching 5 V. D shows a charged three-branch network whose voltage passes through zero and decays. The source histories and late values are given in the text." width="1428" height="1326" loading="lazy" decoding="async"></a></p>
+<p><em>Read the circuit connections and the source history alongside each trace. The vertical scales and measured quantities differ across the four cases.</em></p>
+<p>Match the four plots to <strong>parallel natural</strong>, <strong>parallel step</strong>, <strong>series natural</strong> and <strong>series step</strong>. Use the connections and starting conditions in the table.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Source history and initial state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>R, L and C lie in one closed path. C starts at +4 V and the loop is released with zero drive.</td>
+</tr>
+<tr>
+<td>B</td>
+<td>The three branches share A and 0. Both states start at zero and a current source steps to +20 mA into A.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>All three elements lie in one path. Both states start at zero and the source steps to +5 V.</td>
+</tr>
+<tr>
+<td>D</td>
+<td>The three branches share A and 0. C starts at +2 V and the source branch is open after release.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Open either case B or case C from the starter links above. Predict the final inductor current in B or capacitor voltage in C. Run once and verify it near the right edge of the selected trace. The recorded late readings in the figure are about 0 V, +20 mA, +5 V and 0 V for A through D.</p>
+<p>The release cases are available for reference. <a href="../downloads/LTspice%20Lab%20Guide/starters/14a-series-release.asc" download="14a-series-release.asc">Case A schematic</a> · <a href="../downloads/LTspice%20Lab%20Guide/starters/14a-series-release.plt" download="14a-series-release.plt">Case A saved traces</a> · <a href="../downloads/LTspice%20Lab%20Guide/starters/13a-parallel-release.asc" download="13a-parallel-release.asc">Case D schematic</a> · <a href="../downloads/LTspice%20Lab%20Guide/starters/13a-parallel-release.plt" download="13a-parallel-release.plt">Case D saved traces</a></p>
+<h2 id="part-b--check-the-final-voltage-of-a-series-rlc">Part B · Check the final voltage of a series RLC</h2>
+<p>Choose <strong>File → New Schematic</strong> and save the blank sheet as <strong>w16-build.asc</strong> in your own work folder.</p>
+<p><a class="figure-open" href="../media/689d2a67f48140afc64b9d.png" title="Open full-size figure"><img src="../media/689d2a67f48140afc64b9d.png" alt="A 0-to-2 V source energizes a series path through 200 Ω, 1 H and 100 µF. A labels the top of the grounded capacitor." width="1653" height="774" loading="lazy" decoding="async"></a></p>
+<p><em>The voltage at A is the capacitor drop. Follow the grounded return to verify that every component lies in one path.</em></p>
+<ol>
+<li>Wire one series loop in order from V1 positive through <strong>200 Ω</strong>, then <strong>1 H</strong> (set series resistance to <strong>0</strong>), then <strong>100u</strong> to ground. Ground the source’s negative terminal. Label the capacitor’s top terminal <strong>A</strong>. Set V1 to <code>PULSE(0 2 0 1u 1u 200m 400m)</code>. Place <code>.tran 0 100m 0 50u</code>.</li>
+<li>Classify the response from <span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>R</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mi>L</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\alpha=R/(2L)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord">/</span><span class="mopen">(</span><span class="mord">2</span><span class="mord mathnormal">L</span><span class="mclose">)</span></span></span></span></span> and <span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><msqrt><mrow><mi>L</mi><mi>C</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\omega_0=1/\sqrt{LC}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1767em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9267em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathnormal">L</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span><span style="top:-2.8867em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1133em;"><span></span></span></span></span></span></span></span></span></span>. Predict the final capacitor voltage. Run, click A, and read <strong>V(A)</strong> at 100 ms. Give one circuit reason for the final value.</li>
+</ol>
+<h2 id="pdf-lab-report">PDF lab report</h2>
+<p>Submit <strong>one PDF</strong> named <code>ECE211_Lab16_Lastname.pdf</code>, replacing <code>Lastname</code> with your last name. Use the <a href="report-guide.html#one-page-report">one-page report format</a> for this brief RLC review so you have time to prepare for the final exam.</p>
+<ul>
+<li><strong>Part A.</strong> Label cases A–D. For the one case you ran, identify the quantity and give its predicted and measured endpoint with units.</li>
+<li><strong>Part B.</strong> Insert a screenshot of your own series loop with A labeled. In its caption give the damping class, the predicted final capacitor voltage and your reading at 100 ms. Give one circuit reason for the final voltage.</li>
+</ul>
+<p><a href="semester-outline.html">Return to the semester outline</a></p>
+</article>
+<section class="related"><div class="section-top"><h2>Assigned chapters</h2><a href="../textbook/index.html">All chapters</a></div><div><a href="../textbook/08-second-order-transients.html">Chapter 8 · Reading the transient response of an RLC circuit</a></div></section>
+<nav class="pager" aria-label="Reading order"><a href="15-damping-and-roots.html"><small>Previous · Week 15</small><span>Does adding resistance always suppress ringing?</span></a></nav>
+  </div></div></main>
+<footer><div class="wrap foot-inner"><span><b>ECE 211</b> · Kapiʻolani Community College</span><span>Course materials · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></div></footer></body></html>

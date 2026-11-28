@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.asc -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.plt -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.png binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
