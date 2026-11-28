@@ -14,6 +14,17 @@ My goal is for you to work at the **three highest levels**. Use the prompts belo
 
 You can ask yourself the same questions on paper. After a run, close the worked example and explain what you would expect if one component changed. That gives you a way to tell which part you can now do on your own. Use the weekly **PDF lab report** section to see which evidence to submit.
 
+### Text version of Bloom’s taxonomy pyramid
+
+Read from the broad base to the pointed apex. The bracket groups **Analyze**, **Evaluate**, and **Create**, the three highest levels of cognitive complexity.
+
+- **Remember** (*recall, recognize, list*) — Bring facts or definitions to mind.
+- **Understand** (*explain, interpret, summarize*) — Put an idea into your own words.
+- **Apply** (*use, demonstrate, solve*) — Use what you know to solve a problem.
+- **Analyze** (*compare, distinguish, relate*) — Break an idea into parts and find connections.
+- **Evaluate** (*check, judge, justify*) — Use criteria and evidence to judge a claim.
+- **Create** (*imagine, design, plan*) — Combine ideas to make something new.
+
 ## Choose how to write your report
 
 You are the engineer responsible for the report. You choose what to test, build and run the Part B circuit, select the evidence and approve the final explanation. Both writing options use the same criteria for the prediction, measurements and reasoning.

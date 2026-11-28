@@ -623,22 +623,15 @@ main:has(> .reader-layout) {
   line-height: 1.53;
 }
 .prose #blooms-taxonomy-in-this-lab + p + p:has(> .figure-open) {
-  width: min(100%, 22rem);
-  margin: 0 auto 1rem;
+  width: min(100%, 42rem);
+  margin: 0 auto 0.4rem;
 
   & > .figure-open {
     margin: 0;
   }
 
-  @container (min-width: 40rem) {
-    float: right;
-    width: 38%;
-    max-width: 21rem;
-    margin: 0 0 1rem 1.4rem;
-
-    & + ul + h2 {
-      clear: both;
-    }
+  & + p {
+    text-align: center;
   }
 }
 .prose .katex {
