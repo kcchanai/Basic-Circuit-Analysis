@@ -6,7 +6,7 @@
 
 ## Bloom’s Taxonomy in this lab
 
-My goal is for you to work at the **three highest levels of Bloom’s revised taxonomy** by analyzing how a circuit works, evaluating a claim against your measurements, and creating a test or explanation of your own. To teach yourself the next circuit you meet, start with a question you can settle with one measurement. Try it yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+Bloom’s revised taxonomy is a framework for organizing educational goals and learning objectives by **cognitive complexity**, from recalling a circuit law to designing an experiment. My goal is for you to work at the **three highest levels**. You’ll analyze how a circuit works, evaluate a claim against your measurements, and create a test or explanation of your own. To teach yourself the next circuit you meet, start with a question you can settle with one measurement. Try it yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
 
 ![Bloom’s revised taxonomy, from the bottom step to the top: Remember, Understand, Apply, Analyze, Evaluate, Create. A bracket groups the top three as the goal for these labs.][blooms-taxonomy-figure]
 

@@ -2,7 +2,9 @@
 
 Kapiʻolani Community College · ECE 211 Circuit Analysis
 
-**A note from your instructor.** My role is to help you learn how to teach yourself. I want you to be able to face a circuit we never covered, ask a useful question and decide what measurement would settle it. My goal is for you to work at the **three highest levels of Bloom’s revised taxonomy**. Each lab opens with three prompts to help you **analyze** how the circuit works, **evaluate** a claim against evidence, and **create** a test or explanation of your own. If you get stuck, bring me your prediction and the reading that surprised you. [How to practice on your own or with an AI tutor](pdf-lab-report-guide.md#teach-yourself-a-new-circuit)
+**A note from your instructor.** My role is to help you learn how to teach yourself. I want you to be able to face a circuit we never covered, ask a useful question and decide what measurement would settle it.
+
+Bloom’s revised taxonomy is a framework for organizing educational goals and learning objectives by **cognitive complexity**, from recalling a circuit law to designing an experiment. My goal is for you to work at the **three highest levels**. Each lab opens with three prompts to help you **analyze** how the circuit works, **evaluate** a claim against evidence, and **create** a test or explanation of your own. If you get stuck, bring me your prediction and the reading that surprised you. [How to practice on your own or with an AI tutor](pdf-lab-report-guide.md#teach-yourself-a-new-circuit)
 
 Each week pairs a supplied LTspice schematic with a circuit you draw yourself. Read the linked chapter sections first. In **Part A**, make a prediction and investigate the starter. In **Part B**, choose **File → New Schematic**, wire the related circuit from the drawing, and check your prediction with a measurement. Each handout’s **PDF lab report** section lists the readings, figures and explanation to include.
 

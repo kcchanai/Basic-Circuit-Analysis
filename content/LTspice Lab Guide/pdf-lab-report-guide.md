@@ -4,7 +4,9 @@ Submit **one PDF for each lab**. Keep the LTspice schematic in your work folder 
 
 ## Teach yourself a new circuit
 
-When a circuit looks unfamiliar, start with one question you want to settle. **Remember** a relevant law, **understand** it by explaining it in your own words, and **apply** it to predict a sign or value. My goal is for you to work at the **three highest levels of Bloom’s revised taxonomy**. Use the prompts below to analyze, evaluate, and create when you meet a new circuit. Return to a definition or a simpler circuit whenever that helps you move forward. [Krathwohl’s overview of Bloom’s revised taxonomy](https://doi.org/10.1207/s15430421tip4104_2)
+Bloom’s revised taxonomy is a framework for organizing educational goals and learning objectives by **cognitive complexity**. When a circuit looks unfamiliar, start with one question you want to settle. **Remember** a relevant law, **understand** it by explaining it in your own words, and **apply** it to predict a sign or value.
+
+My goal is for you to work at the **three highest levels**. Use the prompts below to analyze how a circuit works, evaluate a claim against your measurements, and create a test of your own. Return to a definition or a simpler circuit whenever that helps you move forward. [Krathwohl’s overview of Bloom’s revised taxonomy](https://doi.org/10.1207/s15430421tip4104_2)
 
 - **Analyze** how the pieces relate. Trace a current path or compare two runs while holding one condition fixed. Try asking a tutor, “Ask me one question at a time about how the branches at this node are connected. Wait while I trace them.”
 - **Evaluate** a claim against evidence. Decide what result would make you change your mind. “Here is my prediction and the current arrow I chose. Ask me which signed reading would test my prediction, then wait for my reasoning.”
