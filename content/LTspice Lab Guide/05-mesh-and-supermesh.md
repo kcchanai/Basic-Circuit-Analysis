@@ -2,6 +2,8 @@
 
 **What you should be able to do.** Recover a physical branch current from mesh currents and trace the KVL path around a supermesh.
 
+**Hawaiʻi school monitoring station.** Two parts of the station share one branch. A technician can probe that branch only once. Use your two mesh currents to predict the value and direction that a probe there would report.
+
 **Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
@@ -52,7 +54,7 @@ Choose **File → New Schematic** and save the blank sheet as **w05-build.asc** 
 Submit **one PDF** named `ECE211_Lab05_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
 
 - **Part A.** Report the signed current down the shared resistor. Show how the difference of the two clockwise mesh currents accounts for that reading.
-- **Part B.** Insert a screenshot of your own two-window circuit. Mark the two clockwise mesh arrows and the downward center-source arrow. Give predicted and measured $I_1$ and $I_2$, the positive-drop outer KVL sum equal to zero and the measured difference $I_1-I_2$ with its direction.
+- **Part B.** Insert a screenshot of your own two-window circuit. Mark the two clockwise mesh arrows and the downward center-source arrow. Give predicted and measured $I_1$ and $I_2$, the positive-drop outer KVL sum equal to zero and the measured difference $I_1-I_2$ with the direction a technician should mark on the shared branch.
 
 [Return to the semester outline](00-semester-outline.md)
 

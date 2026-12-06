@@ -7,7 +7,7 @@ import texmath from "markdown-it-texmath";
 import katex from "katex";
 import GithubSlugger from "github-slugger";
 import { directory, esc, home, reader, relative } from "../site/layout.mjs";
-import { quickTopics } from "../site/course.mjs";
+import { quickTopics, unitOf } from "../site/course.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = path.join(root, "docs");
@@ -234,6 +234,7 @@ for (const item of pages.values()) {
   const env = { item };
   const tokens = md.parse(storeImages(item), env);
   let readingSection = false;
+  let hasExternalReading = false;
   const assigned = new Set();
   for (let i = 0; i < tokens.length; i++) {
     const t = tokens[i];
@@ -249,14 +250,19 @@ for (const item of pages.values()) {
       if (child.type !== "link_open") continue;
       const original = decodeURIComponent(child.attrGet("href"));
       const reading = original.match(/^\.\.\/Open Textbook\/(\d\d)-/);
+      if (readingSection && original.startsWith("https://"))
+        hasExternalReading = true;
       if (item.kind === "lab" && readingSection && reading)
         assigned.add(Number(reading[1]));
       rewriteLink(child, item);
     }
   }
   item.readChapters = [...assigned].sort((a, b) => a - b);
-  if (item.kind === "lab" && !item.readChapters.length)
-    throw new Error("No assigned chapters in " + item.key);
+  if (item.kind === "lab") {
+    const needsChapter = unitOf(item).chapters.length > 0;
+    if (needsChapter ? !item.readChapters.length : !hasExternalReading)
+      throw new Error("Missing assigned reading in " + item.key);
+  }
   if (tokens[0]?.tag !== "h1" || tokens[2]?.type !== "heading_close")
     throw new Error("Expected a top-level title in " + item.key);
   item.body = md.renderer.render(tokens.slice(3), md.options, env);
@@ -288,6 +294,11 @@ for (const item of pages.values())
 put("index.html", home(chapters));
 put("textbook/index.html", directory("chapter", chapters));
 put("labs/index.html", directory("lab", labs));
+
+// Keep existing Week 16 bookmarks pointed at the current lab.
+const formerReview = "labs/16-rlc-final-review.html";
+const finalLab = relative(formerReview, labs.find((item) => item.number === 16).route);
+put(formerReview, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Week 16 · Aladdin</title><meta http-equiv="refresh" content="0;url=${esc(finalLab)}"><p><a href="${esc(finalLab)}">Open the Week 16 Aladdin lab</a></p></html>`);
 
 copy(path.join(root, "site/course.css"), "assets/course.css");
 copy(path.join(root, "site/assets/series-step.png"), "assets/series-step.png");

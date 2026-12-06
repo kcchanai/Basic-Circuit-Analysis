@@ -2,6 +2,8 @@
 
 **What you should be able to do.** Predict the inductor state at both edges and use voltage and current signs to track energy delivery.
 
+**Hawaiʻi school monitoring station.** The station switches off a branch containing coils. The drive voltage can fall while current still flows. Follow the voltage and current signs at turn-off to tell the school team where the energy stored during the on interval goes.
+
 **Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
@@ -54,7 +56,7 @@ Choose **File → New Schematic** and save the blank sheet as **w11-build.asc** 
 Submit **one PDF** named `ECE211_Lab11_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
 
 - **Part A.** Show the signed coil voltage and current immediately after turn-off. Use them to calculate absorbed power and explain its sign.
-- **Part B.** Insert a screenshot of your own two-coil circuit showing A, M and ground. Include the current and voltage traces on aligned time axes and mark turn-off. Give the calculated time constant, measured current, both coil drops and measured total drop. Check that the two drops add to the total, then calculate the stored energy and say where it goes.
+- **Part B.** Insert a screenshot of your own two-coil circuit showing A, M and ground. Include the current and voltage traces on aligned time axes and mark turn-off. Give the calculated time constant, measured current, both coil drops and measured total drop. Check that the two drops add to the total, then calculate the stored energy and identify the component that absorbs it after the station drive returns to zero.
 
 [Return to the semester outline](00-semester-outline.md)
 

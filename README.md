@@ -1,14 +1,17 @@
 # Basic Circuit Analysis
 
-An open educational textbook and LTspice lab guide for ECE 211 at Kapiʻolani Community College. The website is included in the repository as static HTML. To read it locally, clone the repository or extract its ZIP download and open **docs/index.html** in a browser.
+An open educational textbook and weekly lab guide for ECE 211 at Kapiʻolani Community College. [Read the textbook](https://kcchanai.github.io/Basic-Circuit-Analysis/textbook/) or [browse the weekly labs](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/).
+
+For offline reading, clone the repository or extract its ZIP download and open **docs/index.html** in a browser.
 
 | Course unit | Textbook | Weekly labs |
 |---|---|---|
 | DC circuit analysis | Chapters 1–4 | Weeks 1–7 |
 | Op amps and first-order circuits | Chapters 5–7 | Weeks 8–12 |
-| Second-order RLC circuits | Chapter 8 | Weeks 13–16 |
+| Second-order RLC circuits | Chapter 8 | Weeks 13–15 |
+| Net-zero house design | [Aladdin student materials](https://intofuture.org/aladdin-gencad-house-unit.html) | Week 16 |
 
-The textbook pages include section navigation and links to the labs that assign each chapter. Every lab links to its readings, starter schematics and PDF report requirements. Download an **.asc** and its matching **.plt** into the same folder when using saved traces.
+The textbook pages include section navigation and links to the labs that assign each chapter. The first 15 labs link to OER readings, starter schematics and PDF report requirements. Download an **.asc** and its matching **.plt** into the same folder when using saved traces. Week 16 links to Aladdin and its student workbook. Students submit their completed workbook as a PDF.
 
 ## Editing the course
 

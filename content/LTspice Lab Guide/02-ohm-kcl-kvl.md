@@ -2,6 +2,8 @@
 
 **What you should be able to do.** Use the same branch readings to check Ohm’s law, KCL, KVL and power.
 
+**Hawaiʻi school monitoring station.** Two loads share the station’s supply. Trace the current from the battery to the junction and back through both branches. Can you account for every milliamp and every volt using the same readings?
+
 **Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
@@ -52,7 +54,7 @@ Choose **File → New Schematic** and save the blank sheet as **w02-build.asc** 
 Submit **one PDF** named `ECE211_Lab02_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
 
 - **Part A.** Give the signed absorbed power of VS and R3. Show which measured current you used for each and identify the element delivering power.
-- **Part B.** Insert a screenshot of your own circuit with node A, the three current arrows and the clockwise loop direction marked. Give predicted and measured $V_A$. Use your readings in $i_1-i_2-i_3=0$ and $-10\,\mathrm V+v_{R1}+v_{R2}=0$. Include units and identify any probe sign you reversed.
+- **Part B.** Insert a screenshot of your own circuit with node A, the three current arrows and the clockwise loop direction marked. Give predicted and measured $V_A$. Use your readings in $i_1-i_2-i_3=0$ and $-10\,\mathrm V+v_{R1}+v_{R2}=0$. Include units. Use the incoming current as the station’s total supply draw and identify any probe sign you reversed.
 
 [Return to the semester outline](00-semester-outline.md)
 

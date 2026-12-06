@@ -1,6 +1,8 @@
 # Week 13 · Why can a sustained current step produce a voltage pulse?
 
-**What you should be able to do.** Use initial conditions and a node-current balance to explain natural and step responses of a parallel RLC circuit.
+**What you should be able to do.** Distinguish a charged parallel network released with its source disconnected from one driven by a current step. Use KCL to predict its initial slope and its final branch currents.
+
+**Hawaiʻi school monitoring station.** After the station wakes, a voltage pulse can fade even while its current source stays on. If a technician sees nearly zero volts at A, which current reading could distinguish a still-driven branch from one that has finished discharging?
 
 **Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
@@ -31,10 +33,11 @@ Keep each saved-trace file beside its matching schematic. Open the **.asc** file
 
 ![Aligned curves show the parallel RLC voltage and downward resistor, inductor and capacitor currents. At zero plus the capacitor carries 20 mA. At the 10 ms voltage peak its current is zero, the resistor carries 14.7 mA and the inductor 5.3 mA. Eventually the inductor carries all 20 mA.][a13]
 
-*Follow the same instant from the upper voltage trace down to the branch currents. At the voltage maximum, the capacitor slope is zero.*
+*Follow the same instant from the upper voltage trace down to the branch currents. At the voltage maximum, the slope of the capacitor voltage is zero.*
 
 1. Open **13a-parallel-release.asc**. A 40 Ω resistor, 1 H coil and 100 µF capacitor share A and 0. The source branch is open, $v_C(0)=+2.00$ V and $i_L(0)=0$. Reference all three currents down from A. Use $-i_R-i_L-i_C=0$ and $i_C=C\,dv/dt$ to predict the initial voltage slope. Calculate $\alpha=1/(2RC)$ and $\omega_0=1/\sqrt{LC}$ to classify the roots. Run and locate the first zero of **V(A)**.
 2. Open **13b-parallel-drive.asc**. R is now 50 Ω. Both states start at zero and the input rises to 20 mA into A. Predict which branch carries the current immediately after an ideal step and which carries it at steady DC. Run. Locate the maximum of **V(A)** and read **I(R1)**, **I(L1)** and **I(C1)** at that time. Use $I_s-i_R-i_L-i_C=0$ and explain how you could identify the zero capacitor current from the voltage plot alone.
+3. Set the two starter plots side by side. In each circuit the three elements share two nodes. What supplies the energy after switching? In your notes label each run **parallel natural** or **parallel step**. At steady DC the ideal inductor has zero voltage and the capacitor carries zero current. Predict the late **V(A)** in the release and the late downward **I(L1)** in the step. Check both at **170 ms**, near the end of the runs. The node voltage can return to zero in both runs. Which current reading tells you the source is still on?
 
 ## Part B · Find the current split at a new voltage peak
 
@@ -52,8 +55,8 @@ Choose **File → New Schematic** and save the blank sheet as **w13-build.asc** 
 
 Submit **one PDF** named `ECE211_Lab13_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
 
-- **Part A.** Give the initial voltage slope and damping class for the source-free starter. Support the slope with the initial signed branch-current balance.
-- **Part B.** Insert a screenshot of your own parallel circuit with the source arrow visible. Include the voltage and branch-current plots on aligned axes. Compare predicted and measured peak time, peak voltage and final inductor current. At the voltage peak, substitute the four measured signed currents into $I_s-i_R-i_L-i_C=0$. Explain why capacitor current crosses zero there.
+- **Part A.** Give the initial voltage slope and damping class for the source-free starter. Support the slope with the initial signed branch-current balance. Label the two starter runs by source history and give your predicted and measured late voltage (release) and inductor current (step). Keep those two readings for Week 15.
+- **Part B.** Insert a screenshot of your own parallel circuit with the source arrow visible. Include the voltage and branch-current plots on aligned axes. Compare predicted and measured peak time, peak voltage and final inductor current. At the voltage peak, substitute the four measured signed currents into $I_s-i_R-i_L-i_C=0$. Explain why capacitor current crosses zero there. Use your final inductor-current reading to tell the technician whether the source is still on.
 
 [Return to the semester outline](00-semester-outline.md)
 

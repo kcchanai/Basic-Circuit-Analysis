@@ -2,6 +2,8 @@
 
 **What you should be able to do.** Predict two signed gains and explain what happens to the input pins when the output saturates.
 
+**Hawaiʻi school monitoring station.** The team wants to record peaks in a sensor signal. If an amplifier hits a supply rail, different inputs can produce nearly the same recorded peak. Use the sweep to decide which input reading the school can still recover with the linear gain rule.
+
 **Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
@@ -54,7 +56,7 @@ Choose **File → New Schematic** and save the blank sheet as **w08-build.asc** 
 Submit **one PDF** named `ECE211_Lab08_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
 
 - **Part A.** Report the two signed gains from the DC sweep. Identify the output rail reached by the inverting stage at +1.80 V input.
-- **Part B.** Insert a screenshot of your own amplifier showing both supply rails, N and the feedback connection. Include the output and N traces versus input voltage. In two rows, give the linear output prediction and the measured output and N at +1.00 V and +2.50 V input. Use the second row to explain why the two input pins separate in saturation.
+- **Part B.** Insert a screenshot of your own amplifier showing both supply rails, N and the feedback connection. Include the output and N traces versus input voltage. In two rows, give the linear output prediction and the measured output and N at +1.00 V and +2.50 V input. Use the two rows to identify which sensor reading can be recovered from the gain rule and why the input pins separate when the other reading clips.
 
 [Return to the semester outline](00-semester-outline.md)
 

@@ -1,6 +1,8 @@
 # Week 14 · Where does the energy go in a series RLC loop?
 
-**What you should be able to do.** Use initial conditions and signed loop drops to explain natural and step responses of a series RLC circuit.
+**What you should be able to do.** Distinguish the natural and step responses of a series RLC loop. Use signed loop drops to predict the initial current slope and the final capacitor voltage, then use stored energy to explain the first voltage zero.
+
+**Hawaiʻi school monitoring station.** After the station’s charged circuit is released, the capacitor voltage first crosses zero. A technician takes this to mean all of the stored energy has been lost. Use your current trace and energy balance to decide whether that interpretation holds.
 
 **Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
@@ -35,6 +37,8 @@ Keep each saved-trace file beside its matching schematic. Open the **.asc** file
 
 1. Open **14a-series-release.asc**. The source-free loop has R = 60 Ω, L = 0.25 H, C = 100 µF, $v_C(0)=+4.00$ V and $i_L(0)=0$. Take positive current through R, through L from M to A, then down through C. Use $Ri+v_L+v_C=0$ to predict the initial current slope. Run and read **I(L1)** at the first zero of **V(A)**. Compare $\tfrac12Li_L^2$ there with the starting capacitor energy. Where did the difference go?
 2. Open **14b-series-drive.asc**. With zero initial energy, R = 100 Ω and a 5 V step, use $-V_S+Ri+v_L+v_C=0$ to predict the initial slope and the final capacitor voltage. Run and compare **V(A)** at 5 ms with $5[1-(1+200t)e^{-200t}]$, using seconds. Explain why the two experiments start with opposite current slopes.
+3. Label the two traces **series natural** and **series step**. In the release, the capacitor supplied the starting energy. In the driven loop, the source is still connected at late times. For each trace, predict the late capacitor voltage and check **V(A)** near the right edge. Use the source history to explain the difference.
+4. Use **File → Save As** on the driven starter to make **w14-endpoint.asc**. Keep C at **100 µF**. Change R to **200 Ω**, L to **1 H** with zero series resistance and the source to `PWL(0 0 1u 2)`. Keep the existing transient command. Compare $\alpha=R/(2L)$ with $\omega_0=1/\sqrt{LC}$ to classify the response. Predict the final capacitor voltage, run, click **A** and read **V(A)** at **100 ms**. At steady DC, what are the current, the resistor drop and the inductor drop? Use these to explain the voltage left across C. A cursor reading at a finite time may differ slightly from the limiting value.
 
 ## Part B · Trace a charged loop through its first voltage zero
 
@@ -52,8 +56,8 @@ Choose **File → New Schematic** and save the blank sheet as **w14-build.asc** 
 
 Submit **one PDF** named `ECE211_Lab14_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
 
-- **Part A.** Use your chosen clockwise reference to compare the signed initial current slopes of the natural and driven starters. Show the positive-drop KVL sum equal to zero for each.
-- **Part B.** Insert a screenshot of your own closed loop showing the initial-condition directive, M and A. Include the capacitor voltage and signed series current on a shared time axis. Mark the first voltage zero. Give its time and current, the initial capacitor energy, and the inductor energy and accumulated resistor heat at that instant. Use the energy balance to explain how current can still flow.
+- **Part A.** Use your chosen clockwise reference to compare the signed initial current slopes of the natural and driven starters. Show the positive-drop KVL sum equal to zero for each. In the same comparison, give the source history and late capacitor voltage of each starter. For your 2 V run, report the damping class, predicted endpoint, 100 ms reading and one circuit reason for that endpoint.
+- **Part B.** Insert a screenshot of your own closed loop showing the initial-condition directive, M and A. Include the capacitor voltage and signed series current on a shared time axis. Mark the first voltage zero. Give its time and current, the initial capacitor energy, and the inductor energy and accumulated resistor heat at that instant. Use the energy balance to explain to the technician how current can still flow at that zero crossing.
 
 [Return to the semester outline](00-semester-outline.md)
 

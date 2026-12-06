@@ -2,6 +2,8 @@
 
 **What you should be able to do.** Write node equations for two unknowns, then combine a supernode current balance with a dependent-source constraint.
 
+**Hawaiʻi school monitoring station.** The station reads a sensor between A and B, but a technician may also probe each lead relative to ground. Use the controlled source in Part B to tell the technician which voltage changes with the control setting and how to reconstruct that reading from two ground-referenced probes.
+
 **Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
@@ -53,7 +55,7 @@ Choose **File → New Schematic** and save the blank sheet as **w04-build.asc** 
 Submit **one PDF** named `ECE211_Lab04_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
 
 - **Part A.** Write the incoming-positive KCL sums at A and B for the ordinary network. Compare your solved node voltages with the operating-point readings.
-- **Part B.** Insert a screenshot of your own supernode circuit that shows A, B, X and the controlled source’s four connections. Use one table row per control setting, 1.00 V and 0.50 V. Give predicted and measured A and B in each row. For one row, show the signed boundary-current sum equal to zero and check the measured A-to-B voltage against the source constraint.
+- **Part B.** Insert a screenshot of your own supernode circuit that shows A, B, X and the controlled source’s four connections. Use one table row per control setting, 1.00 V and 0.50 V. Give predicted and measured A and B in each row. For one row, show the signed boundary-current sum equal to zero and use your two node readings to check the sensor’s A-to-B voltage against the source constraint.
 
 [Return to the semester outline](00-semester-outline.md)
 

@@ -2,6 +2,8 @@
 
 **What you should be able to do.** Transform a source pair, measure an active port and use two equivalent models to predict a load reading.
 
+**Hawaiʻi school monitoring station.** The school wants to try a different sensor on the same power port. Use the original network to characterize its terminals, then test whether the simpler models predict the voltage and current the replacement sensor would receive.
+
 **Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
@@ -52,7 +54,7 @@ Choose **File → New Schematic** and save the blank sheet as **w06-build.asc** 
 Submit **one PDF** named `ECE211_Lab06_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
 
 - **Part A.** Give the transformed source value and arrow. Report the active open-port voltage, shorted-port voltage and short-circuit current with its reference direction. Use $V_{\rm oc}/I_{\rm sc}$ to find the equivalent resistance.
-- **Part B.** Insert a screenshot of the two loaded models you drew, with T and N visible as separate outputs. Give your derived $V_{\rm Th}$, $R_{\rm Th}$, $I_{\rm N}$ and $R_{\rm N}$ for the new network. Compare the original network’s predicted 6 kΩ load voltage and current with both models’ measurements. State what the comparison establishes at the load.
+- **Part B.** Insert a screenshot of the two loaded models you drew, with T and N visible as separate outputs. Give your derived $V_{\rm Th}$, $R_{\rm Th}$, $I_{\rm N}$ and $R_{\rm N}$ for the new network. Compare the original network’s predicted 6 kΩ load voltage and current with both models’ measurements. State which terminal readings the school team can predict for this sensor using either equivalent.
 
 [Return to the semester outline](00-semester-outline.md)
 

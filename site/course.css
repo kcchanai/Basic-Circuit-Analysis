@@ -298,7 +298,7 @@ h2 {
 }
 .unit-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.25rem;
   margin-top: 1.4rem;
 }
@@ -310,6 +310,9 @@ h2 {
 }
 .unit-3 {
   --unit: #505e91;
+}
+.unit-4 {
+  --unit: #496e3d;
 }
 .unit-card {
   border: 1px solid var(--line);
@@ -830,6 +833,7 @@ footer {
   }
   .unit-grid {
     gap: 0.68rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .unit-card {
     padding: 1rem;

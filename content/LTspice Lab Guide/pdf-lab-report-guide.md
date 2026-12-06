@@ -1,6 +1,6 @@
 # ECE 211 · Writing your PDF lab report
 
-Submit **one PDF for each lab**. Keep the LTspice schematic in your work folder so you can rerun it. In the report, show what you predicted, what your circuit did and which measurement supports your explanation. The **PDF lab report** section at the end of each handout lists that week’s evidence.
+Submit **one PDF for each lab**. In Weeks 1–15, keep the LTspice schematic in your work folder so you can rerun it. In the report, show what you predicted, what your circuit did and which measurement supports your explanation. The **PDF lab report** section in each LTspice handout lists that week’s evidence. Week 16 uses the [Aladdin workbook format](#week-16-aladdin-workbook).
 
 ## Teach yourself a new circuit
 
@@ -43,6 +43,8 @@ Use an existing interpretation sentence or figure caption to show a decision you
 
 ## Page format
 
+Use this format for the LTspice reports in Weeks 1–15.
+
 - Put **ECE 211, the lab number and title, your name and the date** at the top of page one. Start your work immediately below the heading. Add page numbers if the report runs to more than one page.
 - Use letter-size pages with about 1-inch margins. Use 11–12 pt type or handwriting that is equally legible at normal PDF size. Aim for **2–3 pages for a regular lab**. Give a plot another page if that helps the reader see its traces and units.
 - Name the file using the two-digit lab number and your last name, as in `ECE211_Lab03_Lee.pdf`. Export your document to PDF, reopen it and check that the schematic, plot scales, signs and subscripts are legible at normal size.
@@ -65,11 +67,17 @@ For repeated runs, copy this table and identify the test condition in each row. 
 | A · … | … | … | … |
 | B · … | … | … | … |
 
+**Design notes for the Hawaiʻi school monitoring station.** In Weeks [3](03-loaded-divider.md#sustainability-design-note-on-standby-power), [10](10-rc-switching.md#sustainability-design-note-on-energy-and-response-time) and [15](15-damping-and-roots.md#sustainability-design-note--damping-and-loss), add a short section titled **Design note** to your usual PDF. Reuse your Part B table or plot and refer to its labeled readings. Each note is worth 5% of your course grade. Earn one point each for stating a criterion, showing your measured evidence, calculating a comparison with units, explaining the trade-off and justifying your recommendation to the school.
+
 ## One-page report
 
-Use a **one-page report in Weeks 1, 7, 12, and 16**. Week 1 keeps the workload light while students are still registering and setting up LTspice. In Weeks 7 and 12, the short labs give you a chance to review before each midterm and leave time to study. The Week 16 lab does the same for the final exam.
+Use a **one-page report in Weeks 1, 7 and 12**. Week 1 keeps the workload light while students are still registering and setting up LTspice. In Weeks 7 and 12, the short labs give you a chance to review before each midterm and leave time to study.
 
 Start with the same identifying heading. Under **Part A**, give the requested starter readings or case labels. Under **Part B**, include **one labeled screenshot of your own schematic** and the requested prediction and reading with units. A line or small table is enough. Include the brief circuit explanation requested in that week’s handout. In Week 1, mark a starter value taken from the handout as **recorded** and a value you obtained by running LTspice as **measured**.
+
+## Week 16 Aladdin workbook
+
+Complete the tutorial, worksheet and report in your own copy of the Aladdin workbook. Use its spaces for prompts, annual energy results and your reflection. The workbook sets the length. Export the completed workbook as `ECE211_Lab16_Lastname.pdf` and upload that single PDF to Lamakū. [Week 16 instructions](16-aladdin-net-zero-house.md#submit-your-workbook)
 
 ## Figures, signs and units
 

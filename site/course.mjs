@@ -18,10 +18,18 @@ export const units = [
   {
     id: "second-order-circuits",
     title: "Second-order RLC circuits",
-    weeks: [13, 16],
+    weeks: [13, 15],
     chapters: [8, 8],
     blurb:
       "Connect damping, initial conditions and stored energy to the waveforms of series and parallel RLC circuits.",
+  },
+  {
+    id: "net-zero-house-design",
+    title: "Net-zero house design",
+    weeks: [16, 16],
+    chapters: [],
+    blurb:
+      "Use Aladdin to test changes to a house, compare annual energy use and decide which design to keep.",
   },
 ];
 
@@ -59,6 +67,8 @@ export function unitOf(item) {
   });
 }
 
-export const isShortLab = (week) => [1, 7, 12, 16].includes(week);
+export const isShortLab = (week) => [1, 7, 12].includes(week);
 export const span = ([first, last]) =>
   first === last ? String(first) : first + "–" + last;
+export const rangeName = (noun, range) =>
+  (range[0] === range[1] ? noun + " " : noun + "s ") + span(range);

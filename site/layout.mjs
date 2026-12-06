@@ -4,7 +4,7 @@ import {
   chapterDescriptions,
   quickTopics,
   unitOf,
-  span,
+  rangeName,
   isShortLab,
 } from "./course.mjs";
 
@@ -67,8 +67,8 @@ export function home(chapters) {
   const unitsHtml = units
     .map(
       (u, i) => `<article class="unit-card unit-${i + 1}">
-<p class="range">Weeks ${span(u.weeks)}</p><h3>${esc(u.title)}</h3><p>${esc(u.blurb)}</p>
-<div class="unit-links">${rangeLink(route, chapterIndex, u, (u.chapters[0] === u.chapters[1] ? "Chapter " : "Chapters ") + span(u.chapters))}${rangeLink(route, labIndex, u, "Labs " + span(u.weeks))}</div></article>`,
+<p class="range">${rangeName("Week", u.weeks)}</p><h3>${esc(u.title)}</h3><p>${esc(u.blurb)}</p>
+<div class="unit-links">${u.chapters.length ? rangeLink(route, chapterIndex, u, rangeName("Chapter", u.chapters)) : ""}${rangeLink(route, labIndex, u, rangeName("Lab", u.weeks))}</div></article>`,
     )
     .join("");
   return page(
@@ -88,42 +88,43 @@ export function home(chapters) {
 <section class="wrap home-units"><div class="section-top"><h2>Course units</h2>${navLink(route, semester, "16-week schedule")}</div>
 <div class="unit-grid">${unitsHtml}</div></section>
 <section class="wrap quick"><div class="section-top"><h2>Find a concept</h2><a href="${relative(route, chapter(1).route)}#book-topic-index">Full topic index</a></div><div class="topic-links">${topics}</div></section>`,
-    "Open textbook and sixteen LTspice labs for ECE 211 Circuit Analysis at Kapiʻolani Community College.",
+    "Open textbook, fifteen LTspice labs and an Aladdin design workbook for ECE 211 Circuit Analysis at Kapiʻolani Community College.",
   );
 }
 
 export function directory(kind, items) {
   const book = kind === "chapter",
     route = book ? chapterIndex : labIndex;
-  const groups = units
+  const shownUnits = book ? units.filter((unit) => unit.chapters.length) : units;
+  const groups = shownUnits
     .map((u, i) => {
       const rows = inUnit(items, u)
         .map((item) => {
           const description = book
             ? `<p>${esc(chapterDescriptions[item.number - 1])}</p>`
-            : `<p>${esc(item.readChapters.map((n) => "Ch. " + n).join(" · "))}${isShortLab(item.number) ? ' <span class="short-label">One-page report</span>' : ""}</p>`;
+            : `<p>${item.readChapters.length ? esc(item.readChapters.map((n) => "Ch. " + n).join(" · ")) : "Aladdin student workbook"}${isShortLab(item.number) ? ' <span class="short-label">One-page report</span>' : ""}</p>`;
           return `<li><a class="catalog-row" href="${relative(route, item.route)}"><span class="entry-number">${book ? "Chapter" : "Week"} ${String(item.number).padStart(2, "0")}</span><div><h3>${esc(item.title)}</h3>${description}</div></a></li>`;
         })
         .join("");
-      return `<section id="${u.id}" class="catalog-section unit-${i + 1}"><p class="range">Weeks ${span(u.weeks)}</p><h2>${esc(u.title)}</h2><ul class="catalog-list">${rows}</ul></section>`;
+      return `<section id="${u.id}" class="catalog-section unit-${i + 1}"><p class="range">${rangeName("Week", u.weeks)}</p><h2>${esc(u.title)}</h2><ul class="catalog-list">${rows}</ul></section>`;
     })
     .join("");
-  const jumps = units
+  const jumps = shownUnits
     .map((u) => `<a href="#${u.id}">${esc(u.title)}</a>`)
     .join("");
-  const title = book ? "Textbook" : "Weekly LTspice labs";
+  const title = book ? "Textbook" : "Weekly labs";
   return page(
     route,
     title,
     route,
     `<div class="wrap directory"><p class="eyebrow">ECE 211 · ${book ? "Open textbook" : "Lab guide"}</p><h1>${title}</h1>
-<p class="lede">${book ? "Eight chapters, from voltage references to second-order RLC transients. Each chapter links to the labs that use its sections." : "Choose your week to find its readings, download the starter schematic and see what to include in your PDF report."}</p>
+<p class="lede">${book ? "Eight chapters, from voltage references to second-order RLC transients. Each chapter links to the labs that use its sections." : "Weeks 1–15 use LTspice. Week 16 uses Aladdin to design a net-zero house. Choose a week for the activity and PDF submission instructions."}</p>
 <div class="directory-tools">${book ? navLink(route, items[0].route, "Read Chapter 1", ' class="button primary"') : navLink(route, semester, "Semester outline", ' class="button primary"')}
 ${book ? `<a class="text-link" href="${relative(route, items[0].route)}#book-topic-index">Book topic index</a>` : navLink(route, report, "PDF report instructions", ' class="text-link"')}</div>
 <div class="catalog-layout"><aside class="catalog-rail"><p class="rail-title">Course units</p><nav aria-label="Course units">${jumps}</nav></aside><div>${groups}</div></div></div>`,
     book
       ? "Browse the eight open textbook chapters by course unit."
-      : "Browse all sixteen weekly LTspice experiments, reading assignments and starter schematics.",
+      : "Browse fifteen LTspice experiments and the Week 16 Aladdin design workbook.",
   );
 }
 

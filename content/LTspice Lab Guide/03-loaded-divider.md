@@ -2,6 +2,8 @@
 
 **What you should be able to do.** Use the connections to predict the midpoint voltage and both return currents.
 
+**Hawaiʻi school monitoring station.** A sensor input stays connected to a voltage divider between readings. A larger pair of divider resistors can save battery energy, but the sensor can then pull the midpoint farther from its intended voltage. Use your own supply-current and voltage readings to choose a pair for the school.
+
 **Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
@@ -45,12 +47,24 @@ Choose **File → New Schematic** and save the blank sheet as **w03-build.asc** 
 2. Add a **6k** resistor from OUT to ground on your own schematic. This is the load RL. You can keep its automatic LTspice instance name. Predict the new voltage using R2 in parallel with RL. Run again. Record **V(out)** and the currents through the permanent and added return branches, pointing both toward ground.
 3. Compare the voltage decrease with your Part A result as a fraction of each unloaded voltage. Which sensor disturbs its divider less? Use the ratio of load to lower-leg resistance to explain. Your new divider should change from 4.50 V to about 3.60 V.
 
+## Sustainability design note on standby power
+
+The school can leave this sensor divider energized between readings. Would you spend more battery energy to keep its loaded output closer to the intended **4.50 V**? Choose one design priority before the comparison. Two possible targets are **at most 0.40 Wh in 24 hours** for this branch or **no more than 15% voltage error** with the sensor connected.
+
+1. **Change only the divider resistors.** Reuse the loaded Part B result with R1 = R2 = **3 kΩ**. Leave the 9 V supply and 6 kΩ sensor in place, change both divider resistors to **1.5 kΩ** and rerun `.op`. Both pairs give the same midpoint when unloaded.
+2. **Measure both designs.** For each loaded pair, record **V(out)** relative to ground and the **total current delivered by the supply**. With V1 positive at S, LTspice reports `I(V1)` into the source’s positive terminal. Use $I_{\rm draw}=-I(V1)$ for the current supplied to the divider and sensor. You can also read the top-resistor current directed from S toward OUT.
+3. **Compare accuracy and energy.** For each pair, divide the magnitude of the difference between the measured output and 4.50 V by 4.50 V, then multiply by 100 for percent error. With current in amperes, the power drawn is $P=(9\,\mathrm{V})I_{\rm draw}$ in watts. Multiply by **24 h** to get **Wh**, assuming the branch stays connected all day. This estimate covers the divider and its sensor load.
+4. **Recommend a pair for the school.** Put one row per pair in your existing Part B table. Label output (V), supply draw (mA), error (%) and daily energy (Wh). Name your priority, show a sample calculation, and use your measured results to explain what the school gains and gives up with your choice.
+
+**Grading.** Include this note in your Lab 3 PDF. It is worth 5% of the course grade. Earn one point each for a design criterion, measured evidence, a calculated comparison with units, an explanation of the trade-off and a justified recommendation.
+
 ## PDF lab report
 
 Submit **one PDF** named `ECE211_Lab03_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
 
 - **Part A.** Give the open and loaded midpoint voltages of the starter. Use the loaded branch currents to show the incoming-positive KCL check.
 - **Part B.** Insert a screenshot of your own loaded divider showing OUT and the 6 kΩ load. Put the predicted and measured open and loaded voltages in a table alongside the starter results. Give the two return currents and use the fractional voltage drop to explain which divider is more sensitive to its load.
+- **Design note.** Add your two loaded Part B runs and your recommendation to this PDF. [Standby-power instructions](#sustainability-design-note-on-standby-power)
 
 [Return to the semester outline](00-semester-outline.md)
 

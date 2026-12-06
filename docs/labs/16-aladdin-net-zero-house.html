@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 16 · Design a net-zero house with Aladdin · ECE 211</title><meta name="description" content="Design a net-zero house with Aladdin · ECE 211 Circuit Analysis course materials.">
+<link rel="stylesheet" href="../assets/katex/katex.min.css"><link rel="stylesheet" href="../assets/course.css">
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">Ω</span><span>Circuit Analysis</span></a>
+<nav class="primary-nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="../textbook/index.html">Textbook</a><a href="index.html" aria-current="location">Weekly labs</a><a href="report-guide.html">Report guide</a></nav></div></header>
+<main id="main" tabindex="-1"><div class="wrap read-head"><div class="crumb"><a href="index.html">Weekly labs</a><span aria-hidden="true">/</span><span>Week 16</span></div>
+  <h1 id="week-16--design-a-net-zero-house-with-aladdin">Design a net-zero house with Aladdin</h1>
+  <div class="read-meta"><span>Net-zero house design</span><a href="../downloads/LTspice%20Lab%20Guide/16-aladdin-net-zero-house.md" download="16-aladdin-net-zero-house.md">Download Markdown</a></div></div>
+  <div class="wrap reader-layout"><aside class="reader-rail">
+  <div class="desktop-contents"><p class="rail-title">On this page</p><nav aria-label="On this page"><a class="depth-2" href="#blooms-taxonomy-in-this-lab">Bloom’s Taxonomy in this lab</a><a class="depth-2" href="#read-first">Read first</a><a class="depth-2" href="#part-i--learn-the-tool">Part I · Learn the tool</a><a class="depth-2" href="#part-ii--test-and-improve-your-house">Part II · Test and improve your house</a><a class="depth-2" href="#part-iii--explain-your-design-decision">Part III · Explain your design decision</a><a class="depth-2" href="#submit-your-workbook">Submit your workbook</a></nav></div>
+  <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page"><a class="depth-2" href="#blooms-taxonomy-in-this-lab">Bloom’s Taxonomy in this lab</a><a class="depth-2" href="#read-first">Read first</a><a class="depth-2" href="#part-i--learn-the-tool">Part I · Learn the tool</a><a class="depth-2" href="#part-ii--test-and-improve-your-house">Part II · Test and improve your house</a><a class="depth-2" href="#part-iii--explain-your-design-decision">Part III · Explain your design decision</a><a class="depth-2" href="#submit-your-workbook">Submit your workbook</a></nav></details>
+  </aside><div class="read-column"><article class="prose"><p><strong>An assignment you might get at work.</strong> Imagine you’ve just joined a building-energy team. Your project lead asks, “Which change would you recommend to the homeowner, and how much would it change the house’s annual net energy use?” Two ideas on the table are better wall insulation and more rooftop solar. In the workbook, you choose a change, hold the other conditions steady and use the simulated kWh to decide whether your idea helped. In the school monitoring station labs you compared components under the same conditions. Use that same approach here, with annual net energy in kWh as the basis for your recommendation to the homeowner.</p>
+<p><strong>What you should be able to do.</strong> Use a building-energy simulation to decide which design change brings a house closer to annual net-zero energy. Use the change in annual kWh to support your decision and explain how you guided the AI’s design choices.</p>
+<p><strong>Deliverable</strong> · <a href="#submit-your-workbook">Submit your completed workbook as one PDF</a></p>
+<h2 id="blooms-taxonomy-in-this-lab">Bloom’s Taxonomy in this lab</h2>
+<p>Bloom’s revised taxonomy organizes learning goals by cognitive complexity. My goal is for you to work at the three highest levels as the engineer who chooses the design, tests it and decides what the evidence supports.</p>
+<p><a class="figure-open" href="../media/22f9b00eb552e7a1c9ec7d.png" title="Open full-size figure"><img src="../media/22f9b00eb552e7a1c9ec7d.png" alt="Six-tier pyramid of Bloom’s revised taxonomy. At the base, Remember brings facts or definitions to mind (recall, recognize, list). Understand puts an idea into your own words (explain, interpret, summarize). Apply uses what you know to solve a problem (use, demonstrate, solve). A bracket marks the upper three tiers. Analyze breaks an idea into parts to find connections (compare, distinguish, relate). Evaluate uses criteria and evidence to judge a claim (check, judge, justify). Create, at the apex, combines ideas to make something new (imagine, design, plan)." width="1199" height="1312" loading="lazy" decoding="async"></a></p>
+<p><a href="report-guide.html#text-version-of-blooms-taxonomy-pyramid">Read the pyramid as text</a></p>
+<ul>
+<li><strong>Analyze</strong> which annual energy total changed when you changed one feature of your house.</li>
+<li><strong>Evaluate</strong> an AI suggestion against the results of the building-energy simulation. Did the change help as much as you expected?</li>
+<li><strong>Create</strong> a revision that serves your own design goal. Give the assistant one feature to change or one constraint to preserve.</li>
+</ul>
+<h2 id="read-first">Read first</h2>
+<p>Open <em>Design a Net-Zero House with AI</em> from the Institute for Future Intelligence. Make your own copy of the student workbook, then open Aladdin in a second tab. Keep the workbook open to record evidence as you work. <a href="https://intofuture.org/aladdin-gencad-house-unit.html">Activity page</a> · <a href="https://docs.google.com/document/d/1j2icjVNEqrW811yAi19MMME6CDn-5q5Z/edit">Student workbook</a> · <a href="https://aladdin.intofuture.org/">Open Aladdin</a></p>
+<h2 id="part-i--learn-the-tool">Part I · Learn the tool</h2>
+<p>Follow the workbook tutorial to sign in, open the AI Assistant, generate a house and save your design. Run the <strong>yearly building energy analysis</strong>. Find the annual heating use, AC use, solar output and net use in kWh. Use the simulation’s reported totals to check what the assistant says about your house.</p>
+<p><a class="figure-open" href="../media/7fde7ddc2ac930c71e175a.png" title="Open full-size figure"><img src="../media/7fde7ddc2ac930c71e175a.png" alt="Two bars show the same annual energy balance. Heating uses 3,000 kWh and cooling 1,000 kWh. Solar supplies 2,500 kWh, leaving 1,500 kWh of net use." width="1063" height="546" loading="lazy" decoding="async"></a></p>
+<p><em>The bars use illustrative numbers. Your workbook should contain the modeled totals for your own house. A design can use energy in every month and still reach net zero over a full year.</em></p>
+<h2 id="part-ii--test-and-improve-your-house">Part II · Test and improve your house</h2>
+<ol>
+<li>Work through the worksheet’s five design rounds. Choose one change at a time, such as the wall insulation R-value or the area covered by solar panels. Before you run it, predict which annual total will change and why. Keep the other conditions fixed for that comparison.</li>
+<li>Run the yearly analysis after each change. In the workbook, document up to five significant rounds with your prompt, the simulated totals and your judgment of the assistant’s explanation. Keep the results of your final round for comparison with the automated sweep. Save the design as you go.</li>
+<li>Complete the workbook’s automated <strong>design sweep</strong>. Check <code>/usage</code> in the assistant before starting so you have enough daily requests. Keep the tab open while it runs. Record its results and compare its best annual net use with your own final round, including the size and direction of the difference.</li>
+</ol>
+<h2 id="part-iii--explain-your-design-decision">Part III · Explain your design decision</h2>
+<p>Complete the workbook’s Report section. Write your recommendation for a project lead who hasn’t seen your model. Name the change you would keep and give the before-and-after annual net use in kWh from two of your runs. In the same reflection, explain what you learned and where your judgment and the AI’s suggestions differed. Keep your model saved so you can revisit the design. The workbook’s in-app sharing option applies if your instructor provides a class code.</p>
+<h2 id="submit-your-workbook">Submit your workbook</h2>
+<p>Export your completed workbook, including its worksheet and reflection, as <strong>one PDF</strong> named <code>ECE211_Lab16_Lastname.pdf</code>. In Google Docs, choose <strong>File → Download → PDF Document</strong>. Reopen the PDF and make sure your entries and kWh values are legible. Submit this PDF in the Week 16 Lamakū lab assignment by <strong>Wednesday, May 5, 2027, at 11:55 p.m. HST</strong>. The report in Part III is your lab report.</p>
+<p><a href="semester-outline.html">Return to the semester outline</a></p>
+</article>
+
+<nav class="pager" aria-label="Reading order"><a href="15-damping-and-roots.html"><small>Previous · Week 15</small><span>Does adding resistance always suppress ringing?</span></a></nav>
+  </div></div></main>
+<footer><div class="wrap foot-inner"><span><b>ECE 211</b> · Kapiʻolani Community College</span><span>Course materials · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></div></footer></body></html>

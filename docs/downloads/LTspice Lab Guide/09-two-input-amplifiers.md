@@ -2,6 +2,8 @@
 
 **What you should be able to do.** Predict how each input contributes to a weighted sum and to a difference.
 
+**Hawaiʻi school monitoring station.** Two sensors measure conditions at different places at the school. Suppose both signals rise equally. The subtractor should tell the team whether the difference between locations changed. Compare its output with a measurement inside the amplifier to explain what that output alone can tell you.
+
 **Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
@@ -52,7 +54,7 @@ Choose **File → New Schematic** and save the blank sheet as **w09-build.asc** 
 Submit **one PDF** named `ECE211_Lab09_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
 
 - **Part A.** Show the measured summing-node currents in $i_1+i_2-i_f=0$ and explain the sign of the second input current.
-- **Part B.** Insert a screenshot of your own subtractor showing P, N and OUT. For each input pair, list both input voltages and the predicted and measured P and OUT voltages. Use the changes in those two nodes to explain the effect of raising both sources equally.
+- **Part B.** Insert a screenshot of your own subtractor showing P, N and OUT. For each input pair, list both input voltages and the predicted and measured P and OUT voltages. Use P and OUT to explain how both sensor signals can rise even when the difference reported by the station stays the same.
 
 [Return to the semester outline](00-semester-outline.md)
 

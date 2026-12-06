@@ -2,6 +2,8 @@
 
 **What you should be able to do.** Check whether an equivalent still predicts the output when the load changes.
 
+**Hawaiʻi school monitoring station.** A replacement sensor presents a smaller load resistance. Before the review run, tell the school team whether its terminal voltage should rise or fall. Use the caption already requested on your one-page report to check that prediction.
+
 **Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
@@ -50,7 +52,7 @@ Choose **File → New Schematic** and save the blank sheet as **w07-build.asc** 
 Submit **one PDF** named `ECE211_Lab07_Lastname.pdf`, replacing `Lastname` with your last name. Use the [one-page report format](pdf-lab-report-guide.md#one-page-report) to keep this load-voltage review brief and leave time to study for Exam 1.
 
 - **Part A.** Put the signed PO and PT readings for the two 4 kΩ loads on one line.
-- **Part B.** Insert a screenshot of your own 1 kΩ load circuit showing T. In its caption give the predicted and measured load voltage and say what changed when the load resistance decreased.
+- **Part B.** Insert a screenshot of your own 1 kΩ load circuit showing T. In its caption give the predicted and measured load voltage and say how the lower-resistance replacement sensor changed the terminal voltage.
 
 [Return to the semester outline](00-semester-outline.md)
 

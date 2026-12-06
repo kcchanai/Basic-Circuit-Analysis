@@ -2,6 +2,8 @@
 
 **What you should be able to do.** Locate the start of clipping and measure one first-order time constant.
 
+**Hawaiʻi school monitoring station.** A sensor trace can look flat because the amplifier has clipped or can look slow because a capacitor is charging. Use the two familiar plots to identify one sign of each behavior as you prepare for Exam 2.
+
 **Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
@@ -56,7 +58,7 @@ Choose **File → New Schematic** and save the blank sheet as **w12-build.asc** 
 Submit **one PDF** named `ECE211_Lab12_Lastname.pdf`, replacing `Lastname` with your last name. Use the [one-page report format](pdf-lab-report-guide.md#one-page-report) to keep this op amp and RC review brief and leave time to study for Exam 2.
 
 - **Part A.** Give the amplifier input voltage at clipping and its signed rail voltage. Give the starter RC time constant measured from the 1 ms edge. Mark which reading you checked in LTspice.
-- **Part B.** Insert a screenshot of your own RC circuit with A labeled. Use the caption to give the predicted $RC$ and the measured time to reach 0.632 V.
+- **Part B.** Insert a screenshot of your own RC circuit with A labeled. Use the caption to give the predicted $RC$ and the measured time the station’s filter takes to reach 0.632 V.
 
 [Return to the semester outline](00-semester-outline.md)
 

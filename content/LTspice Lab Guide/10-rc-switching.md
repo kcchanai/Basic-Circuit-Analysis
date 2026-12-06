@@ -2,6 +2,8 @@
 
 **What you should be able to do.** Predict the capacitor state at both source changes, measure a time constant on each edge and check charge transfer.
 
+**Hawaiʻi school monitoring station.** A capacitor filters a voltage before the station records it. A stronger low-pass filter can suppress interference, but the next sample may arrive before the output has responded to a real change. Use the same pulse for two capacitor values to choose which trade-off suits the school.
+
 **Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
@@ -21,6 +23,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 - Chapter 6 · [Capacitor voltage cannot jump instantaneously](../Open%20Textbook/06-energy-storage-and-coupling.md#capacitor-voltage-cannot-jump-instantaneously).
 - Chapter 7 · [RC natural response](../Open%20Textbook/07-first-order-transients.md#rc-natural-response), [RC step response](../Open%20Textbook/07-first-order-transients.md#rc-step-response), [Measure the time constant on the voltage trace](../Open%20Textbook/07-first-order-transients.md#measure-the-time-constant-on-the-voltage-trace).
 - Chapter 1 · [Work with a waveform](../Open%20Textbook/01-circuit-variables.md#work-with-a-waveform).
+
+- For the design note, review the Laplace step response and the first-order filter’s frequency response. [MIT OpenCourseWare step and impulse response](https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iii-fourier-series-and-laplace-transform/unit-step-and-unit-impulse-response/) · [MIT circuits lecture notes on filters and frequency response](https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/)
 
 ## Starter files
 
@@ -52,12 +56,24 @@ Choose **File → New Schematic** and save the blank sheet as **w10-build.asc** 
 
 **Optional integrator check.** Read [The integrating amplifier](../Open%20Textbook/07-first-order-transients.md#the-integrating-amplifier). Open [10-extension-integrator.asc](starters/10-extension-integrator.asc) · [saved traces](starters/10-extension-integrator.plt) and run. The feedback capacitor starts with $v_o=+1$ V. Before reading the output, sketch its slope during the +0.25 V input (0–20 ms), zero input (20–40 ms) and −0.125 V input (40–80 ms). Use $dv_o/dt=-v_i/(R_{\rm in}C_f)$ to explain why the final output returns close to its starting value.
 
+## Sustainability design note on energy and response time
+
+The school is choosing the input filter for a sensor channel. Which matters more for that channel, following changes quickly or suppressing a 20 Hz disturbance? Choose a target before comparing runs. For example, the output should reach 63.2% of a new level **within 6 ms**, or the filter should pass **at most 70%** of a 20 Hz disturbance’s amplitude.
+
+1. **Model the rising edge.** Start time at the rising edge and use zero initial capacitor voltage. With input $v_i$ and output $v_o=V(A)$, incoming-positive KCL at A gives $(v_i-v_o)/R-C\,dv_o/dt=0$. Take the Laplace transform using $\mathcal{L}\{dv_o/dt\}=sV_o(s)$ and solve for $H(s)=V_o(s)/V_i(s)$. For an ideal 4 V step, write $V_o(s)=H(s)\,4/s$. Use partial fractions and the inverse transform to obtain $v_o(t)$ and identify $\tau$. The transform pairs $1/s\leftrightarrow 1$ and $1/(s+a)\leftrightarrow e^{-at}$ apply for $t\geq 0$.
+2. **Check your prediction with two runs.** Reuse the **470 nF** Part B trace. Change only C1 to **940 nF** (`940n`) and rerun with the same 10 kΩ resistor, pulse and transient settings. For each rising trace, read the first clock time at which **V(A) reaches 2.53 V** (63.2% of 4 V). Subtract the **1 ms** edge time and compare the elapsed time with your predicted $\tau$. Use the ideal 4 V level as the reference for both runs.
+3. **Compare filtering and stored energy.** Set $s=j2\pi f$ in your transfer function. At **20 Hz**, calculate the output-to-input amplitude ratio $|H|$ for each capacitor. The cutoff $f_c=1/(2\pi RC)$ helps you explain which frequencies are attenuated more strongly. On each rising trace, both capacitors pass **2.00 V**. Compare their stored energies at that voltage using $E_C=\tfrac12 CV^2$, and report in µJ. This is energy held in the capacitor at that instant.
+4. **Recommend one filter.** In the same PDF, give your short derivation and a two-row comparison of predicted and measured response time (ms), 20 Hz amplitude passed (%) and stored energy at 2.00 V (µJ). Use one measured time and one calculated comparison to explain which capacitor meets your target and what the school gives up by choosing it.
+
+**Grading.** Include this note in your Lab 10 PDF. It is worth 5% of the course grade. Earn one point each for a design criterion, measured evidence, a calculated comparison with units, an explanation of the trade-off and a justified recommendation.
+
 ## PDF lab report
 
 Submit **one PDF** named `ECE211_Lab10_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
 
 - **Part A.** Give the measured charging and discharging time constants. Compare the signed charge from the log with $C\Delta v_C$, using the measured endpoint voltages.
 - **Part B.** Insert a screenshot of your own RC circuit and a plot of $v_C$ and $i_C$ on aligned time axes. For each edge, give the edge time, cursor time, elapsed time and predicted and measured capacitor voltage at one $\tau$. Use the current sign to explain how the capacitor voltage changes through each edge.
+- **Design note.** Put your filter model, the two capacitor results and your recommendation in this PDF. [Energy and response-time instructions](#sustainability-design-note-on-energy-and-response-time)
 
 [Return to the semester outline](00-semester-outline.md)
 

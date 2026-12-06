@@ -2,6 +2,8 @@
 
 **What you should be able to do.** Identify both terminals of a signed voltage reading.
 
+**Hawaiʻi school monitoring station.** The school team is checking a battery connection before trusting its first sensor reading. Use P and ground to show a teammate exactly where to put the red and black probes. The later labs model individual station functions, each with its own circuit values.
+
 **Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
@@ -51,7 +53,7 @@ Choose **File → New Schematic** and save the blank sheet as **w01-build.asc** 
 Submit **one PDF** named `ECE211_Lab01_Lastname.pdf`, replacing `Lastname` with your last name. This first lab uses the [one-page report format](pdf-lab-report-guide.md#one-page-report) so you have time to settle into the course and set up LTspice.
 
 - **Part A.** Give the signed voltage at P relative to node 0. Identify whether you ran the starter or used its recorded reading.
-- **Part B.** Insert a screenshot of your own 3 V circuit showing P and ground. Under it, give your predicted and measured $V_P-V_0$ with units. Say which terminal is at the higher voltage.
+- **Part B.** Insert a screenshot of your own 3 V circuit showing P and ground. Under it, give your predicted and measured $V_P-V_0$ with units. In the caption, tell the person checking station power which terminal is higher and where you put the red probe.
 
 [Return to the semester outline](00-semester-outline.md)
 
