@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to study a circuit · ECE 211</title><meta name="description" content="Practice a voltage reading, work through eight ungraded circuit checks and connect predictions to the lab reports.">
+<meta name="theme-color" content="#064e4b">
+
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/course.css">
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">Ω</span><span>Circuit Analysis</span></a>
+<nav class="primary-nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="textbook/index.html">Textbook</a><a href="labs/index.html">Weekly labs</a><a href="study-guide.html" aria-current="page">Study guide</a><a href="labs/report-guide.html">Report guide</a></nav></div></header>
+<main id="main" tabindex="-1"><div class="wrap directory guide">
+      <p class="eyebrow">ECE 211 · Study guide</p>
+      <h1>How to study a circuit</h1>
+      <p class="lede">Pick a reading you can predict. Write down its sign, value and units before you run the circuit. If your result surprises you, find the first step where your drawing and the simulation disagree.</p>
+      <div class="directory-tools"><a class="button primary" href="#practice-by-chapter">Practice by chapter</a><a href="labs/index.html">Find this week’s lab</a></div>
+      <div class="first-reading">
+        <div><p class="eyebrow">Your first measurement</p>
+          <h2>What if you swap the leads?</h2>
+          <p>A Hawaiʻi school is building a monitoring station. Its battery supplies 5 V. Point to P and ground on the drawing. Predict the meter reading as drawn, then swap the leads in your head.</p>
+          <details><summary>Check both readings</summary>
+          <p>The meter subtracts the reference lead’s potential from the positive lead’s potential. As drawn, 5 V − 0 V gives +5 V. Reversing the leads gives 0 V − 5 V, or −5 V. You changed the reference. The battery still drives the same current.</p>
+          </details>
+          <div class="practice-links"><a href="textbook/01-circuit-variables.html#give-each-measurement-a-reference">Voltage references</a><a href="labs/01-read-one-voltage.html">Try Week 1 in LTspice</a></div>
+        </div>
+        <a class="guide-figure" href="media/f3b58162087bedc9a56e6d.png" title="Open full-size diagram"><img src="media/f3b58162087bedc9a56e6d.png" alt="A 5 V source and 1 kΩ resistor connect between P and ground. The meter’s positive lead touches P and its reference lead touches ground."></a>
+      </div>
+      <section class="guide-block" id="practice-by-chapter"><h2>Practice by chapter</h2>
+        <p>Choose a question and make a prediction. Each ungraded check offers a hint, a worked solution and a setting you can change. Your answers stay on this device.</p>
+        <ol class="skills-list"><li>
+      <div><a href="textbook/01-circuit-variables.html#self-check">Chapter 1 · Is the battery charging?</a><p>Use the passive sign convention to tell whether a battery absorbs or delivers power.</p></div>
+      <div><a href="textbook/01-circuit-variables.html#the-passive-sign-convention-and-absorbed-power">Passive sign convention</a><a href="labs/02-ohm-kcl-kvl.html">Week 2 lab</a></div>
+    </li><li>
+      <div><a href="textbook/02-elements-and-circuit-laws.html#self-check">Chapter 2 · Which way does the missing current flow?</a><p>Use Ohm’s law, KVL and KCL to find a missing branch current and interpret its sign.</p></div>
+      <div><a href="textbook/02-elements-and-circuit-laws.html#kirchhoffs-current-law-kcl">Kirchhoff’s current law</a><a href="labs/02-ohm-kcl-kvl.html">Week 2 lab</a></div>
+    </li><li>
+      <div><a href="textbook/03-resistive-networks.html#self-check">Chapter 3 · How far will the midpoint fall?</a><p>Reduce a loaded voltage divider and decide whether a sensor disturbs the reading.</p></div>
+      <div><a href="textbook/03-resistive-networks.html#predict-how-a-load-changes-a-divider">Divider loading</a><a href="labs/03-loaded-divider.html">Week 3 lab</a></div>
+    </li><li>
+      <div><a href="textbook/04-dc-analysis-methods.html#self-check">Chapter 4 · What will the replacement sensor draw?</a><p>Use open- and short-circuit measurements to predict the current in a new load.</p></div>
+      <div><a href="textbook/04-dc-analysis-methods.html#thévenin-and-norton-equivalents">Thévenin and Norton equivalents</a><a href="labs/06-equivalent-sources.html">Week 6 lab</a></div>
+    </li><li>
+      <div><a href="textbook/05-operational-amplifiers.html#self-check">Chapter 5 · Will the output reach a rail?</a><p>Predict the signed gain of an inverting amplifier and identify where its output clips.</p></div>
+      <div><a href="textbook/05-operational-amplifiers.html#output-saturation-and-clipping">Saturation and clipping</a><a href="labs/08-op-amp-gain-and-rails.html">Week 8 lab</a></div>
+    </li><li>
+      <div><a href="textbook/06-energy-storage-and-coupling.html#self-check">Chapter 6 · Can a current step move the voltage instantly?</a><p>Distinguish a jump in capacitor current from a change in capacitor voltage.</p></div>
+      <div><a href="textbook/06-energy-storage-and-coupling.html#capacitor-voltage-cannot-jump-instantaneously">Capacitor voltage continuity</a><a href="labs/10-rc-switching.html">Week 10 lab</a></div>
+    </li><li>
+      <div><a href="textbook/07-first-order-transients.html#self-check">Chapter 7 · Is the sensor ready to sample?</a><p>Use a time constant and two endpoints to check a first-order transient.</p></div>
+      <div><a href="textbook/07-first-order-transients.html#first-order-step-responses">First-order step responses</a><a href="labs/10-rc-switching.html">Week 10 lab</a></div>
+    </li><li>
+      <div><a href="textbook/08-second-order-transients.html#self-check">Chapter 8 · Which circuit will ring?</a><p>Compare damping in series and parallel RLC circuits with the same L and C.</p></div>
+      <div><a href="textbook/08-second-order-transients.html#predict-the-waveform-from-the-roots">Damping and roots</a><a href="labs/15-damping-and-roots.html">Week 15 lab</a></div>
+    </li></ol>
+      </section>
+      <section class="guide-block"><h2>When the numbers disagree</h2>
+        <div class="guide-pair"><div>
+          <h3>Check the signs</h3>
+          <p>For <strong>KCL</strong>, count current entering a node as positive. A 3 mA input splitting into 2 mA and 1 mA gives <strong>+3 mA − 2 mA − 1 mA = 0</strong>.</p>
+          <p>For <strong>KVL</strong>, choose a loop direction. Count each crossing from + to − as a positive drop. A 9 V rise and two drops give <strong>−9 V + 3 V + 6 V = 0</strong>. <a href="labs/02-ohm-kcl-kvl.html">Check both laws in Week 2</a>.</p>
+        </div><div>
+          <h3>Test one explanation</h3>
+          <p>A 12 V divider gave 6 V yesterday and 3 V today. Did the supply change, or did a sensor draw current? Measure the supply, disconnect the sensor, then compare the two midpoint readings. <a href="textbook/03-resistive-networks.html#predict-how-a-load-changes-a-divider">Review the divider model</a>.</p>
+          <p>When asking a classmate, instructor or AI tutor for help, give your prediction and measurement. Try “I expected 6 V at X relative to ground and measured 3 V with the sensor connected. Which two connections should I check first? Give me one hint and wait.”</p>
+        </div></div>
+      </section>
+      <section class="guide-block"><h2>From a prediction to a lab report</h2>
+        <div class="guide-pair"><div>
+          <h3>Analyze the starter</h3>
+          <p>For Weeks 1–15, open the lab’s assigned reading and download its starter. Extract ZIP files first. Keep each <code>.plt</code> with its matching <code>.asc</code>. Open the schematic in LTspice, run it and compare the same two nodes or the same branch arrow you used on paper.</p>
+          <p><a href="downloads/ECE211-LTspice-starters.zip" download="ECE211-LTspice-starters.zip">All LTspice starters (ZIP)</a> · <a href="labs/semester-outline.html#building-a-schematic-in-ltspice">Schematic controls</a></p>
+        </div><div>
+          <h3>Evaluate and create</h3>
+          <p>Build Part B on a blank sheet. Decide what evidence would distinguish two explanations. In your report, connect the measured value to the decision it supports. Include the design note in Weeks 3, 10 and 15. <a href="labs/report-guide.html">PDF report guide</a></p>
+          <p>In Week 16, apply the same reasoning to a house. Change one design choice, compare annual net energy in kWh and recommend an option to the homeowner. <a href="labs/16-aladdin-net-zero-house.html">Aladdin workbook activity</a></p>
+        </div></div>
+      </section>
+    </div></main>
+<footer><div class="wrap foot-inner"><span><b>ECE 211</b> · Kapiʻolani Community College</span><nav aria-label="Course resources"><a href="study-guide.html#practice-by-chapter">Practice by chapter</a><a href="labs/semester-outline.html">Semester outline</a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></nav></div></footer></body></html>

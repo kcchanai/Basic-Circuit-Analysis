@@ -33,15 +33,19 @@ export const units = [
   },
 ];
 
+export const pdfArchive = "downloads/ECE211-chapters.zip";
+export const starterArchive = "downloads/ECE211-LTspice-starters.zip";
+export const studyRoute = "study-guide.html";
+
 export const chapterDescriptions = [
-  "Reference directions, the passive sign convention, power and energy.",
-  "Ohm’s law, KCL, KVL, and independent and dependent sources.",
-  "Series and parallel reductions, voltage division, current division and loading.",
-  "Node voltages, mesh currents, source transformations and equivalent circuits.",
-  "Ideal op amps, negative feedback, saturation and amplifier configurations.",
-  "Capacitor voltage, inductor current, continuity and energy storage.",
-  "Natural and step responses of RC and RL circuits and their time constants.",
-  "Series and parallel RLC responses, characteristic roots and damping.",
+  "Mark voltage and current references, then use the passive sign convention to track power and energy.",
+  "Apply Ohm’s law, KCL and KVL to circuits with independent and dependent sources.",
+  "Reduce series and parallel networks, divide voltage and current, and predict loading errors.",
+  "Choose node or mesh equations, transform sources, and check Thévenin and Norton equivalents.",
+  "Use feedback to predict ideal op amp gain, combine signals and locate saturation limits.",
+  "Trace stored energy and explain why capacitor voltage and inductor current stay continuous.",
+  "Calculate time constants and predict natural and step responses in RC and RL circuits.",
+  "Use characteristic roots to explain damping and natural and step responses in series and parallel RLC circuits.",
 ];
 
 export const quickTopics = [
@@ -53,11 +57,19 @@ export const quickTopics = [
   [2, "Ohm’s law", "ohms-law"],
   [2, "KCL", "kirchhoffs-current-law-kcl"],
   [2, "KVL", "kirchhoffs-voltage-law-kvl"],
+  [2, "Dependent sources", "dependent-sources-and-their-four-types"],
+  [3, "Divider loading", "predict-how-a-load-changes-a-divider"],
   [4, "Node-voltage method", "node-voltage-method"],
   [4, "Mesh-current method", "mesh-current-method"],
+  [4, "Source transformations", "source-transformations"],
   [4, "Thévenin and Norton", "thévenin-and-norton-equivalents"],
   [5, "Op amp saturation", "output-saturation-and-clipping"],
+  [6, "Capacitor voltage", "capacitor-voltage-cannot-jump-instantaneously"],
+  [6, "Inductor current", "inductor-current-cannot-jump-instantaneously"],
+  [7, "RC and RL natural responses", "first-order-natural-responses"],
+  [7, "RC and RL step responses", "first-order-step-responses"],
   [8, "RLC damping", "predict-the-waveform-from-the-roots"],
+  [8, "Series RLC waveforms", "what-changes-when-only-the-series-resistance-changes"],
 ];
 
 export function unitOf(item) {

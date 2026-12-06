@@ -6,8 +6,10 @@ import MarkdownIt from "markdown-it";
 import texmath from "markdown-it-texmath";
 import katex from "katex";
 import GithubSlugger from "github-slugger";
-import { directory, esc, home, reader, relative } from "../site/layout.mjs";
-import { quickTopics, unitOf } from "../site/course.mjs";
+import { zipSync } from "fflate";
+import { directory, esc, home, reader, relative, studyGuide } from "../site/layout.mjs";
+import { checks, practiceBlock } from "../site/practice.mjs";
+import { pdfArchive, quickTopics, starterArchive, studyRoute, unitOf } from "../site/course.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = path.join(root, "docs");
@@ -57,6 +59,8 @@ function register(folder, name, kind) {
     markdown,
     headings: [],
     readChapters: [],
+    starters: new Set(),
+    figures: new Map(),
     figureCount: 0,
   };
   pages.set(key, item);
@@ -75,6 +79,28 @@ register(labFolder, "00-semester-outline.md", "schedule");
 register(labFolder, "pdf-lab-report-guide.md", "report");
 if (chapters.length !== 8 || labs.length !== 16)
   throw new Error("Expected eight chapters and sixteen weekly labs.");
+
+// Store the files side by side. The PDF topic index uses relative filenames,
+// and LTspice looks for a plot file with the same base name as a schematic.
+function archive(route, paths) {
+  const entries = {};
+  for (const file of [...paths].sort()) {
+    const name = posix.basename(file);
+    if (!files.has(file) || Object.hasOwn(entries, name))
+      throw new Error("Missing or duplicate archive member: " + file);
+    entries[name] = files.get(file);
+  }
+  // Stable timestamps keep unchanged archives identical across rebuilds.
+  put(route, zipSync(entries, { mtime: new Date(2000, 0, 1), level: 6 }));
+}
+
+for (const chapter of chapters) {
+  const filename = "ECE211-" + posix.basename(chapter.key, ".md") + ".pdf";
+  chapter.pdf = "downloads/chapters/" + filename;
+  chapter.check = checks[chapter.number];
+  copy(source(posix.join(bookFolder, "Chapter PDFs", filename)), chapter.pdf);
+}
+archive(pdfArchive, chapters.map((c) => c.pdf));
 const downloads = new Set();
 for (const name of namesIn(labFolder + "/starters").filter((n) =>
   /\.(asc|plt)$/i.test(n),
@@ -83,11 +109,12 @@ for (const name of namesIn(labFolder + "/starters").filter((n) =>
   downloads.add(key);
   copy(source(key), "downloads/" + key);
 }
+archive(starterArchive, [...downloads].map((key) => "downloads/" + key));
 
 function storeImages(item) {
   return item.markdown.replace(
-    /^(\[[^\]\n]+\]:\s*)<data:image\/png;base64,([A-Za-z0-9+/=]+)>\r?$/gm,
-    (_, prefix, base64) => {
+    /^(\[([^\]\n]+)\]:\s*)<data:image\/png;base64,([A-Za-z0-9+/=]+)>\r?$/gm,
+    (_, prefix, label, base64) => {
       const bytes = Buffer.from(base64, "base64");
       if (bytes.subarray(1, 4).toString() !== "PNG")
         throw new Error("Invalid PNG in " + item.key);
@@ -97,6 +124,7 @@ function storeImages(item) {
         .digest("hex")
         .slice(0, 22);
       const route = "media/" + hash + ".png";
+      item.figures.set(label, route);
       if (!images.has(route)) {
         images.set(route, {
           width: bytes.readUInt32BE(16),
@@ -194,6 +222,7 @@ function rewriteLink(token, item) {
     ? posix.normalize(posix.join(posix.dirname(item.key), target))
     : item.key;
   if (downloads.has(key)) {
+    item.starters.add(key);
     token.attrSet("href", relative(item.route, "downloads/" + key));
     token.attrSet("download", posix.basename(key));
     return;
@@ -265,7 +294,17 @@ for (const item of pages.values()) {
   }
   if (tokens[0]?.tag !== "h1" || tokens[2]?.type !== "heading_close")
     throw new Error("Expected a top-level title in " + item.key);
-  item.body = md.renderer.render(tokens.slice(3), md.options, env);
+  const render = (start, end) => md.renderer.render(tokens.slice(start, end), md.options, env);
+  if (item.kind === "chapter") {
+    const review = tokens.findIndex((token) => token.attrGet("id") === "chapter-review");
+    const lab = labs.find((entry) => entry.number === item.check.week);
+    if (review < 0 || !lab) throw new Error("Missing review or practice lab for " + item.key);
+    const position = item.headings.findIndex((h) => h.id === "chapter-review");
+    item.headings.splice(position, 0, { id: "self-check", level: 2, text: "Practice and feedback" });
+    item.body = render(3, review) + practiceBlock(item, lab) + render(review);
+  } else {
+    item.body = render(3);
+  }
   const expected = (item.markdown.match(/^!\[/gm) ?? []).length;
   if (item.figureCount !== expected)
     throw new Error("Figure count mismatch in " + item.key);
@@ -278,11 +317,33 @@ function checkFragment(item, id, from) {
 }
 for (const ref of references)
   checkFragment(pages.get(ref.to), ref.fragment, ref.from);
-for (const [n, , id] of [
-  ...quickTopics,
-  [1, "", "book-topic-index"],
-  [8, "", "what-changes-when-only-the-series-resistance-changes"],
-]) {
+for (const chapter of chapters) {
+  checkFragment(chapter, chapter.check.section, "self-check");
+  if (!labs.some((lab) => lab.number === chapter.check.week && lab.readChapters.includes(chapter.number)))
+    throw new Error("Practice lab does not assign " + chapter.key);
+}
+for (const lab of labs) {
+  checkFragment(lab, "read-first", "lab shortcuts");
+  checkFragment(lab, lab.starters.size ? "pdf-lab-report" : "submit-your-workbook", "lab shortcuts");
+  for (const key of lab.starters) {
+    if (key.endsWith(".asc")) {
+      const plot = key.replace(/\.asc$/, ".plt");
+      if (downloads.has(plot)) lab.starters.add(plot);
+    }
+  }
+  if (lab.starters.size > 1) {
+    lab.bundle = `downloads/ECE211-week-${String(lab.number).padStart(2, "0")}.zip`;
+    archive(lab.bundle, [...lab.starters].map((key) => "downloads/" + key));
+  } else if (lab.starters.size === 1) {
+    lab.bundle = "downloads/" + [...lab.starters][0];
+  } else if (unitOf(lab).chapters.length) {
+    throw new Error("Missing LTspice starter for " + lab.key);
+  }
+}
+checkFragment(chapters[0], "book-topic-index", "textbook index");
+checkFragment(chapters[0], "give-each-measurement-a-reference", "study guide");
+checkFragment(pages.get(labFolder + "/00-semester-outline.md"), "building-a-schematic-in-ltspice", "study guide");
+for (const [n, , id] of quickTopics) {
   checkFragment(
     chapters.find((p) => p.number === n),
     id,
@@ -291,7 +352,8 @@ for (const [n, , id] of [
 }
 for (const item of pages.values())
   put(item.route, reader(item, item.body, chapters, labs));
-put("index.html", home(chapters));
+put("index.html", home(chapters, labs));
+put(studyRoute, studyGuide(chapters, labs));
 put("textbook/index.html", directory("chapter", chapters));
 put("labs/index.html", directory("lab", labs));
 
@@ -301,6 +363,7 @@ const finalLab = relative(formerReview, labs.find((item) => item.number === 16).
 put(formerReview, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Week 16 · Aladdin</title><meta http-equiv="refresh" content="0;url=${esc(finalLab)}"><p><a href="${esc(finalLab)}">Open the Week 16 Aladdin lab</a></p></html>`);
 
 copy(path.join(root, "site/course.css"), "assets/course.css");
+copy(path.join(root, "site/practice.js"), "assets/practice.js");
 copy(path.join(root, "site/assets/series-step.png"), "assets/series-step.png");
 const pkg = (p) => path.join(root, "node_modules", p);
 copy(
@@ -362,5 +425,5 @@ const figures = [...pages.values()].reduce(
   0,
 );
 console.log(
-  `Built ${chapters.length} chapters, ${labs.length} labs, the semester outline and report guide. Verified ${references.length} content links, ${figures} figure placements and ${downloads.size} LTspice downloads.`,
+  `Built ${chapters.length} chapters, ${labs.length} labs, the study guide, semester outline and report guide. Verified ${references.length} content links, ${figures} figure placements and ${downloads.size} LTspice downloads.`,
 );

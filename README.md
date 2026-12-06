@@ -1,8 +1,8 @@
 # Basic Circuit Analysis
 
-An open educational textbook and weekly lab guide for ECE 211 at Kapiʻolani Community College. [Read the textbook](https://kcchanai.github.io/Basic-Circuit-Analysis/textbook/) or [browse the weekly labs](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/).
+An open educational textbook and weekly lab guide for ECE 211 at Kapiʻolani Community College. [Read the textbook](https://kcchanai.github.io/Basic-Circuit-Analysis/textbook/), [try a chapter self-check](https://kcchanai.github.io/Basic-Circuit-Analysis/study-guide.html#practice-by-chapter) or [browse the weekly labs](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/).
 
-For offline reading, clone the repository or extract its ZIP download and open **docs/index.html** in a browser.
+For offline reading, extract the [eight chapter PDFs](https://kcchanai.github.io/Basic-Circuit-Analysis/downloads/ECE211-chapters.zip) in one folder. To use the interactive checks offline, download and extract the repository and open **docs/index.html** in a browser. The checks run locally and collect no scores.
 
 | Course unit | Textbook | Weekly labs |
 |---|---|---|
@@ -11,13 +11,14 @@ For offline reading, clone the repository or extract its ZIP download and open *
 | Second-order RLC circuits | Chapter 8 | Weeks 13–15 |
 | Net-zero house design | [Aladdin student materials](https://intofuture.org/aladdin-gencad-house-unit.html) | Week 16 |
 
-The textbook pages include section navigation and links to the labs that assign each chapter. The first 15 labs link to OER readings, starter schematics and PDF report requirements. Download an **.asc** and its matching **.plt** into the same folder when using saved traces. Week 16 links to Aladdin and its student workbook. Students submit their completed workbook as a PDF.
+Each chapter links to the labs that assign it. For Weeks 1–15, use the download at the top of the lab or extract [all LTspice starters](https://kcchanai.github.io/Basic-Circuit-Analysis/downloads/ECE211-LTspice-starters.zip). Keep each **.asc** and its matching **.plt** together. Week 16 links to Aladdin and its student workbook. Students submit their completed workbook as a PDF.
 
 ## Editing the course
 
-- [Textbook Markdown](content/Open%20Textbook/) contains the eight chapters with embedded figures.
+- [Textbook sources](content/Open%20Textbook/) contain the eight chapters with embedded figures. Update the corresponding file in `Chapter PDFs/` whenever a chapter changes. Keep the PDF filenames together so cross-chapter links resolve.
 - [Lab guide Markdown and starters](content/LTspice%20Lab%20Guide/) contains the 16 handouts, semester outline, report guide and simulation files.
 - [Site layout](site/) contains the navigation, course units, styling and cover chart. The chart uses the Chapter 8 series RLC example with a 1 V step, a 0.25 H inductor and a 100 µF capacitor.
+- [Practice cases](site/practice.mjs) define the questions, hints, worked answers and reading targets. [Browser behavior](site/practice.js) checks predictions and draws the transient plots. These activities supplement the source chapters on the website.
 
 After changing the Markdown or layout, use Node.js 22 or newer to rebuild the reader.
 
@@ -26,7 +27,7 @@ npm ci
 npm run build
 ```
 
-The build writes **docs/**, renders equations with KaTeX, resolves links to section headings and includes downloadable copies of the Markdown and LTspice files. Commit the source changes and the rebuilt pages together. All assets needed to read the site are local.
+The build writes **docs/**, renders equations with KaTeX and checks section links. The homepage uses each lab’s **Read first** links to match chapters to weeks. Weekly downloads use the linked schematics, including reused earlier circuits and their matching plots. The build also bundles the full PDF and LTspice collections. Commit the source changes and rebuilt pages together. GitHub Pages publishes `/docs` from `main`.
 
 For a local HTTP preview from the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --directory docs` and open `http://127.0.0.1:8000`. The build runs locally and does not deploy the site.
 

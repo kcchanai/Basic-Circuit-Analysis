@@ -2,6 +2,9 @@ import path from "node:path";
 import {
   units,
   chapterDescriptions,
+  pdfArchive,
+  starterArchive,
+  studyRoute,
   quickTopics,
   unitOf,
   rangeName,
@@ -35,10 +38,11 @@ const navItems = [
   ["index.html", "Overview"],
   [chapterIndex, "Textbook"],
   [labIndex, "Weekly labs"],
+  [studyRoute, "Study guide"],
   [report, "Report guide"],
 ];
 
-function page(route, title, active, content, description) {
+function page(route, title, active, content, description, script = "") {
   const current = (entry) =>
     entry === active
       ? ' aria-current="' + (route === entry ? "page" : "location") + '"'
@@ -46,16 +50,20 @@ function page(route, title, active, content, description) {
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} · ECE 211</title><meta name="description" content="${esc(description)}">
+<meta name="theme-color" content="#064e4b">
+${script ? `<script src="${relative(route, script)}" defer></script>` : ""}
 <link rel="stylesheet" href="${relative(route, "assets/katex/katex.min.css")}"><link rel="stylesheet" href="${relative(route, "assets/course.css")}">
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap mast-inner"><a class="brand" href="${relative(route, "index.html")}"><span class="brand-mark" aria-hidden="true">Ω</span><span>Circuit Analysis</span></a>
 <nav class="primary-nav" aria-label="Main navigation">${navItems.map(([to, label]) => navLink(route, to, label, current(to))).join("")}</nav></div></header>
 <main id="main" tabindex="-1">${content}</main>
-<footer><div class="wrap foot-inner"><span><b>ECE 211</b> · Kapiʻolani Community College</span><span>Course materials · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></div></footer></body></html>`;
+<footer><div class="wrap foot-inner"><span><b>ECE 211</b> · Kapiʻolani Community College</span><nav aria-label="Course resources"><a href="${relative(route, studyRoute)}#practice-by-chapter">Practice by chapter</a>${navLink(route, semester, "Semester outline")}<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></nav></div></footer></body></html>`;
 }
-const rangeLink = (route, to, unit, label) =>
-  `<a href="${relative(route, to)}#${unit.id}">${label}</a>`;
-export function home(chapters) {
+const labsFor = (item, labs) => labs.filter((l) => l.readChapters.includes(item.number));
+const fileLink = (route, target, label) =>
+  navLink(route, target, label, ` download="${esc(path.posix.basename(target))}"`);
+
+export function home(chapters, labs) {
   const route = "index.html";
   const chapter = (n) => chapters.find((item) => item.number === n);
   const topics = quickTopics
@@ -64,13 +72,12 @@ export function home(chapters) {
         `<a href="${relative(route, chapter(n).route)}#${esc(id)}">${esc(label)}</a>`,
     )
     .join("");
-  const unitsHtml = units
-    .map(
-      (u, i) => `<article class="unit-card unit-${i + 1}">
-<p class="range">${rangeName("Week", u.weeks)}</p><h3>${esc(u.title)}</h3><p>${esc(u.blurb)}</p>
-<div class="unit-links">${u.chapters.length ? rangeLink(route, chapterIndex, u, rangeName("Chapter", u.chapters)) : ""}${rangeLink(route, labIndex, u, rangeName("Lab", u.weeks))}</div></article>`,
-    )
-    .join("");
+  const rows = chapters.map((item) => {
+    const weeks = labsFor(item, labs).map((lab) =>
+      navLink(route, lab.route, prefix(lab), ` aria-label="Week ${lab.number} lab · ${esc(lab.title)}"`)
+    ).join("");
+    return `<li><a class="chapter-link" href="${relative(route, item.route)}"><span class="entry-number">${String(item.number).padStart(2, "0")}</span>${esc(item.title)}</a><div class="week-links">${weeks}</div></li>`;
+  }).join("");
   return page(
     route,
     "Basic Circuit Analysis",
@@ -78,15 +85,25 @@ export function home(chapters) {
     `<div class="hero-band"><div class="wrap hero">
 <div class="hero-copy"><p class="eyebrow">ECE 211 <span>·</span> Kapiʻolani Community College</p>
 <h1>Basic Circuit<br>Analysis</h1>
-<p class="hero-intro">Learn to predict what a circuit will do, then test your reasoning in LTspice. Follow the eight chapters in order or go straight to this week’s experiment.</p>
+<p class="hero-intro">Predict a meter reading, change a circuit and see what happens. Check your reasoning in each chapter, then test it in LTspice.</p>
 <div class="actions">${navLink(route, chapters[0].route, "Read Chapter 1", ' class="button primary"')}${navLink(route, labIndex, "Find a weekly lab", ' class="button secondary"')}</div></div>
-<figure class="cover"><div class="plot-title"><div><p>Series RLC</p><h2>Step response</h2></div><span>1 V step</span></div>
+<figure class="cover"><div class="plot-title"><div><p>Series RLC · Chapter 8</p><h2>Which trace rings?</h2></div><span>1 V step</span></div>
 <img src="assets/series-step.png" width="1080" height="520" alt="For a 1 V step, the 20 ohm series RLC overshoots and rings. The 100 ohm response is critical and the 250 ohm response approaches 1 V more slowly.">
 <div class="plot-legend" aria-label="Series resistances"><span><i></i>20 Ω</span><span><i></i>100 Ω</span><span><i></i>250 Ω</span></div>
-<figcaption><span>L = 0.25 H · C = 100 µF</span><a href="${relative(route, chapter(8).route)}#what-changes-when-only-the-series-resistance-changes">Damping in Chapter 8</a></figcaption></figure>
+<figcaption><span>L = 0.25 H · C = 100 µF</span><a href="${relative(route, chapter(8).route)}#self-check">Try a different resistance →</a></figcaption></figure>
 </div></div>
-<section class="wrap home-units"><div class="section-top"><h2>Course units</h2>${navLink(route, semester, "16-week schedule")}</div>
-<div class="unit-grid">${unitsHtml}</div></section>
+<div class="wrap home-body">
+  <section id="chapters"><div class="section-top"><h2>Chapters and labs</h2>${navLink(route, semester, "16-week schedule")}</div>
+    <ol class="home-chapters">${rows}</ol>
+    <div class="capstone"><span class="range">Week 16</span>${navLink(route, labs.at(-1).route, "Design a net-zero house with Aladdin →")}</div>
+  </section>
+  <aside class="resources"><h2>Study materials</h2>
+    <p>${navLink(route, studyRoute, "How to study a circuit")}<span>Start with a voltmeter, then try a self-check for each chapter.</span></p>
+    <p>${fileLink(route, pdfArchive, "All eight chapter PDFs (ZIP)")}<span>Keep the extracted files together to use the chapter links offline.</span></p>
+    <p>${fileLink(route, starterArchive, "All LTspice starters (ZIP)")}<span>Get the schematics and saved plots for Weeks 1–15.</span></p>
+    <p>${navLink(route, report, "Writing your lab report")}<span>See an example and check what belongs in your PDF.</span></p>
+  </aside>
+</div>
 <section class="wrap quick"><div class="section-top"><h2>Find a concept</h2><a href="${relative(route, chapter(1).route)}#book-topic-index">Full topic index</a></div><div class="topic-links">${topics}</div></section>`,
     "Open textbook, fifteen LTspice labs and an Aladdin design workbook for ECE 211 Circuit Analysis at Kapiʻolani Community College.",
   );
@@ -106,7 +123,7 @@ export function directory(kind, items) {
           return `<li><a class="catalog-row" href="${relative(route, item.route)}"><span class="entry-number">${book ? "Chapter" : "Week"} ${String(item.number).padStart(2, "0")}</span><div><h3>${esc(item.title)}</h3>${description}</div></a></li>`;
         })
         .join("");
-      return `<section id="${u.id}" class="catalog-section unit-${i + 1}"><p class="range">${rangeName("Week", u.weeks)}</p><h2>${esc(u.title)}</h2><ul class="catalog-list">${rows}</ul></section>`;
+      return `<section id="${u.id}" class="catalog-section unit-${i + 1}"><p class="range">${rangeName("Week", u.weeks)}</p><h2>${esc(u.title)}</h2><p class="unit-intro">${esc(u.blurb)}</p><ul class="catalog-list">${rows}</ul></section>`;
     })
     .join("");
   const jumps = shownUnits
@@ -120,11 +137,75 @@ export function directory(kind, items) {
     `<div class="wrap directory"><p class="eyebrow">ECE 211 · ${book ? "Open textbook" : "Lab guide"}</p><h1>${title}</h1>
 <p class="lede">${book ? "Eight chapters, from voltage references to second-order RLC transients. Each chapter links to the labs that use its sections." : "Weeks 1–15 use LTspice. Week 16 uses Aladdin to design a net-zero house. Choose a week for the activity and PDF submission instructions."}</p>
 <div class="directory-tools">${book ? navLink(route, items[0].route, "Read Chapter 1", ' class="button primary"') : navLink(route, semester, "Semester outline", ' class="button primary"')}
-${book ? `<a class="text-link" href="${relative(route, items[0].route)}#book-topic-index">Book topic index</a>` : navLink(route, report, "PDF report instructions", ' class="text-link"')}</div>
+${book ? `<a class="text-link" href="${relative(route, items[0].route)}#book-topic-index">Book topic index</a>` : navLink(route, report, "PDF report instructions", ' class="text-link"')}
+${book ? fileLink(route, pdfArchive, "All chapter PDFs (ZIP)") : fileLink(route, starterArchive, "All LTspice starters (ZIP)")}</div>
 <div class="catalog-layout"><aside class="catalog-rail"><p class="rail-title">Course units</p><nav aria-label="Course units">${jumps}</nav></aside><div>${groups}</div></div></div>`,
     book
       ? "Browse the eight open textbook chapters by course unit."
       : "Browse fifteen LTspice experiments and the Week 16 Aladdin design workbook.",
+  );
+}
+
+export function studyGuide(chapters, labs) {
+  const route = studyRoute;
+  const diagram = labs[0].figures.get("a01");
+  if (!diagram) throw new Error("The study guide needs the Week 1 starter diagram.");
+  const skills = chapters.map((chapter) => {
+    const { check } = chapter;
+    const url = relative(route, chapter.route);
+    return `<li>
+      <div><a href="${url}#self-check">Chapter ${chapter.number} · ${esc(check.title)}</a><p>${esc(check.skill)}</p></div>
+      <div><a href="${url}#${esc(check.section)}">${esc(check.concept)}</a>${navLink(route, labs[check.week - 1].route, `Week ${check.week} lab`)}</div>
+    </li>`;
+  }).join("");
+  return page(
+    route,
+    "How to study a circuit",
+    route,
+    `<div class="wrap directory guide">
+      <p class="eyebrow">ECE 211 · Study guide</p>
+      <h1>How to study a circuit</h1>
+      <p class="lede">Pick a reading you can predict. Write down its sign, value and units before you run the circuit. If your result surprises you, find the first step where your drawing and the simulation disagree.</p>
+      <div class="directory-tools"><a class="button primary" href="#practice-by-chapter">Practice by chapter</a>${navLink(route, labIndex, "Find this week’s lab")}</div>
+      <div class="first-reading">
+        <div><p class="eyebrow">Your first measurement</p>
+          <h2>What if you swap the leads?</h2>
+          <p>A Hawaiʻi school is building a monitoring station. Its battery supplies 5 V. Point to P and ground on the drawing. Predict the meter reading as drawn, then swap the leads in your head.</p>
+          <details><summary>Check both readings</summary>
+          <p>The meter subtracts the reference lead’s potential from the positive lead’s potential. As drawn, 5 V − 0 V gives +5 V. Reversing the leads gives 0 V − 5 V, or −5 V. You changed the reference. The battery still drives the same current.</p>
+          </details>
+          <div class="practice-links"><a href="${chapters[0].route}#give-each-measurement-a-reference">Voltage references</a>${navLink(route, labs[0].route, "Try Week 1 in LTspice")}</div>
+        </div>
+        <a class="guide-figure" href="${diagram}" title="Open full-size diagram"><img src="${diagram}" alt="A 5 V source and 1 kΩ resistor connect between P and ground. The meter’s positive lead touches P and its reference lead touches ground."></a>
+      </div>
+      <section class="guide-block" id="practice-by-chapter"><h2>Practice by chapter</h2>
+        <p>Choose a question and make a prediction. Each ungraded check offers a hint, a worked solution and a setting you can change. Your answers stay on this device.</p>
+        <ol class="skills-list">${skills}</ol>
+      </section>
+      <section class="guide-block"><h2>When the numbers disagree</h2>
+        <div class="guide-pair"><div>
+          <h3>Check the signs</h3>
+          <p>For <strong>KCL</strong>, count current entering a node as positive. A 3 mA input splitting into 2 mA and 1 mA gives <strong>+3 mA − 2 mA − 1 mA = 0</strong>.</p>
+          <p>For <strong>KVL</strong>, choose a loop direction. Count each crossing from + to − as a positive drop. A 9 V rise and two drops give <strong>−9 V + 3 V + 6 V = 0</strong>. <a href="${labs[1].route}">Check both laws in Week 2</a>.</p>
+        </div><div>
+          <h3>Test one explanation</h3>
+          <p>A 12 V divider gave 6 V yesterday and 3 V today. Did the supply change, or did a sensor draw current? Measure the supply, disconnect the sensor, then compare the two midpoint readings. <a href="${chapters[2].route}#predict-how-a-load-changes-a-divider">Review the divider model</a>.</p>
+          <p>When asking a classmate, instructor or AI tutor for help, give your prediction and measurement. Try “I expected 6 V at X relative to ground and measured 3 V with the sensor connected. Which two connections should I check first? Give me one hint and wait.”</p>
+        </div></div>
+      </section>
+      <section class="guide-block"><h2>From a prediction to a lab report</h2>
+        <div class="guide-pair"><div>
+          <h3>Analyze the starter</h3>
+          <p>For Weeks 1–15, open the lab’s assigned reading and download its starter. Extract ZIP files first. Keep each <code>.plt</code> with its matching <code>.asc</code>. Open the schematic in LTspice, run it and compare the same two nodes or the same branch arrow you used on paper.</p>
+          <p>${fileLink(route, starterArchive, "All LTspice starters (ZIP)")} · <a href="${semester}#building-a-schematic-in-ltspice">Schematic controls</a></p>
+        </div><div>
+          <h3>Evaluate and create</h3>
+          <p>Build Part B on a blank sheet. Decide what evidence would distinguish two explanations. In your report, connect the measured value to the decision it supports. Include the design note in Weeks 3, 10 and 15. ${navLink(route, report, "PDF report guide")}</p>
+          <p>In Week 16, apply the same reasoning to a house. Change one design choice, compare annual net energy in kWh and recommend an option to the homeowner. ${navLink(route, labs.at(-1).route, "Aladdin workbook activity")}</p>
+        </div></div>
+      </section>
+    </div>`,
+    "Practice a voltage reading, work through eight ungraded circuit checks and connect predictions to the lab reports.",
   );
 }
 
@@ -148,7 +229,7 @@ export function reader(item, body, chapters, labs) {
       : null;
   const context = book ? labIndex : chapterIndex;
   const related = book
-    ? labs.filter((l) => l.readChapters.includes(item.number))
+    ? labsFor(item, labs)
     : weekly
       ? chapters.filter((c) => item.readChapters.includes(c.number))
       : [];
@@ -169,21 +250,35 @@ export function reader(item, body, chapters, labs) {
       ? `<a href="${relative(route, x.route)}"><small>${part} · ${prefix(x)}</small><span>${esc(x.title)}</span></a>`
       : "";
   const secondary = book ? "Related weekly labs" : "Assigned chapters";
-  const chapterResource = `<a href="${relative(route, "downloads/" + item.key)}" download="${esc(path.posix.basename(item.key))}">Download Markdown</a>`;
+  const tools = [];
+  if (book) {
+    tools.push('<a href="#self-check" class="button primary">Try a self-check</a>');
+    tools.push(navLink(route, item.pdf, "Chapter PDF"));
+    tools.push('<a href="#related">Related labs</a>');
+  }
+  if (weekly) {
+    tools.push(`<a href="#read-first" class="button primary">${item.bundle ? "Assigned reading" : "Aladdin and workbook"}</a>`);
+    if (item.bundle)
+      tools.push(fileLink(route, item.bundle, item.bundle.endsWith(".zip") ? "Starter files (ZIP)" : "Starter schematic (.asc)"));
+    tools.push(`<a href="#${item.bundle ? "pdf-lab-report" : "submit-your-workbook"}">What to submit</a>`);
+  }
+  tools.push(fileLink(route, "downloads/" + item.key, "Download Markdown"));
   return page(
     route,
     (book || weekly ? prefix(item) + " · " : "") + item.title,
     book ? chapterIndex : kind === "report" ? report : labIndex,
     `<div class="wrap read-head"><div class="crumb">${navLink(route, book ? chapterIndex : labIndex, book ? "Textbook" : "Weekly labs")}<span aria-hidden="true">/</span><span>${book || weekly ? prefix(item) : section}</span></div>
   <h1 id="${esc(item.headings[0].id)}">${esc(item.title)}</h1>
-  <div class="read-meta">${book || weekly ? `<span>${esc(unitOf(item).title)}</span>` : ""}${weekly && isShortLab(item.number) ? "<span>One-page report</span>" : ""}${chapterResource}</div></div>
+  <div class="read-meta">${book || weekly ? `<span>${esc(unitOf(item).title)}</span>` : ""}${book ? `<span>Related weeks · ${related.map((l) => l.number).join(", ")}</span>` : ""}${weekly && isShortLab(item.number) ? "<span>One-page report</span>" : ""}</div>
+  <nav class="reader-tools" aria-label="Page resources">${tools.join("")}</nav></div>
   <div class="wrap reader-layout"><aside class="reader-rail">
   <div class="desktop-contents"><p class="rail-title">On this page</p><nav aria-label="On this page">${tocLinks}</nav></div>
   <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page">${tocLinks}</nav></details>
   </aside><div class="read-column"><article class="prose">${body}</article>
-${related.length ? `<section class="related"><div class="section-top"><h2>${secondary}</h2>${navLink(route, context, book ? "All weekly labs" : "All chapters")}</div><div>${relatedLinks}</div></section>` : ""}
+${related.length ? `<section id="related" class="related"><div class="section-top"><h2>${secondary}</h2>${navLink(route, context, book ? "All weekly labs" : "All chapters")}</div><div>${relatedLinks}</div></section>` : ""}
 ${previous || next ? `<nav class="pager" aria-label="Reading order">${nav("Previous", previous)}${nav("Next", next)}</nav>` : ""}
   </div></div>`,
     item.title + " · ECE 211 Circuit Analysis course materials.",
+    book ? "assets/practice.js" : "",
   );
 }
