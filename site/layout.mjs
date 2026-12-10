@@ -209,6 +209,17 @@ export function studyGuide(chapters, labs) {
   );
 }
 
+const chapterTutors = {
+  1: { id: "b890d250-83a0-4e27-96eb-ff70799b7063", prompt: "Predict how reversing a current reference changes the sign of calculated power when the voltage reference stays fixed." },
+  2: { id: "c3905238-8289-450e-a7ed-c671e321bd01", prompt: "Choose a loop direction and explain the sign of each voltage drop before writing KVL." },
+  3: { id: "940830c8-c3ab-4725-ae38-750c2f78244e", prompt: "Predict what happens to a voltage divider’s output when you connect a sensor across its lower resistor." },
+  4: { id: "8b3abda6-a3d0-4d8c-b01f-8aefd510ea0b", prompt: "Choose a reference node and decide how many independent node-voltage equations your circuit needs." },
+  5: { id: "12e5b05f-0d99-4645-8fbd-bb5707ae2701", prompt: "Predict whether the requested output voltage of an amplifier is within its supply limits." },
+  6: { id: "df887c70-9d1a-414c-987c-969f1099f8e1", prompt: "Sketch the current through a capacitor as its voltage ramps up and then holds steady." },
+  7: { id: "1ba7f952-4755-4878-b6d2-9a0ba80c2498", prompt: "Predict how doubling the resistance changes the time required for a series RC circuit to charge." },
+  8: { id: "d674e531-cea7-45ca-a455-2f07f19a0bfd", prompt: "Predict how increasing series resistance changes the ringing in a series RLC step response." },
+};
+
 export function reader(item, body, chapters, labs) {
   const { route, kind } = item,
     book = kind === "chapter",
@@ -250,11 +261,12 @@ export function reader(item, body, chapters, labs) {
       ? `<a href="${relative(route, x.route)}"><small>${part} · ${prefix(x)}</small><span>${esc(x.title)}</span></a>`
       : "";
   const secondary = book ? "Related weekly labs" : "Assigned chapters";
-  const tutor = book && item.number === 3 ? `<aside class="chapter-tutor" aria-labelledby="tutor-title">
-    <h2 id="tutor-title">Practice with the Chapter 3 tutor</h2>
-    <p>Predict what happens to a voltage divider’s output when you connect a sensor across its lower resistor. Ask PAT for a hint, or try an ungraded quiz.</p>
+  const chapterTutor = book && chapterTutors[item.number];
+  const tutor = chapterTutor ? `<aside class="chapter-tutor" aria-labelledby="tutor-title">
+    <h2 id="tutor-title">Practice with the Chapter ${item.number} tutor</h2>
+    <p>${esc(chapterTutor.prompt)} Ask PAT for a hint, or try an ungraded quiz.</p>
     <p>Opening PAT connects to IFI’s tutor service, which uses Gemini and saves conversations for review. Leave out names, student IDs and other personal details.</p>
-    <button type="button" class="button secondary" id="open-chapter-tutor" data-chatbot-id="940830c8-c3ab-4725-ae38-750c2f78244e" hidden>Open chapter tutor</button>
+    <button type="button" class="button secondary" id="open-chapter-tutor" data-chatbot-id="${chapterTutor.id}" hidden>Open chapter tutor</button>
     <span id="tutor-status" role="status"></span>
     <noscript>Enable JavaScript to open PAT, or use the chapter’s worked examples.</noscript>
   </aside>` : "";
