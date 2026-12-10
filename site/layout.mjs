@@ -212,7 +212,7 @@ export function studyGuide(chapters, labs) {
 const chapterTutors = {
   1: { id: "b890d250-83a0-4e27-96eb-ff70799b7063", prompt: "Predict how reversing a current reference changes the sign of calculated power when the voltage reference stays fixed." },
   2: { id: "c3905238-8289-450e-a7ed-c671e321bd01", prompt: "Choose a loop direction and explain the sign of each voltage drop before writing KVL." },
-  3: { id: "940830c8-c3ab-4725-ae38-750c2f78244e", prompt: "Predict what happens to a voltage divider’s output when you connect a sensor across its lower resistor." },
+  3: { id: "df81fa62-e96e-40fd-9502-0af4565285bd", prompt: "Predict what happens to a voltage divider’s output when you connect a sensor across its lower resistor." },
   4: { id: "8b3abda6-a3d0-4d8c-b01f-8aefd510ea0b", prompt: "Choose a reference node and decide how many independent node-voltage equations your circuit needs." },
   5: { id: "12e5b05f-0d99-4645-8fbd-bb5707ae2701", prompt: "Predict whether the requested output voltage of an amplifier is within its supply limits." },
   6: { id: "df887c70-9d1a-414c-987c-969f1099f8e1", prompt: "Sketch the current through a capacitor as its voltage ramps up and then holds steady." },
