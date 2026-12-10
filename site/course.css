@@ -1320,3 +1320,14 @@ footer {
 .plot-legend span:nth-child(3) i {
   border-top: 2px dotted #bdb9f5;
 }
+.chapter-tutor {
+  margin-bottom: 2rem;
+  padding: 1rem 1.25rem;
+  border-inline-start: 3px solid currentColor;
+  background: #f1f6f5;
+  color: #204d49;
+}
+.chapter-tutor h2 { margin: 0; font-size: 1.25rem; }
+.chapter-tutor p { margin: .55rem 0 .8rem; }
+.chapter-tutor button { cursor: pointer; font: inherit; }
+.chapter-tutor button[hidden] { display: none; }

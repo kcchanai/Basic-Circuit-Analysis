@@ -130,3 +130,26 @@ function enablePractice(section) {
 
 for (const section of document.querySelectorAll(".practice"))
   enablePractice(section);
+
+const tutorButton = document.getElementById("open-chapter-tutor");
+if (tutorButton) {
+  const status = document.getElementById("tutor-status");
+  tutorButton.hidden = false;
+  tutorButton.addEventListener("click", () => {
+    tutorButton.disabled = true;
+    status.textContent = "Connecting to PAT…";
+    const embed = document.createElement("script");
+    embed.src = "https://chatbot-embedding-ifi.onrender.com/chatbot-embed.js";
+    embed.dataset.chatbotId = tutorButton.dataset.chatbotId;
+    embed.onload = () => {
+      status.textContent = "Use the PAT panel in the lower corner to chat or practice.";
+      tutorButton.hidden = true;
+    };
+    embed.onerror = () => {
+      embed.remove();
+      status.textContent = "PAT could not connect. Check your connection and try again.";
+      tutorButton.disabled = false;
+    };
+    document.body.append(embed);
+  });
+}

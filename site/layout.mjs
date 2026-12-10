@@ -250,6 +250,14 @@ export function reader(item, body, chapters, labs) {
       ? `<a href="${relative(route, x.route)}"><small>${part} · ${prefix(x)}</small><span>${esc(x.title)}</span></a>`
       : "";
   const secondary = book ? "Related weekly labs" : "Assigned chapters";
+  const tutor = book && item.number === 3 ? `<aside class="chapter-tutor" aria-labelledby="tutor-title">
+    <h2 id="tutor-title">Practice with the Chapter 3 tutor</h2>
+    <p>Predict what happens to a voltage divider’s output when you connect a sensor across its lower resistor. Ask PAT for a hint, or try an ungraded quiz.</p>
+    <p>Opening PAT connects to IFI’s tutor service, which uses Gemini and saves conversations for review. Leave out names, student IDs and other personal details.</p>
+    <button type="button" class="button secondary" id="open-chapter-tutor" data-chatbot-id="940830c8-c3ab-4725-ae38-750c2f78244e" hidden>Open chapter tutor</button>
+    <span id="tutor-status" role="status"></span>
+    <noscript>Enable JavaScript to open PAT, or use the chapter’s worked examples.</noscript>
+  </aside>` : "";
   const tools = [];
   if (book) {
     tools.push('<a href="#self-check" class="button primary">Try a self-check</a>');
@@ -274,7 +282,7 @@ export function reader(item, body, chapters, labs) {
   <div class="wrap reader-layout"><aside class="reader-rail">
   <div class="desktop-contents"><p class="rail-title">On this page</p><nav aria-label="On this page">${tocLinks}</nav></div>
   <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page">${tocLinks}</nav></details>
-  </aside><div class="read-column"><article class="prose">${body}</article>
+  </aside><div class="read-column">${tutor}<article class="prose">${body}</article>
 ${related.length ? `<section id="related" class="related"><div class="section-top"><h2>${secondary}</h2>${navLink(route, context, book ? "All weekly labs" : "All chapters")}</div><div>${relatedLinks}</div></section>` : ""}
 ${previous || next ? `<nav class="pager" aria-label="Reading order">${nav("Previous", previous)}${nav("Next", next)}</nav>` : ""}
   </div></div>`,
