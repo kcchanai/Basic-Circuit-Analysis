@@ -52,9 +52,11 @@ function page(route, title, active, content, description, script = "") {
 <title>${esc(title)} · ECE 211</title><meta name="description" content="${esc(description)}">
 <meta name="theme-color" content="#064e4b">
 ${script ? `<script src="${relative(route, script)}" defer></script>
-<script src="${relative(route, "assets/walkthroughs.js")}" defer></script>
 <link rel="stylesheet" href="${relative(route, "assets/walkthroughs.css")}">` : ""}
-<link rel="stylesheet" href="${relative(route, "assets/katex/katex.min.css")}"><link rel="stylesheet" href="${relative(route, "assets/course.css")}">
+<link rel="stylesheet" href="${relative(route, "assets/katex/katex.min.css")}"><link rel="stylesheet" href="${relative(route, "assets/course.css")}">${script || route === "index.html" ? `
+<link rel="stylesheet" href="${relative(route, "assets/models.css")}">
+<script src="${relative(route, "assets/walkthroughs.js")}" defer></script>
+<script src="${relative(route, "assets/models.js")}" defer></script>` : ""}
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap mast-inner"><a class="brand" href="${relative(route, "index.html")}"><span class="brand-mark" aria-hidden="true">Ω</span><span>Circuit Analysis</span></a>
 <nav class="primary-nav" aria-label="Main navigation">${navItems.map(([to, label]) => navLink(route, to, label, current(to))).join("")}</nav></div></header>
@@ -89,7 +91,12 @@ export function home(chapters, labs) {
 <h1>Basic Circuit<br>Analysis</h1>
 <p class="hero-intro">Predict a meter reading, change a circuit and see what happens. Check your reasoning in each chapter, then test it in LTspice.</p>
 <div class="actions">${navLink(route, chapters[0].route, "Read Chapter 1", ' class="button primary"')}${navLink(route, labIndex, "Find a weekly lab", ' class="button secondary"')}</div></div>
-<figure class="cover"><div class="plot-title"><div><p>Series RLC · Chapter 8</p><h2>Which trace rings?</h2></div><span>1 V step</span></div>
+<figure class="cover home-model" id="walk-preview" hidden>
+<div class="plot-title"><div><p>Series RLC · Chapter 8</p><h2>Where does the energy go?</h2></div></div>
+<div class="walk-stage"></div><div class="walk-tools"></div>
+<div class="walk-answer" aria-live="polite"></div>
+<figcaption><span>60 Ω · 0.25 H · 100 µF</span><a href="${relative(route, chapter(8).route)}#walk-energy">See the waveforms →</a></figcaption></figure>
+<figure class="cover cover-static"><div class="plot-title"><div><p>Series RLC · Chapter 8</p><h2>Which trace rings?</h2></div><span>1 V step</span></div>
 <img src="assets/series-step.png" width="1080" height="520" alt="For a 1 V step, the 20 ohm series RLC overshoots and rings. The 100 ohm response is critical and the 250 ohm response approaches 1 V more slowly.">
 <div class="plot-legend" aria-label="Series resistances"><span><i></i>20 Ω</span><span><i></i>100 Ω</span><span><i></i>250 Ω</span></div>
 <figcaption><span>L = 0.25 H · C = 100 µF</span><a href="${relative(route, chapter(8).route)}#self-check">Try a different resistance →</a></figcaption></figure>
@@ -108,6 +115,12 @@ export function home(chapters, labs) {
     <p>${navLink(route, report, "Writing your lab report")}<span>See an example and check what belongs in your PDF.</span></p>
   </aside>
 </div>
+<section class="wrap quick"><div class="section-top"><h2>Explore the models</h2><a href="${relative(route, chapter(8).route)}#self-check">Try the damping self-check →</a></div>
+  <div class="model-index">${[
+    ["Reverse the probes","signs"], ["Walk a voltage loop","loop"], ["Load a divider","divider"], ["Compare equivalent circuits","load"],
+    ["Turn over an op amp","pinout"], ["Look inside a coil","coil"], ["Reverse the current","reversal"], ["Trace stored energy","energy"]
+  ].map(([title,id],i)=>`<a href="${relative(route,chapter(i+1).route)}#walk-${id}"><small>Chapter ${i+1}</small>${title} →</a>`).join("")}</div>
+</section>
 <section class="wrap quick"><div class="section-top"><h2>Find a concept</h2><a href="${relative(route, chapter(1).route)}#book-topic-index">Full topic index</a></div><div class="topic-links">${topics}</div></section>`,
     "Open textbook, fifteen LTspice labs and an Aladdin design workbook for ECE 211 Circuit Analysis at Kapiʻolani Community College.",
   );

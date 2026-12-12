@@ -7,6 +7,7 @@ import texmath from "markdown-it-texmath";
 import katex from "katex";
 import GithubSlugger from "github-slugger";
 import { zipSync } from "fflate";
+import { build as bundle } from "esbuild";
 import { directory, esc, home, reader, relative, studyGuide } from "../site/layout.mjs";
 import { checks, practiceBlock } from "../site/practice.mjs";
 import { pdfArchive, quickTopics, starterArchive, studyRoute, unitOf } from "../site/course.mjs";
@@ -366,6 +367,16 @@ copy(path.join(root, "site/course.css"), "assets/course.css");
 copy(path.join(root, "site/practice.js"), "assets/practice.js");
 copy(path.join(root, "site/walkthroughs.js"), "assets/walkthroughs.js");
 copy(path.join(root, "site/walkthroughs.css"), "assets/walkthroughs.css");
+// Use a classic local script so the models work even from a file:// copy.
+const models = await bundle({
+  entryPoints: [path.join(root, "site/models.mjs")],
+  bundle: true, write: false, minify: true, format: "iife", target: "es2020",
+  supported: { "template-literal": false }, lineLimit: 140,
+  banner: { js: "/* Contains Three.js (MIT). See three-LICENSE.txt in this directory. */" },
+});
+put("assets/models.js", models.outputFiles[0].contents);
+copy(path.join(root, "node_modules/three/LICENSE"), "assets/three-LICENSE.txt");
+copy(path.join(root, "site/models.css"), "assets/models.css");
 copy(path.join(root, "site/assets/series-step.png"), "assets/series-step.png");
 const pkg = (p) => path.join(root, "node_modules", p);
 copy(

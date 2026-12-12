@@ -2,7 +2,23 @@
 (() => {
   "use strict";
   const article = document.querySelector("article.prose");
-  if (!article) return;
+  const preview = document.getElementById("walk-preview");
+  if (!article && !preview) return;
+
+  // The drawing and the model receive the same calculated quantities. Preserve
+  // the latest values even when the WebGL scene has not yet entered the viewport.
+  function modelState(panel, state) {
+    panel.circuitState = state;
+    panel.refreshModel?.();
+  }
+  function series(t) {
+    const v = Math.exp(-0.12 * t) * (4 * Math.cos(0.16 * t) + 3 * Math.sin(0.16 * t));
+    const i = -0.1 * Math.exp(-0.12 * t) * Math.sin(0.16 * t);
+    const eC = 0.05 * v * v,
+      eL = 125 * i * i;
+    return { v, i, eC, eL, heat: Math.max(0, 0.8 - eC - eL) };
+  }
+  const firstZero = (1000 * (Math.PI - Math.atan(4 / 3))) / 160;
 
   const ink = "#173842",
     teal = "#016d69",
@@ -47,6 +63,28 @@
   const focus = (x, y) => dot(x, y, 14, "#ffe9cf", copper);
   const dashed = 'stroke-dasharray="6 6"';
   const button = (action, text) => `<button type="button" data-action="${action}">${text}</button>`;
+
+  if (preview) {
+    const get = (name) => preview.querySelector(".walk-" + name);
+    timeline(
+      { panel: preview, stage: get("stage"), controls: get("tools"), answer: get("answer") },
+      40,
+      [
+        ["Start", 0],
+        ["First zero", firstZero],
+        ["End", 40],
+      ],
+      (t) => {
+        const state = series(t);
+        return {
+          image: "",
+          state,
+          description: "Capacitor " + round(state.v) + " V · Current " + round(1000 * state.i) + " mA",
+        };
+      },
+    );
+    return;
+  }
 
   // Insert after the example's introduction. Its complete static solution remains
   // in the chapter, including in a browser with scripts disabled and in print.
@@ -101,6 +139,7 @@
       const last = index === steps.length - 1;
       const [heading, equation, explanation] = steps[index];
       stage.innerHTML = drawing(index);
+      modelState(panel, { step: index });
       count.textContent = `${index + 1} of ${steps.length}`;
       back.disabled = index === 0;
       next.textContent = last ? "Restart" : "Next →";
@@ -357,8 +396,7 @@
         description = "The zeroed source is a wire. Both resistors now connect P to 0.";
       } else {
         circuit +=
-          source(68, y1, y2, "voltage", pair) +
-          label(105, 148, original ? "9 V" : "6 V", pair, 21, "start");
+          source(68, y1, y2, "voltage", pair) + label(105, 148, original ? "9 V" : "6 V", pair, 21, "start");
         description = original
           ? "9 V feeds P through 3 kΩ, with a fixed 6 kΩ return."
           : "6 V in series with 2 kΩ.";
@@ -373,8 +411,7 @@
         dot(184, y1) +
         dot(184, y2) +
         label(168, 147, separate ? "3 kΩ" : "2 kΩ", combined, 19, "end");
-      description =
-        "3 mA directed up toward P in parallel with " + (separate ? "3 kΩ and 6 kΩ." : "2 kΩ.");
+      description = "3 mA directed up toward P in parallel with " + (separate ? "3 kΩ and 6 kΩ." : "2 kΩ.");
     }
     if (separate) {
       circuit +=
@@ -398,9 +435,7 @@
       description += " The port is open.";
     } else {
       circuit +=
-        line("M421 58H505M421 222H505", teal) +
-        arrow(441, 35, 499, 35, teal) +
-        label(465, 24, "i", teal, 18);
+        line("M421 58H505M421 222H505", teal) + arrow(441, 35, 499, 35, teal) + label(465, 24, "i", teal, 18);
       if (load === "short") {
         circuit +=
           line("M505 58V222", teal, 5) +
@@ -570,6 +605,7 @@
         const shunt = 1 / (1 / 6 + 1 / load);
         const v = [(9 * shunt) / (3 + shunt), 6 / (1 + 2 / load), 3 / (1 / 2 + 1 / load)][model];
         const current = v / load;
+        modelState(stage.closest(".walk"), { model, load, v, current });
         const feed = [(9 - v) / 3, current, 3][model];
         stage.innerHTML = biasCircuit(forms[model], load === Infinity ? "open" : load + " kΩ");
         answer.innerHTML = `<strong>Port voltage ${round(v, 3)} V · Load current ${round(current, 3)} mA</strong>
@@ -596,7 +632,7 @@
   mount(
     "four-reference-choices-for-absorbed-power",
     "signs",
-    "Reverse one meter at a time",
+    "Reverse one reference at a time",
     "Power signs",
     "A stays 6 V above B. The device carries 2 mA from B to A. Predict which signs change when you swap a reference.",
     ({ stage, controls, answer }) => {
@@ -605,6 +641,7 @@
       function update() {
         const v = plusAtA ? "+6" : "−6",
           i = towardB ? "−2" : "+2";
+        modelState(stage.closest(".walk"), { plusAtA, towardB });
         const passive = plusAtA === towardB;
         const sign = passive ? "" : "−";
         stage.innerHTML = svg(
@@ -723,6 +760,7 @@
         const feed = (12 - v) / 6,
           fixed = v / 6,
           sensor = v / load;
+        modelState(stage.closest(".walk"), { load, v, feed, fixed, sensor });
         stage.innerHTML = svg(
           530,
           239,
@@ -746,16 +784,14 @@
                 dot(442, 52) +
                 dot(442, 203) +
                 arrow(411, 90, 411, 169, teal)
-              : dot(442, 52, 6, "white", teal) +
-                dot(442, 203, 6, "white", teal) +
-                label(442, 135, "Open", teal)) +
+              : dot(442, 52, 6, "white", teal) + dot(442, 203, 6, "white", teal) + label(442, 135, "Open", teal)) +
             arrow(286, 90, 286, 169, blue) +
             box(319, 201 - (135 * v) / 6, 49, (135 * v) / 6, "#a2dcd2", teal) +
             line("M319 66H368", gray, 2, dashed),
         );
         answer.innerHTML = `<strong>Lower equivalent ${round(bottom)} kΩ · Midpoint ${round(v)} V</strong>
           <div class="walk-equation">At X in mA, +${round(feed, 3)} − ${round(fixed, 3)} − ${round(sensor, 3)} = 0</div>
-          <p>${index ? "The sensor shares both ends of the lower resistor. The upper resistor now drops " + round(12 - v) + " V." : "With the sensor disconnected, the upper and lower resistors carry the same 1 mA."} The dashed mark is the unloaded 6 V level.</p>`;
+          <p>${index ? "The sensor shares both ends of the lower resistor. The upper resistor now drops " + round(12 - v) + " V." : "With the sensor disconnected, the upper and lower resistors carry the same 1 mA."} The unloaded level is 6 V.</p>`;
       }
       choices(controls, "Sensor load", ["Open", "12 kΩ", "9 kΩ", "3 kΩ", "2 kΩ"], 0, show);
       show(0);
@@ -763,21 +799,7 @@
   );
 
   // Axes use the physical units of the corresponding example.
-  function plot({
-    width,
-    height,
-    xMax,
-    xMin = 0,
-    yMin,
-    yMax,
-    xTicks,
-    yTicks,
-    fn,
-    cursor,
-    name,
-    unit,
-    reference,
-  }) {
+  function plot({ width, height, xMax, xMin = 0, yMin, yMax, xTicks, yTicks, fn, cursor, name, unit, reference }) {
     const x = (value) => 57 + ((width - 89) * (value - xMin)) / (xMax - xMin);
     const y = (value) => 26 + ((height - 68) * (yMax - value)) / (yMax - yMin);
     let content = "";
@@ -807,6 +829,89 @@
       dot(x(cursor), y(fn(cursor)), 6, copper, "white");
     return svg(width, height, `${name} against ${unit}. The marker follows your selection.`, content);
   }
+
+  mount(
+    "read-an-op-amp-package-pinout",
+    "pinout",
+    "Find the feedback connection",
+    "LM741 pinout",
+    "Start with the notch at the top. Select each input, then find the two pins a voltage follower connects. Check how the same pins look from underneath.",
+    ({ panel, stage, controls, answer }) => {
+      const pins = [
+        ["Offset null", "Leave pin 1 open in this follower. Pin 5 is its adjustment partner."],
+        [
+          "Inverting input N",
+          "The minus sign describes the signal response. Follow the feedback wire here from pin 6.",
+        ],
+        ["Noninverting input P", "Apply the input signal here. A follower drives the output toward this voltage."],
+        ["Negative supply", "Connect the lower power rail here. The inverting input is a separate lead at pin 2."],
+        ["Offset null", "Pin 5 pairs with pin 1 for adjustment. Both are unused in this example."],
+        ["Output O", "Pin 6 drives the load. Returning its voltage to pin 2 closes the negative feedback path."],
+        ["Positive supply", "The upper rail powers the amplifier. The noninverting signal enters at pin 3."],
+        ["No connection", "Leave pin 8 unconnected on this package."],
+      ];
+      let selected = 2,
+        wire = false;
+      function refresh() {
+        const [title, text] = pins[selected - 1];
+        let diagram =
+          box(136, 28, 126, 190, ink) + label(199, 130, "LM741", "white", 19) + dot(199, 27, 12, "white");
+        pins.forEach((_, i) => {
+          const n = i + 1,
+            x = n < 5 ? 93 : 305,
+            y = 55 + 44 * (n < 5 ? n - 1 : 8 - n);
+          diagram +=
+            line("M" + x + " " + y + "H" + (n < 5 ? 136 : 262), gray, 9) +
+            dot(x, y, 16, n === selected ? teal : "white", teal) +
+            label(x, y + 6, n, n === selected ? "white" : teal, 17);
+        });
+        if (wire) diagram += line("M76 99H44V7H353V143H322", copper, 4);
+        stage.innerHTML = svg(400, 240, "Top view of LM741. Pin " + selected + " is " + title + ".", diagram);
+        controls
+          .querySelectorAll(".walk-choice button")
+          .forEach((button, i) => button.setAttribute("aria-pressed", i + 1 === selected));
+        connect.setAttribute("aria-pressed", wire);
+        connect.textContent = wire ? "Remove feedback wire" : "Connect 6 to 2";
+        answer.innerHTML =
+          "<strong>Pin " +
+          selected +
+          " · " +
+          title +
+          "</strong><p>" +
+          text +
+          "</p>" +
+          (wire
+            ? "<p>The wire joins O to N. With power applied and the output in range, the follower gives v<sub>o</sub> = v<sub>p</sub>.</p>"
+            : "");
+        modelState(panel, {
+          selected,
+          wire,
+          select(n) {
+            selected = n;
+            refresh();
+          },
+        });
+      }
+      choices(
+        controls,
+        "LM741 pin",
+        pins.map((_, i) => i + 1),
+        1,
+        (i) => {
+          selected = i + 1;
+          refresh();
+        },
+      );
+      const connect = document.createElement("button");
+      connect.type = "button";
+      connect.onclick = () => {
+        wire = !wire;
+        refresh();
+      };
+      controls.append(connect);
+      refresh();
+    },
+  );
 
   mount(
     "worked-example--when-the-virtual-ground-moves",
@@ -884,7 +989,8 @@
       const t = round(ms, 2) + " ms" + (before ? "⁻" : "");
       time.textContent = t;
       slider.setAttribute("aria-valuetext", t + (before ? " just before switching" : ""));
-      const { image, description } = render(ms, before);
+      const { image, description, state } = render(ms, before);
+      if (state) modelState(panel, state);
       stage.innerHTML = image;
       answer.innerHTML = description;
     }
@@ -953,9 +1059,7 @@
         d = [-91, y, 52];
       const below = ([x, y, z]) => [x, y - 9, z];
       return (
-        face([a, b, c, d], top) +
-        face([d, c, below(c), below(d)], side) +
-        face([a, d, below(d), below(a)], side)
+        face([a, b, c, d], top) + face([d, c, below(c), below(d)], side) + face([a, d, below(d), below(a)], side)
       );
     }
     let scene = line("M163 230V303", ink, 5) + plate(-59, "#d6e6f8", "#7096c4");
@@ -1034,12 +1138,7 @@
       line(`M${x} 28V280`, copper, 2, dashed) +
       dot(x, y, 6, copper, "white") +
       dot(x, rising ? 202 : 268, 6, copper, "white");
-    return svg(
-      363,
-      320,
-      "The upper trace changes slope at 2 ms. The lower trace changes sign there.",
-      curves,
-    );
+    return svg(363, 320, "The upper trace changes slope at 2 ms. The lower trace changes sign there.", curves);
   }
 
   function storage(ui, coil) {
@@ -1068,6 +1167,7 @@
             ? "Charge builds on the plates. The field strengthens as voltage rises by 1 V/ms."
             : "Lead current has reversed. The field still points down as voltage falls by 0.5 V/ms.";
         return {
+          state: { volts, mA, energy },
           image: (coil ? "" : plates(volts, rising, angle)) + switchPlot(t, rising, coil),
           description: `<strong>${round(volts)} V · ${round(mA)} mA · ${round(energy)} µJ stored</strong>
           <p>${details} ${t === 2 ? "At the switch, " + (coil ? "current is 150 mA on both sides." : "voltage is 3 V on both sides.") : ""}</p>`,
@@ -1090,7 +1190,7 @@
     "plates",
     "Watch a 2 µF capacitor charge and discharge",
     "3D capacitor",
-    "Compare the two sides of 2 ms. Orange arrows show actual conventional current in the leads. Green arrows show the electric field in the gap. Each full pair of signs represents 1 µC of separated charge.",
+    "Compare 2 ms⁻ and 2 ms⁺. The orange arrows follow conventional current in the leads. The green arrows show the electric field in the gap. Each full pair of signs represents 1 µC of separated charge.",
     (ui) => storage(ui, false),
   );
   mount(
@@ -1146,14 +1246,67 @@
   );
 
   mount(
+    "worked-example--a-current-that-first-flows-backward",
+    "reversal",
+    "When does the field reverse?",
+    "RL current reversal",
+    "Take current from A to 0 as positive. Predict whether the field reverses at the switch or when the current crosses zero.",
+    (ui) => {
+      const zero = 4 * Math.log(6 / 5);
+      const current = (t) => 500 - 600 * Math.exp(-t / 4);
+      timeline(
+        ui,
+        20,
+        [
+          ["Start", 0],
+          ["Zero current", zero],
+          ["1τ", 4],
+          ["5τ", 20],
+        ],
+        (t) => {
+          const mA = t === zero ? 0 : current(t);
+          const volts = 12 - 0.024 * mA;
+          return {
+            state: { mA, volts },
+            image: plot({
+              width: 480,
+              height: 275,
+              xMax: 20,
+              yMin: -125,
+              yMax: 525,
+              xTicks: [0, 4, 8, 12, 16, 20],
+              yTicks: [-100, 0, 250, 500],
+              fn: current,
+              cursor: t,
+              name: "Inductor current (mA)",
+              unit: "Time (ms)",
+            }),
+            description:
+              "<strong>" +
+              round(mA) +
+              " mA · " +
+              round(volts) +
+              " V across the coil</strong><p>" +
+              (mA === 0
+                ? "The field vanishes at 0.729 ms. All 12 V appears across the inductor, so the current keeps increasing."
+                : mA < 0
+                  ? "Current still flows from 0 to A. The new source has already changed the slope, but the original field is shrinking."
+                  : "Current now flows from A to 0. The field has reversed and grows as current approaches 500 mA.") +
+              "</p>",
+          };
+        },
+      );
+    },
+  );
+
+  mount(
     "worked-example--a-charged-capacitor-releases-energy",
     "energy",
     "Where is the energy at zero volts?",
     "RLC energy",
     "Follow the capacitor voltage through its first zero. Compare the two stored energies with the energy the resistor has dissipated.",
     (ui) => {
-      const firstZero = (1000 * (Math.PI - Math.atan(4 / 3))) / 160;
-      const value = (t) => Math.exp(-0.12 * t) * (4 * Math.cos(0.16 * t) + 3 * Math.sin(0.16 * t));
+      const value = (t) => series(t).v;
       timeline(
         ui,
         40,
@@ -1165,12 +1318,8 @@
           ["40 ms", 40],
         ],
         (t) => {
-          const v = value(t);
-          // i = C dv/dt in amperes, energy in mJ.
-          const i = -0.1 * Math.exp(-0.12 * t) * Math.sin(0.16 * t);
-          const eC = 0.05 * v * v,
-            eL = 125 * i * i,
-            heat = Math.max(0, 0.8 - eC - eL);
+          const state = series(t);
+          const { v, i, eC, eL, heat } = state;
           const energies = [
             [eC, "Capacitor", teal],
             [eL, "Inductor", blue],
@@ -1183,6 +1332,7 @@
             )
             .join("");
           return {
+            state,
             image:
               plot({
                 width: 510,
@@ -1210,6 +1360,5 @@
   );
 
   // Restore direct links when arriving from another page after the figures mount.
-  if (location.hash.startsWith("#walk-"))
-    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  if (location.hash.startsWith("#walk-")) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 })();

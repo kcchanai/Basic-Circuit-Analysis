@@ -2,7 +2,7 @@
 
 An open educational textbook and weekly lab guide for ECE 211 at Kapiʻolani Community College. [Read the textbook](https://kcchanai.github.io/Basic-Circuit-Analysis/textbook/), [try a chapter self-check](https://kcchanai.github.io/Basic-Circuit-Analysis/study-guide.html#practice-by-chapter) or [browse the weekly labs](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/).
 
-For offline reading, extract the [eight chapter PDFs](https://kcchanai.github.io/Basic-Circuit-Analysis/downloads/ECE211-chapters.zip) in one folder. To use the interactive checks offline, download and extract the repository and open **docs/index.html** in a browser. The checks run locally and collect no scores.
+For offline reading, extract the [eight chapter PDFs](https://kcchanai.github.io/Basic-Circuit-Analysis/downloads/ECE211-chapters.zip) in one folder. To use the interactive checks offline, download and extract the repository and open **docs/index.html** in a browser. The checks and 3D models run locally and collect no scores. Drag a model or use the arrow keys to rotate it. Home restores the initial view. The diagrams and graphs also work without WebGL 2.
 
 | Course unit | Textbook | Weekly labs |
 |---|---|---|
@@ -17,7 +17,8 @@ Each chapter links to the labs that assign it. For Weeks 1–15, use the downloa
 
 - [Textbook sources](content/Open%20Textbook/) contain the eight chapters with embedded figures. Update the corresponding file in `Chapter PDFs/` whenever a chapter changes. Keep the PDF filenames together so cross-chapter links resolve.
 - [Lab guide Markdown and starters](content/LTspice%20Lab%20Guide/) contains the 16 handouts, semester outline, report guide and simulation files.
-- [Site layout](site/) contains the navigation, course units, styling and cover chart. The chart uses the Chapter 8 series RLC example with a 1 V step, a 0.25 H inductor and a 100 µF capacitor.
+- [Site layout](site/) contains the navigation, course units, styling and cover. The cover uses the same series RLC natural response as the Chapter 8 energy model. Its fallback chart compares three 1 V step responses.
+- [Interactive figures](site/walkthroughs.js) share calculated quantities with the [3D views](site/models.mjs). The model geometry is in [objects](site/objects.mjs), [measurements and circuits](site/bench.mjs), and [energy storage](site/storage.mjs). The build bundles Three.js for offline use. For a quick check, select **First zero** on the cover. The capacitor has released its energy, the inductor holds 0.029 mJ, and 0.771 mJ has become heat.
 - [Practice cases](site/practice.mjs) define the questions, hints, worked answers and reading targets. [Browser behavior](site/practice.js) checks predictions and draws the transient plots. These activities supplement the source chapters on the website.
 
 After changing the Markdown or layout, use Node.js 22 or newer to rebuild the reader.
@@ -33,4 +34,4 @@ For a local HTTP preview from the repository root, run `python -m http.server 80
 
 ## Reuse
 
-Credit the course materials to *ECE 211 Circuit Analysis*, prepared for Kapiʻolani Community College with AI-assisted drafting. The original course text and figures use the [Creative Commons Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/). Bundled typefaces and KaTeX include their own license notices in [the site assets](docs/assets/).
+Credit the course materials to *ECE 211 Circuit Analysis*, prepared for Kapiʻolani Community College with AI-assisted drafting. The original course text and figures use the [Creative Commons Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/). Bundled typefaces, Three.js and KaTeX include their own license notices in [the site assets](docs/assets/).
