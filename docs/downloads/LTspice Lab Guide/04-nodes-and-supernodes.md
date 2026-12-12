@@ -38,6 +38,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 2. Open **04b-supernode.asc**. Follow Eab’s two sensing pins to X and 0 and its output pins to A and B. Classify Eab by its controlling and output quantities. With the control at 1.50 V, it imposes the same 3 V difference shown in the figure. Enclose A, B and the output branch. Which currents actually cross that boundary?
 3. Predict A and B using $3-a/2-b/1=0$ in mA and $a-b=2V_X$ in volts. Run and read **V(x)**, **V(a)** and **V(b)**. Explain why the internal Eab current cancels from the boundary equation. Use the Chapter 2 table to name what would change in the source symbol or controlling quantity for a VCCS, CCVS or CCCS.
 
+[Interactive figure · Follow the four pins of the controlled source](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/04-nodes-and-supernodes.html#lab-visual)
+
 ## Part B · Wire a controlled source with four pins
 
 Choose **File → New Schematic** and save the blank sheet as **w04-build.asc** in your own work folder. [Schematic and probe controls](00-semester-outline.md#building-a-schematic-in-ltspice)

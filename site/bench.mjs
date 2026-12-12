@@ -165,7 +165,19 @@ export function meter({ root, mat, tag }) {
     center: [0, 0.06, 0],
     start: [-7, 55],
     min: 23,
-    update({ plusAtA, towardB }) {
+    update({ plusAtA, towardB, supply }) {
+      if (supply) {
+        screen.userData.set((plusAtA ? "+" : "−") + supply + ".00 V");
+        leads[0].visible = !plusAtA;
+        leads[1].visible = plusAtA;
+        refs[0].visible = refs[1].visible = false;
+        reading.textContent = plusAtA ? "P − 0" : "0 − P";
+        a.textContent = plusAtA ? "P   +" : "P   −";
+        b.textContent = plusAtA ? "0   −" : "0   +";
+        a.className = "model-label " + (plusAtA ? "warm" : "cool");
+        b.className = "model-label " + (plusAtA ? "cool" : "warm");
+        return;
+      }
       screen.userData.set(plusAtA ? "+6.00 V" : "−6.00 V");
       leads[0].visible = !plusAtA;
       leads[1].visible = plusAtA;
@@ -190,6 +202,7 @@ const resistanceBands = (value) => {
 };
 export function network({ root, tag, probe, mat, kind }) {
   const check = kind === "nodes",
+    laws = kind === "lab-laws",
     loop = kind === "loop",
     swap = kind === "load";
   const floor = -1.73,
@@ -295,6 +308,18 @@ export function network({ root, tag, probe, mat, kind }) {
   }
   let animationStart = 0,
     whichStep = -1;
+  let walk;
+  const pointers = laws
+    ? Array.from({ length: 5 }, () => vector(root, [0, 0, 0], [0, 1, 0], 0xffbf4f, 0.038, 0.24))
+    : [];
+  function pointer(n, start, end, shown) {
+    const obj = pointers[n],
+      delta = new T.Vector3(...end).sub(new T.Vector3(...start));
+    obj.visible = shown;
+    obj.position.set(...start);
+    obj.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), delta.clone().normalize());
+    obj.scale.y = delta.length();
+  }
   // A label follows each component even when the voltage-height scale changes.
   function part(index, path, ohms, active) {
     const r = elements[index],
@@ -322,14 +347,14 @@ export function network({ root, tag, probe, mat, kind }) {
     max: 68,
     side: true,
     advance(now, reduced) {
-      if (!loop || !whichStep || reduced) {
+      if (!(loop || laws) || !whichStep || reduced) {
         guide.visible = false;
         return false;
       }
       const duration = whichStep === 4 ? 3800 : 1550;
       const t = Math.min(1, Math.max(0, (now - animationStart) / duration));
       guide.visible = t < 1;
-      const path = [
+      const path = walk ?? [
         lower,
         point(left, 0, back + 0.53),
         point(left, 12, back + 0.53),
@@ -351,7 +376,7 @@ export function network({ root, tag, probe, mat, kind }) {
       if (n === 2) cursor.position.z += 0.16 * Math.sin(Math.PI * (u - n));
       return t < 1;
     },
-    update({ v, load: res, model, step }, previous, now) {
+    update({ v, load: res, model, step, supply, feed, fixed, node, inspect }, previous, now) {
       if (loop) {
         whichStep = step;
         animationStart = now;
@@ -360,8 +385,9 @@ export function network({ root, tag, probe, mat, kind }) {
         });
       }
       const th = swap && model === 1,
-        no = swap && model === 2;
-      const voltage = swap ? (no ? v : th ? 6 : 9) : 12;
+        transformed = swap && model === 3,
+        no = swap && (model === 2 || transformed);
+      const voltage = swap ? (no ? v : th ? 6 : 9) : (supply ?? 12);
       const va = loop ? 10 : check ? 6 : v;
       const vb = check ? 3 : va;
       const p = point(left, voltage),
@@ -370,6 +396,20 @@ export function network({ root, tag, probe, mat, kind }) {
       const bottomA = point(mid, 0, front),
         bottomB = point(right, 0, front);
       const h = p[1] - floor;
+      if (laws) {
+        const trace = inspect === 1,
+          probe = inspect === 2;
+        const sourceTop = point(-2.64, voltage - 0.93),
+          sourceBase = point(-2.64, 1);
+        pointer(0, probe ? sourceTop : sourceBase, probe ? sourceBase : sourceTop, trace || probe);
+        pointer(1, point(-2.17, voltage - 1.68), point(-0.64, va - 0.73), !probe);
+        pointer(2, point(0.49, va - 0.48, back + 0.31), point(0.49, 0.48, front - 0.31), !probe);
+        pointer(3, point(2.86, va - 0.48, back + 0.31), point(2.86, 0.48, front - 0.31), inspect === 0);
+        pointer(4, point(-0.45, 0.61, front), point(-2.41, 0.61, front), trace);
+        whichStep = trace ? 4 : 0;
+        animationStart = now;
+        walk = [lower, point(left, 0, back + 0.52), point(left, voltage, back + 0.52), q, bottomA, lower];
+      }
       source.position.set(...upper);
       source.scale.y = h;
       plus.position.set(left, p[1] - 0.46, back + 0.45);
@@ -385,23 +425,32 @@ export function network({ root, tag, probe, mat, kind }) {
       b.material = check && [1, 4].includes(step) ? gold : mat.brass;
       bottom.material = check && step === 0 ? gold : lead;
       const ohms = [
-        loop ? 20 : check || th ? 2000 : swap ? 3000 : 6000,
-        check ? 4000 : no ? 2000 : 6000,
-        2000,
+        loop ? 20 : check || th ? 2000 : swap ? 3000 : 1000 * (feed ?? 6),
+        check ? 4000 : transformed ? 6000 : no ? 2000 : 1000 * (fixed ?? 6),
+        transformed ? 3000 : 2000,
         loop ? 100 : check ? 2000 : 1000 * res,
       ];
-      const junction = check ? "A" : swap ? "P" : "X";
+      const junction = node ?? (check ? "A" : swap ? "P" : "X");
       const paths = [
         [
           !no && [p, loop || th ? r : q],
-          (loop && step === 2) || (check && [2, 3].includes(step)),
+          (loop && step === 2) || (check && [2, 3].includes(step)) || (laws && inspect === 1),
           "S",
           junction,
           voltage,
           va,
         ],
-        [!loop && !th && [q, bottomA], check && [2, 3].includes(step), junction, "0", va, 0],
-        [check && [q, r], check && [2, 3, 4].includes(step), "A", "B", va, vb],
+        [
+          !loop && !th && [q, bottomA],
+          (check && [2, 3].includes(step)) || (laws && inspect === 1),
+          junction,
+          "0",
+          va,
+          0,
+        ],
+        transformed
+          ? [[point(-1.72, va), point(-1.72, 0, front)], false, junction, "0", va, 0]
+          : [check && [q, r], check && [2, 3, 4].includes(step), "A", "B", va, vb],
         [
           (loop || check || Number.isFinite(res)) && [r, bottomB],
           (loop && step === 3) || (check && step === 4),
@@ -415,6 +464,12 @@ export function network({ root, tag, probe, mat, kind }) {
         part(j, ends, ohms[j], active);
         if (ends) measure(j, tail, head, v1, v2, ohms[j]);
       });
+      if (transformed) {
+        tags[2].dataset.dx = -27;
+        tags[2].dataset.dy = 14;
+        tags[1].dataset.dx = 28;
+        tags[1].dataset.dy = 12;
+      }
       jumper.visible = !loop && !check && !th;
       if (jumper.visible) span(jumper, no ? p : q, r);
       src.textContent = no ? "↑ 3 mA" : "S  " + voltage + " V";
@@ -423,7 +478,7 @@ export function network({ root, tag, probe, mat, kind }) {
       load.textContent =
         loop && step < 4
           ? "X"
-          : (loop ? "X" : check ? "B" : swap ? "P" : "X") +
+          : (node ?? (loop ? "X" : check ? "B" : swap ? "P" : "X")) +
             "  " +
             Number(vb.toFixed(2)) +
             " V" +

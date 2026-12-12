@@ -13,10 +13,13 @@ For offline reading, extract the [eight chapter PDFs](https://kcchanai.github.io
 
 Each chapter links to the labs that assign it. For Weeks 1–15, use the download at the top of the lab or extract [all LTspice starters](https://kcchanai.github.io/Basic-Circuit-Analysis/downloads/ECE211-LTspice-starters.zip). Keep each **.asc** and its matching **.plt** together. Week 16 links to Aladdin and its student workbook. Students submit their completed workbook as a PDF.
 
+Choose **Interactive figure** at the top of any weekly lab to check a prediction before building your own circuit or house. Try [tracing a loop](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/02-ohm-kcl-kvl.html#lab-visual), [comparing capacitor values](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/10-rc-switching.html#lab-visual) or [changing the roof array](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/16-aladdin-net-zero-house.html#lab-visual). These optional models run in the browser. Collect your lab observations in LTspice or Aladdin.
+
 ## Editing the course
 
 - [Textbook sources](content/Open%20Textbook/) contain the eight chapters with embedded figures. Update the corresponding file in `Chapter PDFs/` whenever a chapter changes. Keep the PDF filenames together so cross-chapter links resolve.
 - [Lab guide Markdown and starters](content/LTspice%20Lab%20Guide/) contains the 16 handouts, semester outline, report guide and simulation files.
+- Each handout links to its own `#lab-visual`. The build turns that link into an inline [lab figure](site/lab-tools.mjs). The [circuit equations](site/lab-math.mjs) drive both the plots and [lab models](site/lab-scenes.mjs). Keep model settings and test cases in sync with the schematics.
 - [Site layout](site/) contains the navigation, course units, styling and cover. The cover uses the same series RLC natural response as the Chapter 8 energy model. Its fallback chart compares three 1 V step responses.
 - [Interactive figures](site/walkthroughs.js) share calculated quantities with the [3D views](site/models.mjs). The model geometry is in [objects](site/objects.mjs), [measurements and circuits](site/bench.mjs), and [energy storage](site/storage.mjs). The build bundles Three.js for offline use. For a quick check, select **First zero** on the cover. The capacitor has released its energy, the inductor holds 0.029 mJ, and 0.771 mJ has become heat.
 - [Practice cases](site/practice.mjs) define the questions, hints, worked answers and reading targets. [Browser behavior](site/practice.js) checks predictions and draws the transient plots. These activities supplement the source chapters on the website.
@@ -25,6 +28,7 @@ After changing the Markdown or layout, use Node.js 22 or newer to rebuild the re
 
 ```sh
 npm ci
+npm test
 npm run build
 ```
 

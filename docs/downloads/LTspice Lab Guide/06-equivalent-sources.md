@@ -37,6 +37,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 2. Open **06a-port-tests.asc**. The left copy has only the external load removed. The right copy shorts its port with **Vsense**, a 0 V source whose positive terminal is at PS. Predict and then run. Read **V(po)** for $V_{\rm oc}$, **I(Vsense)** from PS to 0 for $I_{\rm sc}$, and **V(ps)** to check the short. Compute $V_{\rm Th}=V_{\rm oc}$, $I_{\rm N}=I_{\rm sc}$ and $R_{\rm Th}=V_{\rm oc}/I_{\rm sc}$. Independently check $R_{\rm Th}$ by replacing the independent 9 V source with a wire on your sketch of the unloaded network.
 3. Run **06b-loaded-models.asc** and compare **V(po)**, **V(px)**, **V(pt)** and **V(pn)** across their 2 kΩ loads. Identify the original, transformed and two equivalent circuits. Compare the original’s **I(Rfix)** with the Norton model’s **I(RshN)**. Which readings must be equal for two networks to be equivalent at their port?
 
+[Interactive figure · Keep the load fixed while the supply changes](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/06-equivalent-sources.html#lab-visual)
+
 ## Part B · Verify two equivalents at a new load
 
 Choose **File → New Schematic** and save the blank sheet as **w06-build.asc** in your own work folder.

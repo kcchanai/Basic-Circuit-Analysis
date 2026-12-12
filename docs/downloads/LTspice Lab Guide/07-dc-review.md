@@ -36,6 +36,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 In **07-review.asc** both loads are 4 kΩ. Predict their voltage using the right-hand equivalent. Run once and read **V(po)** and **V(pt)**. Put the two signed readings side by side.
 
+[Interactive figure · Check the replacement load](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/07-dc-review.html#lab-visual)
+
 ## Part B · Change the load on a new drawing
 
 Choose **File → New Schematic** and save the blank sheet as **w07-build.asc** in your own work folder.

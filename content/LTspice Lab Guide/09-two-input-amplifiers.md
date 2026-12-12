@@ -36,6 +36,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 2. Predict both outputs with IN1 = +0.60 V and IN2 = −0.10 V. Run the operating point and read **V(os)**, **V(od)**, **I(RiS)**, **I(Rsecond)** and **I(RfS)**. With the two input references toward NS and the feedback reference toward OS, check $i_1+i_2-i_f=0$ for negligible pin current. Explain the negative reading on the second input resistor.
 3. On paper, hold IN1 fixed and raise IN2 to zero. Use your expressions to predict the *change* in each output. Which resistor ratio sets each change?
 
+[Interactive figure · Move the two sensor inputs together](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/09-two-input-amplifiers.html#lab-visual)
+
 ## Part B · Build a matched-ratio subtractor
 
 Choose **File → New Schematic** and save the blank sheet as **w09-build.asc** in your own work folder.

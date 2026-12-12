@@ -40,7 +40,7 @@ function chargePair(parent, x, y, z, s, lift) {
     }
   };
 }
-function plates(root, mat, compact) {
+export function plates(root, mat, compact) {
   const g = group(root);
   const d = compact ? 0.66 : 1.03;
   const face = compact ? [2.03, 0.105, 1.8] : [3.75, 0.14, 2.85];
@@ -87,8 +87,8 @@ function plates(root, mat, compact) {
     }
   return {
     g,
-    update(v) {
-      const strength = clamp(Math.abs(v) / (compact ? 4 : 3), 0, 1);
+    update(v, fullScale = compact ? 4 : 3) {
+      const strength = clamp(Math.abs(v) / fullScale, 0, 1);
       for (const [i, set] of marks.entries()) set(v >= 0, clamp(6 * strength - i, 0, 1));
       for (const field of fields) {
         field.visible = strength > 1e-5;
@@ -117,11 +117,11 @@ export function capacitor({ root, mat, tag }) {
     side: true,
     min: 0,
     max: 60,
-    update({ volts, mA }) {
-      cap.update(volts);
+    update({ volts, mA, cap: microfarads = 2, high = 3 }) {
+      cap.update(volts, high);
       flow(mA);
-      q.textContent = "+" + out(2 * volts) + " µC";
-      field.textContent = "−" + out(2 * volts) + " µC";
+      q.textContent = "+" + out(microfarads * volts) + " µC";
+      field.textContent = "−" + out(microfarads * volts) + " µC";
     },
   };
 }
@@ -174,8 +174,8 @@ export function inductor({ root, mat, tag, kind }) {
       copper.opacity = on ? 0.2 : 1;
       copper.needsUpdate = true;
     },
-    update({ mA, volts }) {
-      const strength = Math.sqrt(Math.min(1, Math.abs(mA) / limit));
+    update({ mA, volts, high = limit }) {
+      const strength = Math.sqrt(Math.min(1, Math.abs(mA) / high));
       const bright = 0.14 + 0.86 * strength;
       flow(mA);
       field.visible = Math.abs(mA) > 1e-6;
@@ -190,7 +190,7 @@ export function inductor({ root, mat, tag, kind }) {
   };
 }
 
-export function oscillator({ root, mat, probe, panel }) {
+export function oscillator({ root, mat, probe, panel, tag, kind }) {
   const deck = base(root, mat, 8.8, 4.9, -1.22);
   const cap = plates(root, mat, true);
   cap.g.position.set(-2.4, 0.06, 0.12);
@@ -234,8 +234,32 @@ export function oscillator({ root, mat, probe, panel }) {
   const track = (x, z, w, d) => block(deck, [x, 0.02, z], [w, 0.035, d], mat.brass, 0.009);
   track(3.19, 0.18, 0.16, 2.42);
   track(-2.4, 0.755, 0.16, 1.27);
-  track(-1.48, 1.39, 1.88, 0.16);
-  inkFace(deck, [1.34, 0.024, 2.04], 1.48, 0.43, "R   60 Ω", "#d6fff9", null, "bold 102px monospace");
+  const returnWire = track(-1.48, 1.39, 1.88, 0.16);
+  let cell, cellLabel;
+  if (kind === "lab-storage") {
+    cell = group(root, [-1.48, -0.73, 1.39]);
+    rod(cell, [-0.92, -0.47, 0], [-0.92, 0, 0], 0.06, mat.alloy);
+    rod(cell, [-0.92, 0, 0], [0.92, 0, 0], 0.06, mat.alloy);
+    rod(cell, [-0.71, 0, 0], [0.64, 0, 0], 0.31, mat.plastic);
+    rod(cell, [0.46, 0, 0], [0.64, 0, 0], 0.316, mat.brass);
+    rod(cell, [0.64, 0, 0], [0.77, 0, 0], 0.16, mat.alloy);
+    rod(cell, [-0.73, 0, 0], [-0.67, 0, 0], 0.31, mat.alloy);
+    const white = lit(0xf6fcfc);
+    for (const x of [-0.39, 0.25]) block(cell, [x, 0.046, 0.306], [0.21, 0.041, 0.034], white);
+    block(cell, [0.25, 0.046, 0.306], [0.041, 0.21, 0.034], white);
+    cellLabel = tag(root, [-1.48, -1.32, 2.23], "5 V step", "warm", 8);
+  }
+  const printR = inkFace(
+    deck,
+    [1.34, 0.024, 2.04],
+    1.48,
+    0.43,
+    "R   60 Ω",
+    "#d6fff9",
+    null,
+    "bold 102px monospace",
+  );
+  let lastR = 60;
   const magnet = group(coil);
   for (const k of [0, 1, 2]) {
     const a = (k * tau) / 3;
@@ -248,13 +272,17 @@ export function oscillator({ root, mat, probe, panel }) {
     return "½ C v² · 100 µF at " + out(v, 3) + " V stores " + out(eC, 3) + " mJ.";
   });
   const l = probe(root, [1.56, 1.26, -1.09], "", "cool", -3, () => {
-    const { i, eL } = panel.circuitState;
-    return "½ L i² · 0.25 H at " + out(i * 1000, 2) + " mA stores " + out(eL, 3) + " mJ.";
+    const { i, eL, L = 0.25 } = panel.circuitState;
+    return "½ L i² · " + L + " H at " + out(i * 1000, 2) + " mA stores " + out(eL, 3) + " mJ.";
   });
   const r = probe(root, [1.32, -1.32, 2.23], "", "warm", 8, () => {
-    const { eC, eL, heat } = panel.circuitState;
+    const { eC, eL, heat, supplied } = panel.circuitState;
     return (
-      "Heat = initial energy − stored energy.  " + out(heat, 3) + " mJ lost, " + out(eC + eL, 3) + " mJ stored."
+      (supplied != null ? "Heat = source work − stored energy.  " : "Heat = initial energy − stored energy.  ") +
+      out(heat, 3) +
+      " mJ lost, " +
+      out(eC + eL, 3) +
+      " mJ stored."
     );
   });
   const reference = vector(root, [0.5, 0.08, 1.39], [2.14, 0.08, 1.39], orange, 0.04, 0.23);
@@ -264,8 +292,18 @@ export function oscillator({ root, mat, probe, panel }) {
     center: [0, 0, 0],
     start: [-13, 24],
     min: 7,
-    update({ v, i, eC, eL, heat: loss }) {
-      cap.update(v);
+    update({ v, i, eC, eL, heat: loss, R = 60, v0 = 4, initial = 0.8, drive }) {
+      if (cell) {
+        cell.visible = !!drive;
+        cellLabel.hidden = returnWire.visible = !drive;
+      }
+      if (lastR !== R) {
+        printR.userData.set("R   " + R + " Ω");
+        res.children[2].material.color.set(R === 20 ? 0xb5261e : R === 100 ? 0x6c351e : 0x1556af);
+        res.children[4].material.color.set(R === 100 ? 0x6c351e : 0x161925);
+        lastR = R;
+      }
+      cap.update(v, drive || v0);
       magnet.visible = Math.abs(i) > 1e-6;
       magnet.rotation.z = i < 0 ? Math.PI : 0;
       const s = Math.min(1, Math.abs(i) / 0.035);
@@ -273,8 +311,9 @@ export function oscillator({ root, mat, probe, panel }) {
         if (obj.material) obj.material.color.set(aqua).multiplyScalar(0.14 + 0.86 * s);
       });
       coil.children[0].material.emissive.set(0x1a805f).multiplyScalar(s);
-      heat.color.copy(cold).lerp(hot, loss / 0.8);
-      heat.emissive.set(0x86220c).multiplyScalar(loss / 0.8);
+      const fraction = loss / (drive ? 0.05 * drive ** 2 : initial);
+      heat.color.copy(cold).lerp(hot, fraction);
+      heat.emissive.set(0x86220c).multiplyScalar(fraction);
       reference.visible = i > 1e-6;
       reverse.visible = i < -1e-6;
       c.textContent = "C  " + out(eC, 3) + " mJ";

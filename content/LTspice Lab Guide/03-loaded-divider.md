@@ -35,6 +35,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 1. In **03-divider.asc**, trace the two prepared circuits from their 12 V supplies to ground. Find the two terminals shared by Rbot2 and Rsensor. Use $R_{\rm bot}\parallel R_{\rm sensor}$ in the voltage-divider formula to predict **V(open)** and **V(load)**.
 2. Run the operating point. Record both midpoint voltages. In the loaded circuit, read **I(Rtop2)** into LOAD, then **I(Rbot2)** and **I(Rsensor)** leaving LOAD. Check $i_{\rm top}-i_{\rm bottom}-i_{\rm sensor}=0$. Explain how connecting the sensor changes the voltage while leaving the supply at 12 V.
 
+[Interactive figure · Connect the sensor and watch the midpoint](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/03-loaded-divider.html#lab-visual)
+
 ## Part B · Connect your own sensor load
 
 Choose **File → New Schematic** and save the blank sheet as **w03-build.asc** in your own work folder.

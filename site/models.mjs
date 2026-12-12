@@ -2,6 +2,7 @@ import * as T from "three";
 import { V, clamp, materials, mount, group } from "./objects.mjs";
 import { capacitor, inductor, oscillator } from "./storage.mjs";
 import { packageView, network, meter } from "./bench.mjs";
+import { labModes } from "./lab-scenes.mjs";
 
 // Keep a complete HTML + SVG reading path. Initializing near the viewport
 // avoids allocating every WebGL context just to read the chapter introduction.
@@ -73,10 +74,10 @@ function button(parent, name, action, title = name) {
   return b;
 }
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-function prepare(panel, kind) {
-  const [init, name, note] = modes[kind];
+function prepare(panel, kind, config = modes[kind]) {
+  const [init, name, note, paired] = config;
   const home = kind === "preview";
-  const beside = ["plates", "coil", "reversal", "energy"].includes(kind);
+  const beside = paired ?? ["plates", "coil", "reversal", "energy"].includes(kind);
   const stage = panel.querySelector(".walk-stage");
   const layout = el("div", "model-frame" + (beside ? " paired" : ""));
   const toolbar = el("div", "model-switch");
@@ -448,6 +449,9 @@ try {
 }
 if (available && "ResizeObserver" in window) {
   available.getExtension("WEBGL_lose_context")?.loseContext();
+  const lab = document.getElementById("lab-visual");
+  const definition = labModes[lab?.dataset.week];
+  if (lab?.circuitState && definition) prepare(lab, definition[0], definition.slice(1));
   for (const kind of Object.keys(modes)) {
     const panel = document.getElementById("walk-" + kind);
     if (panel?.circuitState) prepare(panel, kind);

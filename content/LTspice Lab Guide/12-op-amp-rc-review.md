@@ -42,6 +42,8 @@ Read the two recorded starter plots. On the amplifier trace mark the positive in
 
 **Text readings from the same plots.** At inputs +1.20, +1.25 and +1.30 V, the amplifier gives about −4.80, −5.00 and −5.00 V. At simulation times 21, 31 and 41 ms, the capacitor reads about 1.77, 2.12 and 2.37 V.
 
+[Interactive figure · Choose the right horizontal axis](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/12-op-amp-rc-review.html#lab-visual)
+
 ## Part B · Read one time constant on your own RC
 
 Choose **File → New Schematic** and save the blank sheet as **w12-build.asc** in your own work folder.

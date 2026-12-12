@@ -37,6 +37,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 2. Run. Read **I(Rfeed)**, **I(Rright)** and **I(Rshared)**. Compare the shared reading with the difference of the first two and check its drop against **V(a)**. Explain why neither mesh arrow alone gives the shared current.
 3. Open **05-supermesh.asc**. Follow the outer path that bypasses the 1 mA center source. With the 9 V supply and 1 kΩ and 2 kΩ outside resistors, write the outer KVL sum. Run once and check that **I(Rleft)** minus **I(Rright)** agrees with the downward center source.
 
+[Interactive figure · Separate the mesh arrows from the probe reading](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/05-mesh-and-supermesh.html#lab-visual)
+
 ## Part B · Build a two-window supermesh
 
 Choose **File → New Schematic** and save the blank sheet as **w05-build.asc** in your own work folder.

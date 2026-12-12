@@ -39,6 +39,8 @@ Keep each saved-trace file beside its matching schematic. Open the **.asc** file
 2. Open **13b-parallel-drive.asc**. R is now 50 Ω. Both states start at zero and the input rises to 20 mA into A. Predict which branch carries the current immediately after an ideal step and which carries it at steady DC. Run. Locate the maximum of **V(A)** and read **I(R1)**, **I(L1)** and **I(C1)** at that time. Use $I_s-i_R-i_L-i_C=0$ and explain how you could identify the zero capacitor current from the voltage plot alone.
 3. Set the two starter plots side by side. In each circuit the three elements share two nodes. What supplies the energy after switching? In your notes label each run **parallel natural** or **parallel step**. At steady DC the ideal inductor has zero voltage and the capacitor carries zero current. Predict the late **V(A)** in the release and the late downward **I(L1)** in the step. Check both at **170 ms**, near the end of the runs. The node voltage can return to zero in both runs. Which current reading tells you the source is still on?
 
+[Interactive figure · Follow the three branch currents to the peak](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/13-parallel-rlc.html#lab-visual)
+
 ## Part B · Find the current split at a new voltage peak
 
 Choose **File → New Schematic** and save the blank sheet as **w13-build.asc** in your own work folder. [Schematic and probe controls](00-semester-outline.md#building-a-schematic-in-ltspice)

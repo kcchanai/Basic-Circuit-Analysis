@@ -30,6 +30,8 @@ Follow the workbook tutorial to sign in, open the AI Assistant, generate a house
 
 *The bars use illustrative numbers. Your workbook should contain the modeled totals for your own house. A design can use energy in every month and still reach net zero over a full year.*
 
+[Interactive figure · Change one feature of a model house](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/16-aladdin-net-zero-house.html#lab-visual)
+
 ## Part II · Test and improve your house
 
 1. Work through the worksheet’s five design rounds. Choose one change at a time, such as the wall insulation R-value or the area covered by solar panels. Before you run it, predict which annual total will change and why. Keep the other conditions fixed for that comparison.

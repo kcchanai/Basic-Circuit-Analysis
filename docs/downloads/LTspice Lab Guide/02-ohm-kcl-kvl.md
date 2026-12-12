@@ -37,6 +37,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 2. Run the DC operating point. Read **V(s)**, **V(a)**, **I(Rfeed)**, **I(R3)** and **I(R6)**. Substitute the readings into the node sum. Walk clockwise from 0 through the source, feed and 3 kΩ return. Count each rise as negative and each drop as positive. Your loop should give $-9\,\mathrm V+(V_S-V_A)+V_A=0$.
 3. Read **I(VS)**. Its reference points into the positive source terminal. Use $p_{\rm abs}=vi$ for the source and for R3. Explain why the two powers have different signs. At a 6 V node, the 3 kΩ resistor alone absorbs 12 mW.
 
+[Interactive figure · Trace both returns from node A](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/02-ohm-kcl-kvl.html#lab-visual)
+
 ## Part B · Check both laws on an equal split
 
 Choose **File → New Schematic** and save the blank sheet as **w02-build.asc** in your own work folder.

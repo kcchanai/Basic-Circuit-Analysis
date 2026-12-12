@@ -1,4 +1,5 @@
 import path from "node:path";
+import { labModes } from "./lab-scenes.mjs";
 import {
   units,
   chapterDescriptions,
@@ -47,7 +48,8 @@ const navItems = [
   [report, "Report guide"],
 ];
 
-function page(route, title, active, content, description, script = "") {
+function page(route, title, active, content, description, script = "", includeModels = true) {
+  const lab = script === "assets/lab-tools.js";
   const current = (entry) =>
     entry === active
       ? ' aria-current="' + (route === entry ? "page" : "location") + '"'
@@ -55,14 +57,14 @@ function page(route, title, active, content, description, script = "") {
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} · ECE 211</title><meta name="description" content="${esc(description)}">
-<meta name="theme-color" content="#064e4b">${route === "index.html" || route.startsWith("textbook/") ? `
+<meta name="theme-color" content="#064e4b">${route === "index.html" || route.startsWith("textbook/") || lab ? `
 <link rel="icon" type="image/svg+xml" href="${bookIcon}">` : ""}
 ${script ? `<script src="${relative(route, script)}" defer></script>
 <link rel="stylesheet" href="${relative(route, "assets/walkthroughs.css")}">` : ""}
 <link rel="stylesheet" href="${relative(route, "assets/katex/katex.min.css")}"><link rel="stylesheet" href="${relative(route, "assets/course.css")}">${script || route === "index.html" ? `
 <link rel="stylesheet" href="${relative(route, "assets/models.css")}">
-<script src="${relative(route, "assets/walkthroughs.js")}" defer></script>
-<script src="${relative(route, "assets/models.js")}" defer></script>` : ""}
+${lab ? `<link rel="stylesheet" href="${relative(route, "assets/lab-tools.css")}">` : `<script src="${relative(route, "assets/walkthroughs.js")}" defer></script>`}
+${includeModels ? `<script src="${relative(route, "assets/models.js")}" defer></script>` : ""}` : ""}
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap mast-inner"><a class="brand" href="${relative(route, "index.html")}"><span class="brand-mark" aria-hidden="true">Ω</span><span>Circuit Analysis</span></a>
 <nav class="primary-nav" aria-label="Main navigation">${navItems.map(([to, label]) => navLink(route, to, label, current(to))).join("")}</nav></div></header>
@@ -303,6 +305,7 @@ export function reader(item, body, chapters, labs) {
     tools.push(`<a href="#read-first" class="button primary">${item.bundle ? "Assigned reading" : "Aladdin and workbook"}</a>`);
     if (item.bundle)
       tools.push(fileLink(route, item.bundle, item.bundle.endsWith(".zip") ? "Starter files (ZIP)" : "Starter schematic (.asc)"));
+    tools.push('<a href="#lab-visual">Interactive figure</a>');
     tools.push(`<a href="#${item.bundle ? "pdf-lab-report" : "submit-your-workbook"}">What to submit</a>`);
   }
   tools.push(fileLink(route, "downloads/" + item.key, "Download Markdown"));
@@ -322,6 +325,7 @@ ${related.length ? `<section id="related" class="related"><div class="section-to
 ${previous || next ? `<nav class="pager" aria-label="Reading order">${nav("Previous", previous)}${nav("Next", next)}</nav>` : ""}
   </div></div>`,
     item.title + " · ECE 211 Circuit Analysis course materials.",
-    book ? "assets/practice.js" : "",
+    book ? "assets/practice.js" : weekly ? "assets/lab-tools.js" : "",
+    !weekly || Boolean(labModes[item.number]),
   );
 }

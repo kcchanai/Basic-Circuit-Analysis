@@ -57,6 +57,8 @@ Check one of the two driven cases against the endpoint you measured in [Week 13]
 2. On the 20 Ω curve, read the times and voltages of two successive upper peaks. Subtract the 1 V final level from each voltage to obtain $A_1$ and $A_2$. Calculate $T_d=t_2-t_1$, $f_d=1/T_d$ and $\alpha_{\rm meas}=\ln(A_1/A_2)/T_d$. Compare with the roots. Use seconds in these calculations.
 3. Run **15b-parallel-damping.asc** for 25, 50 and 100 Ω with 1 H and 100 µF. Compare $\alpha=1/(2RC)$ with $\omega_0$ and identify which **I(L1)** curve rings. Which way must R move to increase damping in this topology?
 
+[Interactive figure · Compare three damping resistors on one time axis](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/15-damping-and-roots.html#lab-visual)
+
 ## Part B · Find critical damping in your parallel network
 
 Choose **File → New Schematic** and save the blank sheet as **w15-build.asc** in your own work folder.

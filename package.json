@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "node scripts/test-lab-models.mjs",
     "build": "node scripts/build.mjs"
   },
   "engines": {

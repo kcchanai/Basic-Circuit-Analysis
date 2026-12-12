@@ -40,6 +40,8 @@ Keep each saved-trace file beside its matching schematic. Open the **.asc** file
 3. Label the two traces **series natural** and **series step**. In the release, the capacitor supplied the starting energy. In the driven loop, the source is still connected at late times. For each trace, predict the late capacitor voltage and check **V(A)** near the right edge. Use the source history to explain the difference.
 4. Use **File → Save As** on the driven starter to make **w14-endpoint.asc**. Keep C at **100 µF**. Change R to **200 Ω**, L to **1 H** with zero series resistance and the source to `PWL(0 0 1u 2)`. Keep the existing transient command. Compare $\alpha=R/(2L)$ with $\omega_0=1/\sqrt{LC}$ to classify the response. Predict the final capacitor voltage, run, click **A** and read **V(A)** at **100 ms**. At steady DC, what are the current, the resistor drop and the inductor drop? Use these to explain the voltage left across C. A cursor reading at a finite time may differ slightly from the limiting value.
 
+[Interactive figure · Stop at the first capacitor-voltage zero](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/14-series-rlc.html#lab-visual)
+
 ## Part B · Trace a charged loop through its first voltage zero
 
 Choose **File → New Schematic** and save the blank sheet as **w14-build.asc** in your own work folder.

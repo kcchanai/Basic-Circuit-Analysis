@@ -68,6 +68,8 @@
   "assets/katex/fonts/KaTeX_Typewriter-Regular.woff2",
   "assets/katex/fonts/LICENSE.txt",
   "assets/katex/katex.min.css",
+  "assets/lab-tools.css",
+  "assets/lab-tools.js",
   "assets/models.css",
   "assets/models.js",
   "assets/practice.js",

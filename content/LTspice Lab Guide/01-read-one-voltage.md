@@ -37,6 +37,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 1. Find P in the starter diagram. Touch one imaginary voltmeter lead to P and the reference lead to ground, node 0. Which terminal of the source does each lead reach? Predict the sign of $V_P-V_0$.
 2. Open **01-reference.asc** in LTspice and choose **Simulate → Run**. In the operating-point list, find **V(p)**. The recorded result from this file is **+5.000 V** relative to 0. Say what the plus sign tells you about P.
 
+[Interactive figure · Swap the probes at P and ground](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/01-read-one-voltage.html#lab-visual)
+
 ## Part B · Place and label a 3 V source
 
 Choose **File → New Schematic** and save the blank sheet as **w01-build.asc** in your own work folder. [Schematic and probe controls](00-semester-outline.md#building-a-schematic-in-ltspice)

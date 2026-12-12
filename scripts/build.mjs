@@ -305,6 +305,20 @@ for (const item of pages.values()) {
     item.body = render(3, review) + practiceBlock(item, lab) + render(review);
   } else {
     item.body = render(3);
+    if (item.kind === "lab") {
+      // The Markdown links directly to this model. Mount it inline in the site.
+      const href = "https://kcchanai.github.io/Basic-Circuit-Analysis/" + item.route + "#lab-visual";
+      const [before, tail, ...extra] = item.body.split('<p><a href="' + href + '">Interactive figure · ');
+      if (!tail || extra.length) throw new Error("Expected one interactive figure in " + item.key);
+      const end = tail.indexOf("</a></p>");
+      if (end < 1) throw new Error("Missing figure name in " + item.key);
+      item.body = before + `<section id="lab-visual" data-week="${item.number}" aria-labelledby="lab-title" class="walk lab-visual">
+        <header><span class="lab-kicker">Optional interactive figure</span><strong id="lab-title">${tail.slice(0,end)}</strong></header>
+        <noscript>Enable JavaScript to try this model. The diagrams and directions on this page cover the full lab.</noscript></section>` + tail.slice(end+8);
+      const next = item.headings.findIndex(h => /^part-(b|ii)--/.test(h.id));
+      if (next < 0) throw new Error("Missing second lab section in " + item.key);
+      item.headings.splice(next, 0, {level: 2, id: "lab-visual", text: "Interactive figure"});
+    }
   }
   const expected = (item.markdown.match(/^!\[/gm) ?? []).length;
   if (item.figureCount !== expected)
@@ -367,6 +381,12 @@ copy(path.join(root, "site/course.css"), "assets/course.css");
 copy(path.join(root, "site/practice.js"), "assets/practice.js");
 copy(path.join(root, "site/walkthroughs.js"), "assets/walkthroughs.js");
 copy(path.join(root, "site/walkthroughs.css"), "assets/walkthroughs.css");
+copy(path.join(root, "site/lab-tools.css"), "assets/lab-tools.css");
+const labsUI = await bundle({
+  entryPoints: [path.join(root, "site/lab-tools.mjs")], bundle: true, write: false,
+  format: "iife", target: "es2020", charset: "utf8",
+});
+put("assets/lab-tools.js", labsUI.outputFiles[0].contents);
 // Use a classic local script so the models work even from a file:// copy.
 const models = await bundle({
   entryPoints: [path.join(root, "site/models.mjs")],

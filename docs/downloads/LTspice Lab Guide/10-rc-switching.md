@@ -42,6 +42,8 @@ Keep each saved-trace file beside its matching schematic. Open the **.asc** file
 2. Run and align **V(A)** with **I(C1)**, referenced down into the positive capacitor terminal. At each edge compare the values just before and after. During the 1 µs edge the current changes quickly. Explain what its sign says about the direction of change of capacitor voltage. Use the upper trace to find $v_f+(v_i-v_f)e^{-1}$ on both transitions. Subtract each edge time from its cursor time.
 3. In the run’s **SPICE Error Log** or **SPICE Output Log**, read **Qrise**, the integral of I(C1) from 1 to 241 ms. Compare it with $C[v_C(241\,\mathrm{ms})-v_C(1\,\mathrm{ms})]$. A 2.40 V change on 15 µF corresponds to about 36 µC.
 
+[Interactive figure · Time each transition from its edge](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/10-rc-switching.html#lab-visual)
+
 ## Part B · Measure an unloaded RC on both edges
 
 Choose **File → New Schematic** and save the blank sheet as **w10-build.asc** in your own work folder. [Schematic and probe controls](00-semester-outline.md#building-a-schematic-in-ltspice)

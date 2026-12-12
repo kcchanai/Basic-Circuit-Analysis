@@ -38,6 +38,8 @@ Keep each saved-trace file beside its matching schematic. Open the **.asc** file
 2. Run the DC sweep. The horizontal axis is input voltage. Read **V(OI)** and **V(ON)** at +0.36 V, then use two points near zero on each trace to check the gains. Read **V(NI)**, the inverting stage’s negative input, at +0.36 V and +1.80 V. The positive input is grounded.
 3. At +1.80 V use the measured OI and the incoming-positive balance $(v_{\rm in}-v_n)/(12\,\mathrm{k}\Omega)-(v_n-v_o)/(48\,\mathrm{k}\Omega)=0$ to predict NI. Explain why the two input-pin voltages separate once the output reaches its rail.
 
+[Interactive figure · Move a cursor through the clipping threshold](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/08-op-amp-gain-and-rails.html#lab-visual)
+
 ## Part B · Find the limits of a gain-of-three amplifier
 
 Choose **File → New Schematic** and save the blank sheet as **w08-build.asc** in your own work folder. [Schematic and probe controls](00-semester-outline.md#building-a-schematic-in-ltspice)

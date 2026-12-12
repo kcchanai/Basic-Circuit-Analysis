@@ -39,6 +39,8 @@ Keep each saved-trace file beside its matching schematic. Open the **.asc** file
 2. Run and align **I(L1)** with **V(A)**. Read the current and voltage on either side of each edge. On the rising and decaying segments measure the elapsed time needed to close 63.2% of the gap to the new final current. Compare each interval with $L/R$.
 3. Just after turn-off, calculate $p_{L,\rm abs}=v_Li_L$ and $w_L=\tfrac12Li_L^2$. Explain how positive current can coexist with negative coil voltage and where the energy goes as the current decays.
 
+[Interactive figure · Follow the current through turn-off](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/11-rl-switching.html#lab-visual)
+
 ## Part B · Divide the voltage across two coils
 
 Choose **File → New Schematic** and save the blank sheet as **w11-build.asc** in your own work folder.

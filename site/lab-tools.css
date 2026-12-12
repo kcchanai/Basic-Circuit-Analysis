@@ -1,0 +1,151 @@
+/* The same visual language and controls as the chapter figures. */
+.lab-visual .lab-kicker {
+  display: block;
+  margin-bottom: 0.26rem;
+  color: #426c6b;
+  font-size: 0.75rem;
+  font-weight: 740;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.lab-visual .lab-note,
+.lab-visual noscript {
+  display: block;
+  color: #445e65;
+  font-size: 0.85rem;
+  padding: 0.68rem 1rem;
+  border-top: 1px solid #d8e7e6;
+}
+.lab-visual .lab-approx {
+  font-size: 0.87rem;
+  color: #3f5d68;
+}
+.lab-options:not(:empty) {
+  padding: 0.88rem 0.64rem 0.62rem;
+}
+.lab-options:not(:empty) + .model-switch {
+  border-top: 1px solid #e0eaea;
+}
+.lab-visual .walk-stage {
+  padding: 1rem 0.68rem;
+}
+.lab-visual .walk-stage svg {
+  max-width: 36rem;
+}
+.lab-visual .walk-stage .lab-plot {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.lab-visual .walk-tools {
+  padding-top: 0.74rem;
+}
+.lab-visual .walk-time {
+  font-weight: 700;
+  color: var(--teal-dark);
+  min-width: 6.1rem;
+}
+.lab-visual .walk-answer {
+  min-height: 6.45rem;
+}
+.lab-visual .walk-answer strong {
+  line-height: 1.47;
+}
+.lab-visual .model-caption {
+  margin-bottom: 0;
+}
+.lab-visual .lab-options .walk-choice {
+  justify-content: center;
+}
+.lab-visual .model-frame.paired .model-tools {
+  padding-inline: 0.45rem;
+}
+.lab-visual .energy-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+.lab-visual .energy-form label {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.85rem;
+}
+.lab-visual .energy-form input {
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.48rem;
+  width: 9.4rem;
+  max-width: 100%;
+  border-radius: 0.42rem;
+  border: 1px solid #789d9b;
+  color: var(--ink);
+}
+.lab-visual .energy-form input:focus-visible {
+  outline-offset: 2px;
+}
+.lab-visual[data-week="16"] .model-screen {
+  height: clamp(15.2rem, 57cqw, 29rem);
+}
+.lab-visual[data-week="13"] .model-screen,
+.lab-visual[data-week="14"] .model-screen {
+  height: clamp(13rem, 31cqw, 18.7rem);
+}
+.lab-visual:is(
+    [data-week="4"],
+    [data-week="5"],
+    [data-week="8"],
+    [data-week="9"],
+    [data-week="12"],
+    [data-week="15"]
+  )
+  .walk-stage
+  svg {
+  max-width: 40rem;
+}
+@container (max-width:43rem) {
+  .lab-visual .model-frame.paired .walk-stage svg {
+    max-width: 25rem;
+  }
+  .lab-visual .model-frame.paired .walk-stage {
+    padding: 0.46rem;
+  }
+  .lab-visual .walk-stage text {
+    stroke-width: 2px;
+  }
+  .lab-visual .walk-stage {
+    padding: 0.76rem 0.32rem;
+  }
+  .lab-visual .walk-tools input[type="range"] {
+    width: clamp(5.6rem, 34cqw, 14rem);
+  }
+  .lab-visual .walk-tools label {
+    gap: 0.35rem;
+  }
+  .lab-visual .walk-tools .walk-time {
+    min-width: 4.92rem;
+    font-size: 0.85rem;
+  }
+  .lab-visual .energy-form input {
+    width: 8.2rem;
+  }
+  .lab-visual .energy-form {
+    gap: 0.44rem;
+  }
+}
+@container (max-width:21rem) {
+  .lab-visual .walk-tools label {
+    font-size: 0.8rem;
+  }
+  .lab-visual .walk-tools input[type="range"] {
+    width: 5rem;
+  }
+  .lab-visual .energy-form input {
+    width: 7.54rem;
+  }
+}
+@media print {
+  .lab-visual {
+    display: none;
+  }
+}
