@@ -16,6 +16,8 @@ A sensor rated for 12 V is plugged into a 12 V supply, yet the voltage measured 
 
 ## Read the connections before choosing the equations
 
+**Use a pencil to trace two different paths.** For a node, follow just the wire. Stop at every component and mark its terminal. For a loop, cross components and return to where you started. At a node you will count currents. Along a loop you will count voltage changes. Keeping those two jobs separate prevents a common sign error.
+
 A **node** includes every terminal joined by continuous ideal wire. Trace the wire around corners and through connected junctions until you reach an element. All the wire you traced has one node voltage. Label distinct nodes with letters. Pick one as the reference, often written 0, and assign it zero volts. The reference symbol can stand for a common return wire in a battery-powered device.
 
 ![In the first panel terminals 1, 2, 3 and 4 share node A at a junction dot. In the second, a wire hop separates the path from 1 to 2 on A from the path from 3 to 4 on B. Two bent, separated wires in the third panel connect the same terminal pairs.][fig-junction-or-crossing]
@@ -144,6 +146,8 @@ Both loads initially measure 6 V and 2 mA. Doubling the load resistance reveals 
 ## Kirchhoff's current law (KCL)
 
 Charge is conserved at an ideal node. Every ampere that enters must leave through one or more of its branches. **Throughout this book, current into the node counts as positive.** For each reference arrow entering the node, write $+i_k$. For each arrow leaving it, write $-i_k$. Count each branch once, put the entire signed sum on the left, and put zero on the right.
+
+**One arrow, two viewpoints.** Draw an arrow from A to B and label it $i$. At A it leaves, so its term is $-i$. At B it enters, so its term is $+i$. If you later find $i=-2$ mA, substitute that value into both terms. They become $+2$ mA at A and $-2$ mA at B. The actual current goes from B to A. Reversing the arrow again would count the correction twice.
 
 $$
 \sum_{\text{arrows in}} i_k-\sum_{\text{arrows out}} i_k=0.

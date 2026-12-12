@@ -12,6 +12,8 @@ A **second-order RLC circuit** has two independent energy-storage states, the ca
 
 In a **series RLC circuit** the resistor, inductor, and capacitor carry the same current. In a **parallel RLC circuit** all three share the same voltage. Establish the reference convention before selecting a damping formula. Times in numerical waveform expressions are in seconds unless explicitly labeled otherwise.
 
+**Start with a sketch of the first few moments.** The height of a voltage curve tells you the voltage now. Its slope tells you whether the curve heads up or down and how quickly. Two traces can start at the same height and take different paths. That is why the calculation needs two pieces of starting information. If the output is capacitor voltage, use its initial voltage for height and $i_C(0^+)/C$ for slope with the passive sign convention.
+
 ![In series, the source raises S above 0 and the reference current follows R and L to A, then goes down through C. In parallel, the source injects current upward from 0 to A and the three passive branch currents point from A down to 0.][fig-series-parallel-rlc]
 
 **Figure 8.1.** In the series circuit the clockwise current enters the capacitor at A. In the parallel circuit the source feeds A and all three passive branch arrows point toward 0.
@@ -53,6 +55,8 @@ y''+2\alpha y'+\omega_0^2 y=0,\qquad \omega_0=\frac{1}{\sqrt{LC}}.
 $$
 
 The undamped angular frequency $\omega_0$ is expressed in radians per second. The damping coefficient $\alpha$ is expressed in inverse seconds. Trying $y=e^{st}$ turns the derivatives into factors of $s$, giving the characteristic roots $s_{1,2}=-\alpha\pm\sqrt{\alpha^2-\omega_0^2}$. The ratio $\zeta=\alpha/\omega_0$ is the dimensionless damping ratio.
+
+**Read the primes aloud.** $y'$ means the slope of $y$ versus time. $y''$ tells how that slope is changing. Try $y=e^{st}$, whose first and second derivatives are $se^{st}$ and $s^2e^{st}$. Every term contains $e^{st}$, so dividing it out leaves $s^2+2\alpha s+\omega_0^2=0$. Solving this ordinary quadratic gives the two roots. They tell you the possible shapes of the motion. The starting height and slope determine how much of each shape appears.
 
 | Connection | Damping coefficient | Critical resistance | Direction of increased damping for fixed L and C |
 |---|---|---|---|

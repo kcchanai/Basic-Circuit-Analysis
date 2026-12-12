@@ -28,6 +28,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 ## Part A · Investigate the starter
 
+**One quick check.** Compare the voltage at the load with the source voltage. Keep the lower lead at 0 in both drawings. A smaller load resistance draws more current through the series resistor.
+
 **Allow 10–15 minutes for both parts before Exam 1.**
 
 ![The original 9 V divider and the 6 V Thévenin source drive separate 4 kΩ loads. Probe PO on the original and PT on the equivalent, both relative to ground.][a07]

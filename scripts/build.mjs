@@ -381,6 +381,8 @@ copy(path.join(root, "site/course.css"), "assets/course.css");
 copy(path.join(root, "site/practice.js"), "assets/practice.js");
 copy(path.join(root, "site/walkthroughs.js"), "assets/walkthroughs.js");
 copy(path.join(root, "site/walkthroughs.css"), "assets/walkthroughs.css");
+copy(path.join(root, "site/inquiry.js"), "assets/inquiry.js");
+copy(path.join(root, "site/inquiry.css"), "assets/inquiry.css");
 copy(path.join(root, "site/lab-tools.css"), "assets/lab-tools.css");
 const labsUI = await bundle({
   entryPoints: [path.join(root, "site/lab-tools.mjs")], bundle: true, write: false,

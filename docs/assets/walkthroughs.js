@@ -146,6 +146,10 @@
       if (last) pause();
       answer.innerHTML = `<strong>${heading}</strong><div class="walk-equation">${equation}</div><p>${explanation}</p>`;
     }
+    panel.showStep = (i) => {
+      pause();
+      show(i);
+    };
     back.onclick = () => {
       pause();
       show(index - 1);
@@ -760,7 +764,8 @@
         const feed = (12 - v) / 6,
           fixed = v / 6,
           sensor = v / load;
-        modelState(stage.closest(".walk"), { load, v, feed, fixed, sensor });
+        // The diagram computes currents in mA. The 3D probe expects both resistor values in kΩ.
+        modelState(stage.closest(".walk"), { load, v, feed: 6, fixed: 6, incoming: feed, permanent: fixed, sensor });
         stage.innerHTML = svg(
           530,
           239,

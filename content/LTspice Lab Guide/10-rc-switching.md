@@ -34,13 +34,15 @@ Keep each saved-trace file beside its matching schematic. Open the **.asc** file
 
 ## Part A · Investigate the starter
 
+**Start a new clock at each edge.** The superscripts $-$ and $+$ mean just before and just after an edge. They say when to read the graph. The sign of a reading is a separate issue. LTspice takes 1 µs to make these transitions, so zoom in or place your cursors just outside the ramp. Use the voltage reached at the end of the first interval as the starting voltage for the second.
+
 ![Aligned LTspice traces show capacitor voltage rising continuously from 0.60 V toward 3 V after 1 ms, then falling continuously toward zero after 241 ms. Current jumps up near 1.20 mA on charging and down near −1.50 mA on discharge.][a10]
 
 *These two traces come from the starter run. Compare voltage and current at the same horizontal position on both plots.*
 
 1. In **10-capacitor-pulse.asc**, a 6 kΩ feed supplies A. The 3 kΩ return and 15 µF capacitor share A and 0. The 1.8 V precharge holds A at +0.60 V. The drive rises to 9 V at 1 ms and returns to 0 V at 241 ms. Predict the final capacitor voltage for each interval and find $\tau$ using the resistance seen with the source zeroed.
 2. Run and align **V(A)** with **I(C1)**, referenced down into the positive capacitor terminal. At each edge compare the values just before and after. During the 1 µs edge the current changes quickly. Explain what its sign says about the direction of change of capacitor voltage. Use the upper trace to find $v_f+(v_i-v_f)e^{-1}$ on both transitions. Subtract each edge time from its cursor time.
-3. In the run’s **SPICE Error Log** or **SPICE Output Log**, read **Qrise**, the integral of I(C1) from 1 to 241 ms. Compare it with $C[v_C(241\,\mathrm{ms})-v_C(1\,\mathrm{ms})]$. A 2.40 V change on 15 µF corresponds to about 36 µC.
+3. In the run’s **SPICE Error Log** or **SPICE Output Log**, read **Qrise**, the integral of I(C1) from 1 to 241 ms. Compare it with $C[v_C(241\,\mathrm{ms})-v_C(1\,\mathrm{ms})]$. A 2.40 V change on 15 µF corresponds to about 36 µC. At eight time constants a small gap remains, so the simulated integral can be just under 36 µC.
 
 [Interactive figure · Time each transition from its edge](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/10-rc-switching.html#lab-visual)
 
@@ -52,7 +54,7 @@ Choose **File → New Schematic** and save the blank sheet as **w10-build.asc** 
 
 *The positive capacitor-voltage reference is A relative to 0. Reference capacitor current from A down to 0 on both edges.*
 
-1. Wire the positive terminal of **V1** through **10k** to node **A**. Connect a **470n** capacitor from A down to ground. Ground V1’s negative terminal. Set its source value to `PULSE(0 4 1m 1u 1u 40m 100m)`. In the source’s **Advanced → PULSE** dialog the fields are low, high, delay, rise time, fall time, on time and period, in that order.
+1. Wire the positive terminal of **V1** through **10k** to node **A**. Connect a **470n** capacitor from A down to ground. Ground V1’s negative terminal. Set its source value to `PULSE(0 4 1m 1u 1u 40m 100m)`. In the source’s **Advanced → PULSE** dialog the fields are low, high, delay, rise time, fall time, on time and period, in that order. The 40 ms high interval starts after the 1 µs rise. The falling ramp begins at 41.001 ms, shown as 41 ms in the ideal model.
 2. Place `.tran 0 70m 0 10u`. The capacitor begins discharged. Before running, predict $\tau=RC$, the rising voltage at one $\tau$ and the decaying voltage one $\tau$ after the falling edge. Label both intervals on your sketch. The simulation clock starts before the rising edge.
 3. Run. Plot **V(A)** and, in a second pane, the capacitor current referenced from A to 0. Use **Add a Trace** and `I(C1)` if you placed C1’s first pin at A. Read the voltage about 4.70 ms after each edge, around clock times 5.70 and 45.70 ms. Compare with your predicted levels and explain why the current changes sign while the capacitor voltage stays continuous.
 
@@ -61,6 +63,8 @@ Choose **File → New Schematic** and save the blank sheet as **w10-build.asc** 
 ## Sustainability design note on energy and response time
 
 The school is choosing the input filter for a sensor channel. Which matters more for that channel, following changes quickly or suppressing a 20 Hz disturbance? Choose a target before comparing runs. For example, the output should reach 63.2% of a new level **within 6 ms**, or the filter should pass **at most 70%** of a 20 Hz disturbance’s amplitude.
+
+**Algebra guide for the design note.** With zero initial voltage, the transform replaces the time derivative by multiplication by $s$. Multiply the node equation by $R$ and group the output terms to get $V_i(s)-(1+sRC)V_o(s)=0$. For the step, the identity $1/[s(1+s\tau)]=1/s-1/(s+1/\tau)$ separates the constant and decaying parts. For the frequency check, $j^2=-1$ and the magnitude of $1+jx$ is $\sqrt{1+x^2}$. Use ohms and farads so that $RC$ is in seconds.
 
 1. **Model the rising edge.** Start time at the rising edge and use zero initial capacitor voltage. With input $v_i$ and output $v_o=V(A)$, incoming-positive KCL at A gives $(v_i-v_o)/R-C\,dv_o/dt=0$. Take the Laplace transform using $\mathcal{L}\{dv_o/dt\}=sV_o(s)$ and solve for $H(s)=V_o(s)/V_i(s)$. For an ideal 4 V step, write $V_o(s)=H(s)\,4/s$. Use partial fractions and the inverse transform to obtain $v_o(t)$ and identify $\tau$. The transform pairs $1/s\leftrightarrow 1$ and $1/(s+a)\leftrightarrow e^{-at}$ apply for $t\geq 0$.
 2. **Check your prediction with two runs.** Reuse the **470 nF** Part B trace. Change only C1 to **940 nF** (`940n`) and rerun with the same 10 kΩ resistor, pulse and transient settings. For each rising trace, read the first clock time at which **V(A) reaches 2.53 V** (63.2% of 4 V). Subtract the **1 ms** edge time and compare the elapsed time with your predicted $\tau$. Use the ideal 4 V level as the reference for both runs.

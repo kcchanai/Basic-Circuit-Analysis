@@ -28,6 +28,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 ## Part A · Investigate the starter
 
+**Find the two probe points.** The ground symbol marks the 0 V reference. Picture the meter’s black lead resting there. A click on the wire labeled P gives the red lead’s reading relative to that reference.
+
 **Allow 10–15 minutes after installation for both parts.** If you are still installing LTspice, use the recorded reading below for Part A and return to Part B once the program is ready. [Download LTspice from Analog Devices](https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html)
 
 ![A 5 V source and a 1 kΩ resistor share P and ground. A voltmeter is shown with its positive lead at P and its reference lead at 0.][a01]

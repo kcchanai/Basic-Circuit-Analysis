@@ -1,5 +1,15 @@
 // Teaching models. Resistive examples use V, kΩ, mA. Time controls use ms.
-// Return the actual state at the second edge, including any incomplete charge.
+// Compute each loaded port from its own network so equivalence is a testable result.
+export function portVoltage(model, load) {
+  switch (model) {
+    case 0: return 9 / (1 + 3 * (1 / 6 + 1 / load)); // PO, loaded divider
+    case 1: return 6 / (1 + 2 / load); // PT, Thévenin
+    case 2: return 3 / (1 / 2 + 1 / load); // PN, Norton
+    case 3: return 3 / (1 / 3 + 1 / 6 + 1 / load); // PX, before combining shunts
+    default: throw new RangeError("Unknown port model");
+  }
+}
+
 export function divider(supply, feed, fixed, load) {
   const v = supply / (1 + feed * (1 / fixed + 1 / load));
   return { supply, feed, fixed, load, v, incoming: (supply - v) / feed, permanent: v / fixed, sensor: v / load };
@@ -31,6 +41,7 @@ export const circuitsRL = [
   { name: "Two coils · 40 + 40 mH", L: 80, r: 40, initial: 0, high: 100, fall: 21, end: 35 },
 ];
 
+// Return the actual state at the second edge, including any incomplete charge.
 export function pulse(cfg, t, left = false) {
   const { cap, r, L, initial, high, fall } = cfg;
   const tau = cap ? cap * r : L / r;

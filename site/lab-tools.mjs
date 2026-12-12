@@ -1,4 +1,5 @@
 import {
+  portVoltage,
   divider,
   floating,
   amplifier,
@@ -446,7 +447,7 @@ function branchLab() {
     let model = review ? 1 : 0,
       load = review ? 4 : 2;
     function show() {
-      const v = (6 * load) / (load + 2),
+      const v = portVoltage(model, load),
         node = review ? (load === 4 ? "PT" : "T") : ["PO", "PT", "PN", "PX"][model];
       const s = {
         model,
@@ -637,7 +638,7 @@ function mesh() {
           ? "Right mesh · upward to A"
           : shared
             ? "Downward probe · I₁ − I₂"
-            : `Outer KVL in V, −${vs} + ${r1}I₁ + ${r2}I₂ = 0`,
+            : `Outer KVL in V, −${vs} + ${r1 === 1 ? "" : r1}I₁ + ${r2}I₂ = 0`,
       l
         ? "The left mesh contributes +I₁ to a downward probe. It moves from S toward A across the left resistor."
         : r

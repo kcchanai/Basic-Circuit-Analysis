@@ -1,5 +1,23 @@
 (() => {
   // site/lab-math.mjs
+  function portVoltage(model, load) {
+    switch (model) {
+      case 0:
+        return 9 / (1 + 3 * (1 / 6 + 1 / load));
+      // PO, loaded divider
+      case 1:
+        return 6 / (1 + 2 / load);
+      // PT, Thévenin
+      case 2:
+        return 3 / (1 / 2 + 1 / load);
+      // PN, Norton
+      case 3:
+        return 3 / (1 / 3 + 1 / 6 + 1 / load);
+      // PX, before combining shunts
+      default:
+        throw new RangeError("Unknown port model");
+    }
+  }
   function divider(supply, feed, fixed, load) {
     const v = supply / (1 + feed * (1 / fixed + 1 / load));
     return { supply, feed, fixed, load, v, incoming: (supply - v) / feed, permanent: v / fixed, sensor: v / load };
@@ -472,7 +490,7 @@
       show();
     } else {
       let show = function() {
-        const v = 6 * load / (load + 2), node = review2 ? load === 4 ? "PT" : "T" : ["PO", "PT", "PN", "PX"][model];
+        const v = portVoltage(model, load), node = review2 ? load === 4 ? "PT" : "T" : ["PO", "PT", "PN", "PX"][model];
         const s = {
           model,
           load,
@@ -575,7 +593,7 @@
       draw(
         {},
         svg(500, 261, "Two clockwise meshes meeting at a central " + (shared ? "resistor" : "downward source"), fig),
-        l ? "Left mesh · downward at A" : r ? "Right mesh · upward to A" : shared ? "Downward probe · I₁ − I₂" : `Outer KVL in V, −${vs} + ${r1}I₁ + ${r2}I₂ = 0`,
+        l ? "Left mesh · downward at A" : r ? "Right mesh · upward to A" : shared ? "Downward probe · I₁ − I₂" : `Outer KVL in V, −${vs} + ${r1 === 1 ? "" : r1}I₁ + ${r2}I₂ = 0`,
         l ? "The left mesh contributes +I₁ to a downward probe. It moves from S toward A across the left resistor." : r ? "The right mesh contributes −I₂ to the same probe. Keep the probe reference fixed." : shared ? "Read I(Rfeed) minus I(Rright). Compare that difference with I(Rshared), then multiply by 4 kΩ to check V(a)." : "Walk around both windows to bypass the unknown source voltage. The downward source imposes I₁ − I₂ = 1 mA. Use mA with kΩ."
       );
     }

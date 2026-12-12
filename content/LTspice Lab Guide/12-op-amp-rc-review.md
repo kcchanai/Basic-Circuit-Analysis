@@ -32,6 +32,8 @@ Keep each saved-trace file beside its matching schematic. Open the **.asc** file
 
 ## Part A · Investigate the starter
 
+**Read two times.** Put one cursor at the start of the step and one at your target crossing. Subtract the first clock reading from the second to get elapsed time.
+
 **Allow 10–15 minutes for both parts before Exam 2.**
 
 ![Two recorded LTspice plots. The inverting output descends from zero until it levels at the negative rail. The RC trace begins at 0.60 V and rises toward 3 V after the 1 ms edge. Sample readings follow the image in the text.][a12]

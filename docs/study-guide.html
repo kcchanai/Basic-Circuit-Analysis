@@ -10,13 +10,16 @@
 <main id="main" tabindex="-1"><div class="wrap directory guide">
       <p class="eyebrow">ECE 211 · Study guide</p>
       <h1>How to study a circuit</h1>
-      <p class="lede">Pick a reading you can predict. Write down its sign, value and units before you run the circuit. If your result surprises you, find the first step where your drawing and the simulation disagree.</p>
+      <p class="lede">Try one small change at a time. If you are new to circuits, a prediction as simple as “the voltage will fall” is a good place to start.</p>
       <div class="directory-tools"><a class="button primary" href="#practice-by-chapter">Practice by chapter</a><a href="labs/index.html">Find this week’s lab</a></div>
       <div class="first-reading">
         <div><p class="eyebrow">Your first measurement</p>
           <h2>What if you swap the leads?</h2>
-          <p>A Hawaiʻi school is building a monitoring station. Its battery supplies 5 V. Point to P and ground on the drawing. Predict the meter reading as drawn, then swap the leads in your head.</p>
-          <details><summary>Check both readings</summary>
+          <p>A Hawaiʻi school is building a monitoring station. Its battery supplies 5 V. Point to P and ground on the drawing.</p>
+          <p><strong>1 · Predict.</strong> Read the red lead relative to the black lead. What sign will you get if you swap the two?</p>
+          <p><strong>2 · Observe.</strong> <a href="labs/01-read-one-voltage.html#lab-visual">Swap the leads on the Week 1 meter</a>. Compare the display with your prediction.</p>
+          <p><strong>3 · Explain.</strong> What changed on the meter? What stayed the same in the circuit?</p>
+          <details><summary>Compare your reasoning</summary>
           <p>The meter subtracts the reference lead’s potential from the positive lead’s potential. As drawn, 5 V − 0 V gives +5 V. Reversing the leads gives 0 V − 5 V, or −5 V. You changed the reference. The battery still drives the same current.</p>
           </details>
           <div class="practice-links"><a href="textbook/01-circuit-variables.html#give-each-measurement-a-reference">Voltage references</a><a href="labs/01-read-one-voltage.html">Try Week 1 in LTspice</a></div>
@@ -24,7 +27,8 @@
         <a class="guide-figure" href="media/f3b58162087bedc9a56e6d.png" title="Open full-size diagram"><img src="media/f3b58162087bedc9a56e6d.png" alt="A 5 V source and 1 kΩ resistor connect between P and ground. The meter’s positive lead touches P and its reference lead touches ground."></a>
       </div>
       <section class="guide-block" id="practice-by-chapter"><h2>Practice by chapter</h2>
-        <p>Choose a question and make a prediction. Each ungraded check offers a hint, a worked solution and a setting you can change. Your answers stay on this device.</p>
+        <p>Use the same three steps in the chapter figures and weekly labs. Pick a prediction or say it aloud. Choose <strong>Observe</strong> to set the controls for that experiment. Read the value, sign and units, then explain the change in your own words before opening the comparison. These exercises are ungraded. The notes disappear when you reload the page.</p>
+        <p>Each chapter also has a self-check with a hint, a worked solution and a setting you can change. Try a second setting to see if your explanation still works.</p>
         <ol class="skills-list"><li>
       <div><a href="textbook/01-circuit-variables.html#self-check">Chapter 1 · Is the battery charging?</a><p>Use the passive sign convention to tell whether a battery absorbs or delivers power.</p></div>
       <div><a href="textbook/01-circuit-variables.html#the-passive-sign-convention-and-absorbed-power">Passive sign convention</a><a href="labs/02-ohm-kcl-kvl.html">Week 2 lab</a></div>

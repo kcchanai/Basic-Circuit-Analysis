@@ -24,6 +24,8 @@ Open *Design a Net-Zero House with AI* from the Institute for Future Intelligenc
 
 ## Part I · Learn the tool
 
+**Read the annual balance.** Use the same year and units for both totals. Subtract electricity generated on site from electricity used. A positive balance means a shortfall, a negative balance means a surplus. Compare absolute values to decide which design comes closer to net zero.
+
 Follow the workbook tutorial to sign in, open the AI Assistant, generate a house and save your design. Run the **yearly building energy analysis**. Find the annual heating use, AC use, solar output and net use in kWh. Use the simulation’s reported totals to check what the assistant says about your house.
 
 ![Two bars show the same annual energy balance. Heating uses 3,000 kWh and cooling 1,000 kWh. Solar supplies 2,500 kWh, leaving 1,500 kWh of net use.][annual-energy]

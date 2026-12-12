@@ -28,6 +28,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 ## Part A · Investigate the starter
 
+**Check the connections first.** An unloaded divider still has a bottom resistor. On the loaded copy, trace both ends of the sensor. They must touch the same two nodes as that resistor. For the energy estimate, use all of the current leaving the supply, including the part that bypasses the sensor.
+
 ![Two 6 kΩ resistors connect in series from S at +12 V to node 0, with midpoint X at 6 V. In the loaded view a 3 kΩ sensor input joins X to 0 in parallel with the lower 6 kΩ resistor. The midpoint falls to 3 V.][a03]
 
 *The chapter calls the midpoint X. In the starter the two copies have separate midpoint labels, OPEN and LOAD, so you can measure both in one run.*
@@ -52,6 +54,8 @@ Choose **File → New Schematic** and save the blank sheet as **w03-build.asc** 
 ## Sustainability design note on standby power
 
 The school can leave this sensor divider energized between readings. Would you spend more battery energy to keep its loaded output closer to the intended **4.50 V**? Choose one design priority before the comparison. Two possible targets are **at most 0.40 Wh in 24 hours** for this branch or **no more than 15% voltage error** with the sensor connected.
+
+**A unit check.** Volts times milliamperes gives milliwatts. Multiply by hours to get milliwatt-hours and divide by 1,000 for watt-hours. Compare both designs with the same unloaded midpoint as your voltage reference.
 
 1. **Change only the divider resistors.** Reuse the loaded Part B result with R1 = R2 = **3 kΩ**. Leave the 9 V supply and 6 kΩ sensor in place, change both divider resistors to **1.5 kΩ** and rerun `.op`. Both pairs give the same midpoint when unloaded.
 2. **Measure both designs.** For each loaded pair, record **V(out)** relative to ground and the **total current delivered by the supply**. With V1 positive at S, LTspice reports `I(V1)` into the source’s positive terminal. Use $I_{\rm draw}=-I(V1)$ for the current supplied to the divider and sensor. You can also read the top-resistor current directed from S toward OUT.

@@ -28,6 +28,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 ## Part A · Investigate the starter
 
+**Keep the input order fixed.** Write IN2 minus IN1 at the top of your notes. On the second run recompute that difference before predicting the output. Two individual readings can change by the same amount while their difference stays constant.
+
 ![In the full schematic both input reference arrows point toward N with signed readings of +30 and −10 µA. The feedback reference points from N to O at +20 µA. A node inset shows the actual directions. From input 1, 30 µA enters, 10 µA leaves toward input 2, 20 µA leaves through feedback, and the input pin draws zero.][a09]
 
 *In the chapter N and O are NS and OS on the starter. Follow the two input arrows before interpreting the negative current reading.*

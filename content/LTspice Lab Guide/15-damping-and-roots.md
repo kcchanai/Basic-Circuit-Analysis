@@ -43,11 +43,13 @@ Use the four recordings below and your readings from Weeks 13 and 14. For each l
 | A | A capacitor initially at +4 V supplies a closed RLC loop. The drive is zero after release. |
 | B | A source steps to +20 mA into three parallel branches. The capacitor voltage and inductor current both start at zero. |
 | C | A source steps to +5 V across one RLC path. Both storage elements start unenergized. |
-| D | A capacitor initially at +2 V supplies three branches after the source branch opens. |
+| D | A capacitor initially at +2 V is one of three parallel branches. It supplies the resistor and inductor after the source branch opens. |
 
 Check one of the two driven cases against the endpoint you measured in [Week 13](13-parallel-rlc.md) or [Week 14](14-series-rlc.md). If you need a fresh reading, use the [parallel step starter](starters/13b-parallel-drive.asc) or the [series step starter](starters/14b-series-drive.asc). Then compare the resistance sweeps below. Which features change when only R changes, and which final value is set by the source and the DC circuit?
 
 ## Part A · Investigate the starter
+
+**Identify the run before you read a peak.** Use the step legend to match each trace to its resistance. Locate the final level before measuring an overshoot. For settling time, follow the curve to the right and check for a later exit from your tolerance band.
 
 ![The same 1 V step drives L = 0.25 H and C = 100 µF. At 20 Ω the voltage rings and roots are −40 ± j196 per second. At 100 Ω the response is critically damped with a repeated root at −200. At 250 Ω the slower overdamped response has real roots near −958 and −41.7. Each trace is paired with a real–imaginary root plot.][a15]
 
@@ -79,7 +81,7 @@ Choose a damping resistor for the school station’s wake-up circuit using the s
 
    `.meas TRAN Eheat INTEG V(A)*V(A)/{RD} FROM 0 TO 4m`
 
-2. For a sinusoidal current at angular frequency $\omega$, the parallel branch admittances add. Write $Y=1/R+1/(j\omega L)+j\omega C$. Find the frequency in hertz at which the inductor and capacitor terms cancel. Which term changes between your two runs?
+2. For a sinusoidal current at angular frequency $\omega$, the parallel branch admittances add. Write $Y=1/R+1/(j\omega L)+j\omega C$. Admittance is the ratio of sinusoidal current to voltage. Here $j^2=-1$, so $1/j=-j$. Collect the terms containing $j$ and set their sum to zero. Solve for the positive angular frequency $\omega$ in radians per second, then use $f=\omega/(2\pi)$ to find the frequency in hertz. This cancellation describes sinusoidal operation. Use your step traces for the settling comparison. Which term changes between your two runs?
 3. Set a settling-time or startup heat-loss target for the school. Report both settling times and both 4 ms energies, calculate the difference for one of those quantities with units, and explain the trade-off. Recommend a resistance and name one limit of applying this model to a whole station. Include the note in your Lab 15 PDF. It earns one point each for the criterion, measured evidence, calculated comparison with units, trade-off and justified recommendation (5% of the course grade).
 
 ## PDF lab report

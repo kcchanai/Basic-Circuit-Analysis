@@ -30,6 +30,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 ## Part A · Investigate the starter
 
+**Draw a boundary on your scratch paper.** Enclose A, B and the voltage source between them. Mark each wire that crosses the boundary. Current through the enclosed source leaves one node and enters the other, so it cancels when you add the two node equations. Use the source polarity for the second equation.
+
 ![The 3 V source has plus at A and minus at B. A 3 mA source feeds A upward. A returns to 0 through 2 kΩ and B returns through 1 kΩ. A and B form the supernode.][a04]
 
 *Trace the outer boundary around A and B. At its starting control value the starter’s dependent source imposes the same A-to-B drop as the 3 V source in this chapter figure.*

@@ -6,6 +6,8 @@ A meter on the power lead of a portable logger reports a negative current. Is th
 
 **Starting point.** You will use ratios, signed numbers, and areas under simple graphs. A derivative gives the slope of a graph at an instant. An integral adds up small contributions over an interval. By the end of this chapter you can take a pair of terminal measurements, describe the flow of charge and energy, and check your interpretation with a power balance.
 
+**Try the meter first.** Call the ends of a battery A and B. Put the red lead at A and the black lead at B. A reading of +1.5 V says A is 1.5 V higher than B. Swap only the leads. The display reads −1.5 V, even though the battery has stayed in place. The marks on a drawing tell you which way you agreed to measure. The sign on the reading tells you how the measurement came out.
+
 [Book topic index](#book-topic-index)
 
 ## The ideal basic circuit element
@@ -198,7 +200,7 @@ One coulomb moved each way. Each incoming coulomb brought 4 J, and each outgoing
 
 ## Chapter review
 
-Label the current arrows and voltage polarities before applying KCL or KVL. Write the signed sum with all terms on the left and zero on the right. For KCL, count each branch once, positive for an arrow entering the node and negative for an arrow leaving. For KVL, follow one loop direction and count $+v$ when crossing from $+$ to $-$ and $-v$ when crossing from $-$ to $+$.
+**Read a drawing in three passes.** Name the terminals, point the current arrow, then mark the terminal where that arrow enters. If it enters $+$, use $p_{\rm abs}=vi$. If it enters $-$, use $p_{\rm abs}=-vi$. Substitute the **signed** measurements. A positive result means energy enters the element. A negative result means the element supplies energy. Chapter 2 uses the same arrows to check currents at a junction and voltages around a loop.
 
 - In the logger circuit, what changes when you reverse only the current probe on the board? How do the reference arrow and voltage polarity tell you which formula to use for absorbed power?
 - On the radio’s current waveform, what does the area under each segment measure? How can you use the supply voltage to find the energy transferred during the message?

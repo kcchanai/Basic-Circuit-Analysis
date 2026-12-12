@@ -14,6 +14,8 @@ An operational amplifier, or **op amp**, has a noninverting input P, an invertin
 
 **Figure 5.1.** The + and − symbols identify how P and N affect the output. Power enters through separate supply terminals.
 
+**Follow the feedback wire with your finger.** Start at O. If a resistor takes a change in O back to N, imagine nudging O upward while the signal at P stays fixed. N rises, so the difference $V_P-V_N$ shrinks and the amplifier pushes back. This is negative feedback. Before setting $V_P$ and $V_N$ equal, check for that return path. After solving, check that the output can reach the voltage you calculated without hitting a supply limit.
+
 ### Terminal voltages and currents
 
 Define the differential input voltage as the drop from P to N, $v_{PN}=v_p-v_n$. A voltage or output swing quoted relative to the common return is the drop from that terminal to node 0. Assign arrows separately to terminal currents. Draw a boundary around the whole amplifier. If all five reference arrows point **into** that boundary, the signed current sum is $i_P+i_N+i_O+i_{\rm upper}+i_{\rm lower}=0$. A terminal that delivers current has a negative reading with its arrow drawn inward. In the examples below, *delivered output current* points **out of** O and equals $-i_O$. The supply currents complete the path when the output drives a load.
@@ -62,6 +64,8 @@ Check the output voltage with Kirchhoff's voltage law (KVL). Walk from 0 through
 Check the output current separately. Current from O through the load toward 0 is $-1.44/12=-0.120$ mA. Current from O through the feedback resistor toward N is $-1.44/48=-0.030$ mA. The total delivered by O is $-0.150$ mA. The amplifier is sinking 150 µA. A zero input current says nothing about how much current the output can supply or sink.
 
 ## Output saturation and clipping
+
+**Make two predictions.** First calculate the output that the feedback network asks for. Then locate it on a number line between the two output limits. With ideal limits of −5 V and +5 V, a requested −7.2 V puts the output at −5 V. In that case use the known output voltage in the resistor equations to find the input voltages. Forcing the two inputs equal would just give you the impossible −7.2 V again.
 
 An op amp reaches **positive saturation** when its output has risen to its upper limit $V_H$. It reaches **negative saturation** when its output has fallen to its lower limit $V_L$. Once it reaches a limit, further drive in that direction leaves the output at the limit. A waveform driven beyond a limit develops a flat top or bottom. This is **clipping**. In this chapter’s examples the specified output limits coincide with the supply rails, and the amplifier can supply or sink the required currents.
 

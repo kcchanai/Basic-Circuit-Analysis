@@ -30,6 +30,8 @@ Keep each saved-trace file beside its matching schematic. Open the **.asc** file
 
 ## Part A · Investigate the starter
 
+**Read the axes first.** A DC sweep places input voltage on the horizontal axis. Pick one input value, move straight up to each output trace and read its height. Compare the sloping region with the nearly flat region near a supply limit. A simulated corner can be slightly rounded.
+
 ![Both inverting amplifiers have closed 48 kΩ feedback paths, grounded noninverting inputs, 12 kΩ input and load resistors, and ±5 V rails. At +0.36 V input N is at 0 V and O at −1.44 V. At +1.80 V input N is at +0.44 V and O is pinned at −5.00 V.][a08]
 
 *The chapter labels N and O correspond to NI and OI in the starter. Follow N as the inverting output reaches its lower rail.*

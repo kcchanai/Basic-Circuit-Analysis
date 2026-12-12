@@ -29,6 +29,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 ## Part A · Investigate the starter
 
+**Separate the two signs.** In the node equation, decide the sign from the arrow at A. In the power calculation, look at the terminal where the current arrow enters the component. LTspice defines I(VS) into the source’s positive terminal, so a source delivering current can show a negative number.
+
 ![A 9 V source sends current through a 1 kΩ feed toward A. Currents through a 3 kΩ and a 6 kΩ resistor point away from A to ground.][a02]
 
 *Trace one arrow into A and two out. In a clockwise loop through either return, crossing the source from minus to plus contributes a negative drop.*

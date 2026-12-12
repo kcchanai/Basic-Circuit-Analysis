@@ -31,6 +31,8 @@ Keep each saved-trace file beside its matching schematic. Open the **.asc** file
 
 ## Part A · Investigate the starter
 
+**Track the current and the voltage separately.** Compare the heights of I(L1) immediately before and after an edge, then repeat for V(A). A sharp change in the slope of I(L1) can produce a sharp change in voltage. Keep the same probe directions when the coil starts returning energy.
+
 ![Aligned LTspice traces show coil current moving continuously from −100 mA toward +500 mA and then toward zero. Coil voltage rises near +14.4 V at 1 ms and falls near −12 V at 33 ms.][a11]
 
 *These are the starter’s recorded traces. Use the shared time axis to read current and coil voltage on the same side of a switching edge.*
@@ -49,7 +51,7 @@ Choose **File → New Schematic** and save the blank sheet as **w11-build.asc** 
 
 *The voltage across both coils is V(A). The individual drops are V(A,M) and V(M), following the marked current reference.*
 
-1. Wire **V1** positive through a **40 Ω** resistor to **A**. Wire one **40m** inductor from A to **M**, then another **40m** inductor from M down to 0. Ground V1’s negative terminal. Use separate, uncoupled inductors and enter **0** for their series resistance. Set V1 to `PULSE(0 4 1m 1u 1u 20m 100m)`.
+1. Wire **V1** positive through a **40 Ω** resistor to **A**. Wire one **40m** inductor from A to **M**, then another **40m** inductor from M down to 0. Ground V1’s negative terminal. Use separate, uncoupled inductors and enter **0** for their series resistance. Set V1 to `PULSE(0 4 1m 1u 1u 20m 100m)`. The 20 ms high interval starts after the 1 µs rise. The falling ramp begins at 21.001 ms, shown as 21 ms in the ideal model.
 2. Place `.tran 0 35m 0 5u`. Predict the steady current, $\tau=(L_1+L_2)/R$ and the sign of each coil voltage just after the falling edge near 21 ms. Run. In one pane plot the series current through the lower coil using **I(L2)** with a downward probe reference (negate the trace if the reference points up). In another plot **V(A)** across both coils, **V(A,M)** across the first and **V(M)** across the second.
 3. Read the current and the three voltages just after the falling edge. Check that the two coil drops add to the total. Use the measured current to calculate the total stored magnetic energy. Can a current of roughly +0.100 A persist while each coil has a drop near −2 V?
 

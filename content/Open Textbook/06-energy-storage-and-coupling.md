@@ -12,6 +12,8 @@ A switch removes a supply, yet current keeps flowing through a coil. A capacitor
 
 **Figure 6.1.** The electric-field arrows run from the positive plate to the negative plate. The axial arrows in the coil show its magnetic field. A steady charged capacitor can have zero current, and an ideal coil carrying steady current can have zero voltage.
 
+**Read the two graphs as a pair.** Place a straightedge vertically through the same instant on both time axes. For a capacitor, read the *slope* of the voltage trace to predict the current. For an inductor, read the *slope* of the current trace to predict the voltage. A high, flat line has zero slope. At a corner, compare the slopes just before and just after. The height can stay continuous while the slope changes abruptly.
+
 In the capacitor, separated charge sustains the electric field after charging current stops. In the coil, steady current sustains the magnetic field. In the longitudinal section, dots show conventional current toward you and crosses show it away from you. Curl the fingers of your right hand with that current around a turn. Your thumb points along the field inside the coil.
 
 ## Capacitors and electric-field energy
@@ -141,6 +143,8 @@ Connect a 30 mH inductor between P and 0. Reference $i_L$ downward from P to 0 a
 Integrating $p=iL\,di/dt$ from zero current gives $w_L=\tfrac12 Li_L^2$. Stored energy falls from 216 µJ to 54 µJ. The coil delivers the difference of 162 µJ. As a check, the absorbed power changes linearly from −108 mW to −54 mW. The average of −81 mW for 2.00 ms gives −162 µJ. The negative absorbed power describes a return of previously stored energy to the external circuit.
 
 ## Carry the state through a switch
+
+**What can a finite pulse do?** A 1 mA pulse lasting 1 ms delivers $10^{-6}$ C. A 1 µF capacitor changes by exactly 1 V because $\Delta v=\Delta q/C$. Halve the duration at the same current and the change falls to 0.5 V. In the limit of zero duration the area vanishes. A finite voltage applied to an inductor works the same way through $\Delta i=(1/L)\int v\,dt$. This is why the continuity rules assume finite current or voltage.
 
 Carry the voltage or current found just before the switch into the new drawing with the same polarity or arrow. Use the **after-switch connections** for every other quantity.
 

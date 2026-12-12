@@ -10,6 +10,8 @@ How far will a sensor supply's output voltage sag when a new load is attached? A
 
 The node-voltage method uses KCL at nodes. The mesh-current method uses KVL around the elementary loops of a planar circuit. Both can give the same branch current or voltage.
 
+**Keep two small lists beside the drawing.** In the first, write what the sources and reference node already tell you. In the second, write one symbol per quantity you still need to solve for. Aim for one **independent** equation per unknown. For example, doubling every term of one equation only repeats its information. You need a second relationship that rules out some of the pairs allowed by the first.
+
 For a connected network with $n$ nodes and $b$ branches, $n-1$ independent KCL equations and $b-n+1$ independent loop equations are available. Count the unknowns left after applying the source constraints. Also consider the requested output. A voltage measured relative to the reference comes straight from node analysis. A current in an outer mesh branch comes straight from mesh analysis.
 
 ## Solve the same network two ways
@@ -35,6 +37,8 @@ Each **element branch** connects two nodes through one two-terminal element. Wri
 | $R_4$ (2 kΩ) | B and 0 |
 
 There are **four nodes and five element branches**. An **essential node** joins three or more branches. At A the incident branches are $R_1$, $R_2$, and $R_3$. At 0 they are the source, $R_2$, and $R_4$. S and B each join exactly two. A current can split at A and recombine at 0. At B all the current arriving through $R_3$ continues through $R_4$.
+
+**Why label B if no current splits there?** B is a useful measurement point. You could combine the two right-hand resistors and solve for A alone. Keeping B lets you practice writing two node equations and gives you its voltage directly. Either drawing must predict the same current through the middle resistor.
 
 An **essential branch** is a path between essential nodes with no essential node in its interior. Here the three such paths are A–S–0, A–0 through $R_2$, and A–B–0. The elements on each path carry one through-current. Counting these paths is useful when choosing unknown currents. Keep element-branch counts paired with *all* nodes, or essential-branch counts paired with *essential* nodes.
 
@@ -267,6 +271,8 @@ The drop across $R_4$ gives $V_B=2(1.5)=3$ V. Both node voltages match the earli
 
 **Figure 4.11.** Use A to 0 as the common reference through the 4 kΩ branch. Subtract the upward mesh contribution from the downward contribution. The resulting physical current enters the positive terminal at A.
 
+**A coincidence worth checking.** Here $I_2$ and the downward shared current both come out to 1.5 mA. From A to 0 the middle path is 4 kΩ and the right path is $2+2=4$ kΩ. Equal drops across equal resistances give equal currents. If the right path had higher resistance it would carry less current than the middle one. The shared-branch rule would still be $I_1-I_2$.
+
 **What if a mesh contains a current source?** A source on the outer edge fixes that mesh current, with the sign determined by its arrow. For a source shared by two meshes, write one KVL equation around their combined perimeter and one current constraint. These two independent equations replace the two individual mesh walks. The supermesh example below shows the details.
 
 **Before using a solver**, list the unknowns and count the independent equations, including source constraints. If a row repeats a previous row or is a combination of earlier rows, it gives no new information. Look for an omitted node, mesh or source relation. Check the solution in the original circuit with the marked arrows and polarities.
@@ -340,6 +346,8 @@ A floating voltage source often adds a supernode constraint in nodal analysis, w
 ## Source transformations
 
 Mark the two terminals P and 0 where a load will connect. This pair is the **port**. Define its voltage as the drop $v=V_P-V_0$, and point the load-current arrow $i$ **out of the network at P**, through the load to 0. Keep those labels when redrawing the source.
+
+**Redraw just one pair at a time.** Circle the source and its series resistor. Put two dots where that pair connects to the rest of the drawing. On fresh paper, copy everything outside the circle, including the two dots. Between the dots draw the current source and the same resistor side by side. Point the source toward the dot that was higher in voltage with the port open. Count the branches again. Any resistor that was already outside the circle must still be there.
 
 A **source transformation** exchanges an ideal voltage source $V_s$ in series with a resistance $R$ for an ideal current source $I_s=V_s/R$ in parallel with the same resistance. For positive $V_s$ with P positive on open circuit, the current source points from 0 **toward P**. The reverse transformation gives $V_s=I_sR$. These formulas use a finite, nonzero $R$.
 
@@ -439,6 +447,8 @@ $$
 $$
 
 Solving this loop for the load voltage gives $v=V_{\rm Th}-R_{\rm Th}i$. Compare it with the original port equation. A **6 V source and a 2 kΩ series resistance** reproduce both the starting voltage and the change per ampere. Both circuits therefore predict the same voltage for any load current the board draws. The board sees the same terminal voltage, current, and power. To find heating in the original 3 kΩ resistor, use the original circuit.
+
+**Check the model with a new load.** Attach 4 kΩ between P and 0. The 6 V source now drives $2+4=6$ kΩ in series, giving 1 mA and a 4 V load drop. On the original drawing, 4 V at P gives $(9-4)/3$ mA coming in, $4/6$ mA leaving through the permanent resistor and $4/4$ mA leaving through the load. The node check is $(9-4)/3-4/6-4/4=0$. Both drawings pass the same load test.
 
 ![With delivered current i in milliamperes and port voltage v in volts, the supply line descends from the open circuit at (0, 6) to the short circuit at (3, 0). The voltage drops 2 V for each additional 1 mA. A rising line for a 2 kΩ load crosses the supply line at (1.50 mA, 3.00 V).][fig-thevenin-port-characteristic]
 

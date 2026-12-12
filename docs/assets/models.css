@@ -495,3 +495,10 @@
     min-width: 1.72rem;
   }
 }
+.home-model .preview-question {
+  color: #e2f4f0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  margin: 0.3rem 1.4rem 0.5rem;
+}
+.home-model .preview-question b { color: #9af3dd; }

@@ -64,7 +64,8 @@ ${script ? `<script src="${relative(route, script)}" defer></script>
 <link rel="stylesheet" href="${relative(route, "assets/katex/katex.min.css")}"><link rel="stylesheet" href="${relative(route, "assets/course.css")}">${script || route === "index.html" ? `
 <link rel="stylesheet" href="${relative(route, "assets/models.css")}">
 ${lab ? `<link rel="stylesheet" href="${relative(route, "assets/lab-tools.css")}">` : `<script src="${relative(route, "assets/walkthroughs.js")}" defer></script>`}
-${includeModels ? `<script src="${relative(route, "assets/models.js")}" defer></script>` : ""}` : ""}
+${includeModels ? `<script src="${relative(route, "assets/models.js")}" defer></script>` : ""}
+${script ? `<link rel="stylesheet" href="${relative(route, "assets/inquiry.css")}"><script src="${relative(route, "assets/inquiry.js")}" defer></script>` : ""}` : ""}
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap mast-inner"><a class="brand" href="${relative(route, "index.html")}"><span class="brand-mark" aria-hidden="true">Ω</span><span>Circuit Analysis</span></a>
 <nav class="primary-nav" aria-label="Main navigation">${navItems.map(([to, label]) => navLink(route, to, label, current(to))).join("")}</nav></div></header>
@@ -101,6 +102,7 @@ export function home(chapters, labs) {
 <div class="actions">${navLink(route, chapters[0].route, "Read Chapter 1", ' class="button primary"')}${navLink(route, labIndex, "Find a weekly lab", ' class="button secondary"')}</div></div>
 <figure class="cover home-model" id="walk-preview" hidden>
 <div class="plot-title"><div><p>Series RLC · Chapter 8</p><h2>Where does the energy go?</h2></div></div>
+<p class="preview-question"><b>Predict</b> whether current stops at zero volts. <b>Observe</b> the reading at First zero. <b>Explain</b> what keeps charge moving.</p>
 <div class="walk-stage"></div><div class="walk-tools"></div>
 <div class="walk-answer" aria-live="polite"></div>
 <figcaption><span>60 Ω · 0.25 H · 100 µF</span><a href="${relative(route, chapter(8).route)}#walk-energy">See the waveforms →</a></figcaption></figure>
@@ -190,13 +192,16 @@ export function studyGuide(chapters, labs) {
     `<div class="wrap directory guide">
       <p class="eyebrow">ECE 211 · Study guide</p>
       <h1>How to study a circuit</h1>
-      <p class="lede">Pick a reading you can predict. Write down its sign, value and units before you run the circuit. If your result surprises you, find the first step where your drawing and the simulation disagree.</p>
+      <p class="lede">Try one small change at a time. If you are new to circuits, a prediction as simple as “the voltage will fall” is a good place to start.</p>
       <div class="directory-tools"><a class="button primary" href="#practice-by-chapter">Practice by chapter</a>${navLink(route, labIndex, "Find this week’s lab")}</div>
       <div class="first-reading">
         <div><p class="eyebrow">Your first measurement</p>
           <h2>What if you swap the leads?</h2>
-          <p>A Hawaiʻi school is building a monitoring station. Its battery supplies 5 V. Point to P and ground on the drawing. Predict the meter reading as drawn, then swap the leads in your head.</p>
-          <details><summary>Check both readings</summary>
+          <p>A Hawaiʻi school is building a monitoring station. Its battery supplies 5 V. Point to P and ground on the drawing.</p>
+          <p><strong>1 · Predict.</strong> Read the red lead relative to the black lead. What sign will you get if you swap the two?</p>
+          <p><strong>2 · Observe.</strong> <a href="${labs[0].route}#lab-visual">Swap the leads on the Week 1 meter</a>. Compare the display with your prediction.</p>
+          <p><strong>3 · Explain.</strong> What changed on the meter? What stayed the same in the circuit?</p>
+          <details><summary>Compare your reasoning</summary>
           <p>The meter subtracts the reference lead’s potential from the positive lead’s potential. As drawn, 5 V − 0 V gives +5 V. Reversing the leads gives 0 V − 5 V, or −5 V. You changed the reference. The battery still drives the same current.</p>
           </details>
           <div class="practice-links"><a href="${chapters[0].route}#give-each-measurement-a-reference">Voltage references</a>${navLink(route, labs[0].route, "Try Week 1 in LTspice")}</div>
@@ -204,7 +209,8 @@ export function studyGuide(chapters, labs) {
         <a class="guide-figure" href="${diagram}" title="Open full-size diagram"><img src="${diagram}" alt="A 5 V source and 1 kΩ resistor connect between P and ground. The meter’s positive lead touches P and its reference lead touches ground."></a>
       </div>
       <section class="guide-block" id="practice-by-chapter"><h2>Practice by chapter</h2>
-        <p>Choose a question and make a prediction. Each ungraded check offers a hint, a worked solution and a setting you can change. Your answers stay on this device.</p>
+        <p>Use the same three steps in the chapter figures and weekly labs. Pick a prediction or say it aloud. Choose <strong>Observe</strong> to set the controls for that experiment. Read the value, sign and units, then explain the change in your own words before opening the comparison. These exercises are ungraded. The notes disappear when you reload the page.</p>
+        <p>Each chapter also has a self-check with a hint, a worked solution and a setting you can change. Try a second setting to see if your explanation still works.</p>
         <ol class="skills-list">${skills}</ol>
       </section>
       <section class="guide-block"><h2>When the numbers disagree</h2>
@@ -235,7 +241,7 @@ export function studyGuide(chapters, labs) {
 }
 
 const chapterTutors = {
-  1: { id: "1a0173a2-7839-4643-a542-e48b8993f3a0", prompt: "Predict how reversing a current reference changes the sign of calculated power when the voltage reference stays fixed." },
+  1: { id: "1a0173a2-7839-4643-a542-e48b8993f3a0", prompt: "Reverse only the reference arrow. Explain why the signed current changes while the absorbed power stays the same." },
   2: { id: "e5f89f73-422a-44ac-895e-703c0cb0c45d", prompt: "Choose a loop direction and explain the sign of each voltage drop before writing KVL." },
   3: { id: "df81fa62-e96e-40fd-9502-0af4565285bd", prompt: "Predict what happens to a voltage divider’s output when you connect a sensor across its lower resistor." },
   4: { id: "0ce3be4f-dfaf-4385-ab1e-a9dc0d7818d2", prompt: "Choose a reference node and decide how many independent node-voltage equations your circuit needs." },

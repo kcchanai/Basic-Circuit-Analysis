@@ -31,12 +31,14 @@ Keep each saved-trace file beside its matching schematic. Open the **.asc** file
 
 ## Part A · Investigate the starter
 
+**Look for two different events.** At a zero crossing the capacitor voltage passes through 0 V. At a turning point its slope is zero. Since $i=C\,dv_C/dt$, the current can be large at the first event and zero at the second. Zoom in on both traces before placing the cursor.
+
 ![A voltage trace and stacked energy areas share a time axis. Capacitor energy, inductor energy and cumulative resistor heat sum to 0.800 mJ. At the first voltage zero near 13.84 ms, capacitor energy is zero, magnetic energy is about 0.029 mJ, and resistor heat is about 0.771 mJ.][a14]
 
 *Follow the first zero of the capacitor voltage down to the energy plot. The three energy contributions account for the initial charge through the entire run.*
 
 1. Open **14a-series-release.asc**. The source-free loop has R = 60 Ω, L = 0.25 H, C = 100 µF, $v_C(0)=+4.00$ V and $i_L(0)=0$. Take positive current through R, through L from M to A, then down through C. Use $Ri+v_L+v_C=0$ to predict the initial current slope. Run and read **I(L1)** at the first zero of **V(A)**. Compare $\tfrac12Li_L^2$ there with the starting capacitor energy. Where did the difference go?
-2. Open **14b-series-drive.asc**. With zero initial energy, R = 100 Ω and a 5 V step, use $-V_S+Ri+v_L+v_C=0$ to predict the initial slope and the final capacitor voltage. Run and compare **V(A)** at 5 ms with $5[1-(1+200t)e^{-200t}]$, using seconds. Explain why the two experiments start with opposite current slopes.
+2. Open **14b-series-drive.asc**. With zero initial energy, R = 100 Ω and a 5 V step, use $-V_S+Ri+v_L+v_C=0$ to predict the initial **current** slope $di/dt=v_L/L$ and the final capacitor voltage. Run and compare **V(A)** at 5 ms with $5[1-(1+200t)e^{-200t}]$, using seconds. Explain why the two experiments start with opposite current slopes.
 3. Label the two traces **series natural** and **series step**. In the release, the capacitor supplied the starting energy. In the driven loop, the source is still connected at late times. For each trace, predict the late capacitor voltage and check **V(A)** near the right edge. Use the source history to explain the difference.
 4. Use **File → Save As** on the driven starter to make **w14-endpoint.asc**. Keep C at **100 µF**. Change R to **200 Ω**, L to **1 H** with zero series resistance and the source to `PWL(0 0 1u 2)`. Keep the existing transient command. Compare $\alpha=R/(2L)$ with $\omega_0=1/\sqrt{LC}$ to classify the response. Predict the final capacitor voltage, run, click **A** and read **V(A)** at **100 ms**. At steady DC, what are the current, the resistor drop and the inductor drop? Use these to explain the voltage left across C. A cursor reading at a finite time may differ slightly from the limiting value.
 

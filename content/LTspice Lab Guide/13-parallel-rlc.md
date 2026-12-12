@@ -31,6 +31,8 @@ Keep each saved-trace file beside its matching schematic. Open the **.asc** file
 
 ## Part A · Investigate the starter
 
+**Use the highest point as a check.** On a smooth voltage peak, the tangent is horizontal, so $dv/dt=0$. That makes $i_C=C\,dv/dt$ zero at that instant. Use the other two branches to account for the incoming current.
+
 ![Aligned curves show the parallel RLC voltage and downward resistor, inductor and capacitor currents. At zero plus the capacitor carries 20 mA. At the 10 ms voltage peak its current is zero, the resistor carries 14.7 mA and the inductor 5.3 mA. Eventually the inductor carries all 20 mA.][a13]
 
 *Follow the same instant from the upper voltage trace down to the branch currents. At the voltage maximum, the slope of the capacitor voltage is zero.*

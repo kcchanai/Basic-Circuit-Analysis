@@ -8,6 +8,8 @@ A divider produces exactly half the supply voltage on paper. When a sensor input
 
 ## Reduce by connections
 
+**Read the shorthand.** The symbol $\parallel$ means “in parallel.” For example, $6\ \mathrm{k}\Omega\parallel 3\ \mathrm{k}\Omega$ describes two resistors connected to the same pair of nodes. Imagine 6 V across each one. The paths carry 1 mA and 2 mA, so the supply delivers 3 mA. A single resistor drawing the same 3 mA at 6 V would be $6/3=2$ kΩ. That is what *equivalent* means at those two terminals.
+
 ### Resistors in series
 
 Two resistors are **in series** when they join end to end at a node with no other branch. Both carry the same current $i$. Call the end-to-end drop $v$. Walk across that voltage from $-$ to $+$ and back along the resistor string with $i$. KVL gives $-v+iR_1+iR_2=0$, so the series equivalent is $R_s=R_1+R_2$. More series resistors add the same way. In a series string of positive resistors the equivalent exceeds each individual resistance.
@@ -20,7 +22,7 @@ $$
 R_1\parallel R_2=\frac{R_1R_2}{R_1+R_2}.
 $$
 
-With both branch-current arrows pointing from the top node toward the return, label each resistor $+$ at the top for Ohm’s law. Both arrows leave that node, so both currents are subtracted in KCL there. The parallel equivalent is smaller than the smallest branch resistance because the same applied voltage now sends additional current through another path. The product-over-sum shortcut is specifically for two branches. For a mixed network, mark the two terminals you care about, reduce a genuine series pair or parallel group, and redraw the remaining nodes after each reduction. Keep the intermediate values if you need currents inside the original network.
+With both branch-current arrows pointing from the top node toward the return, label each resistor $+$ at the top for Ohm’s law. Both arrows leave that node, so both currents are subtracted in KCL there. With at least two finite, positive resistances in parallel, the equivalent is smaller than the smallest branch resistance because the same applied voltage now sends additional current through another path. The product-over-sum shortcut is specifically for two branches. For a mixed network, mark the two terminals you care about, reduce a genuine series pair or parallel group, and redraw the remaining nodes after each reduction. Keep the intermediate values if you need currents inside the original network.
 
 ### Worked circuit — Splitting current at a junction
 

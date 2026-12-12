@@ -29,6 +29,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 ## Part A · Investigate the starter
 
+**Keep the port in sight.** Circle P and 0 on each copy. For open circuit, remove only the external load. For short circuit, the simulated 0 V source acts as a wire with a current readout. Keep the 6 kΩ return in both drawings. Perform this short-circuit check in the simulation only.
+
 ![Three drawings hold P and 0 fixed. A 9 V source in series with 3 kΩ feeds P, with a permanent 6 kΩ return. The middle view has an upward 3 mA source and the 3 kΩ and 6 kΩ resistors all in parallel. The final network is 6 V in series with 2 kΩ.][a06]
 
 *Follow the same port through all three drawings. The permanent 6 kΩ branch stays in the circuit during the source transformation.*

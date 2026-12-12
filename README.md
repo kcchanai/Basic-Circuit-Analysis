@@ -17,6 +17,8 @@ Choose **Interactive figure** at the top of any weekly lab to check a prediction
 
 ## Editing the course
 
+Each of the 15 chapter figures and 16 lab figures has an optional **Predict → Observe → Explain** exercise. Students choose an outcome, apply a preset to the actual figure and explain the observation before comparing their reasoning. The exercises do not store responses or send them to a server. Keep the [exercise presets](site/inquiry.js) in sync with control labels and the underlying circuits.
+
 - [Textbook sources](content/Open%20Textbook/) contain the eight chapters with embedded figures. Update the corresponding file in `Chapter PDFs/` whenever a chapter changes. Keep the PDF filenames together so cross-chapter links resolve.
 - [Lab guide Markdown and starters](content/LTspice%20Lab%20Guide/) contains the 16 handouts, semester outline, report guide and simulation files.
 - Each handout links to its own `#lab-visual`. The build turns that link into an inline [lab figure](site/lab-tools.mjs). The [circuit equations](site/lab-math.mjs) drive both the plots and [lab models](site/lab-scenes.mjs). Keep model settings and test cases in sync with the schematics.
@@ -35,6 +37,8 @@ npm run build
 The build writes **docs/**, renders equations with KaTeX and checks section links. The homepage uses each lab’s **Read first** links to match chapters to weeks. Weekly downloads use the linked schematics, including reused earlier circuits and their matching plots. The build also bundles the full PDF and LTspice collections. Commit the source changes and rebuilt pages together. GitHub Pages publishes `/docs` from `main`.
 
 For a local HTTP preview from the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --directory docs` and open `http://127.0.0.1:8000`. The build runs locally and does not deploy the site.
+
+For optional browser checks after the build, run `python scripts/check-exercises.py` with Chrome and Python Playwright available. Run again with `--fallback` to check the phone layout without WebGL. Both runs compare the displayed readings and all chapter self-checks with expected results.
 
 ## Reuse
 

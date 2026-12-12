@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {
+  portVoltage,
   divider,
   floating,
   amplifier,
@@ -16,6 +17,15 @@ import {
 
 function near(measured, expected, tolerance = 1e-8) {
   assert.ok(Math.abs(measured - expected) <= tolerance, measured + " differs from " + expected);
+}
+
+for (const model of [0, 1, 2, 3]) {
+  for (const [load, voltage] of [[1, 2], [2, 3], [4, 4], [6, 4.5], [Infinity, 6]]) {
+    const v = portVoltage(model, load);
+    near(v, voltage);
+    // Current into the original port is positive. Units are mA.
+    near((9 - v) / 3 - v / 6 - v / load, 0);
+  }
 }
 
 // The 9 V starter has three branch currents. Only the selected return enters KVL.

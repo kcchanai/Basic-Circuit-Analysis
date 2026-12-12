@@ -1,0 +1,133 @@
+.walk .inquiry,
+.walk .reflection {
+  padding: 0.95rem 1.35rem 1.1rem;
+  scroll-margin-top: 5rem;
+  color: #163943;
+  border-block-end: 1px solid #d3e4df;
+  background: #fffdf7;
+}
+.walk .reflection {
+  background: #f7fafc;
+  border-block-start: 1px solid #d3e4df;
+}
+.walk .iq-row,
+.walk .iq-actions,
+.walk .iq-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+}
+.walk .iq-row {
+  justify-content: space-between;
+}
+.walk .iq-step {
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #914117;
+  text-transform: uppercase;
+}
+.walk .iq-hint {
+  font-size: 0.88rem;
+  color: #435e66;
+}
+.walk .iq-question,
+.walk .iq-why {
+  font: 600 1.04rem/1.45 var(--sans);
+  display: block;
+  margin-top: 0.35rem;
+}
+.walk .iq-actions {
+  margin-top: 0.8rem;
+}
+.walk .iq-choices {
+  gap: 0.44rem;
+}
+.walk .iq-pick {
+  border-radius: 1.3rem;
+  min-height: 2.6rem;
+}
+.walk .iq-pick:disabled {
+  opacity: 0.86;
+}
+.walk .iq-pick[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px white,
+    0 0 0 4px #12736e;
+}
+.walk .iq-go {
+  background: #084b4b;
+  color: #fff;
+  border-color: #084b4b;
+}
+.walk .iq-go:hover:enabled {
+  background: #13665e;
+}
+.walk .iq-read {
+  margin-top: 0.85rem;
+  border-inline-start: 3px solid #bb6027;
+  padding-inline-start: 0.75rem;
+}
+.walk .iq-read a {
+  white-space: nowrap;
+}
+.walk .iq-writing {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  font: 400 1rem/1.45 var(--sans);
+  color: #163943;
+  margin: 0.6rem 0 0.36rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #829f9e;
+  border-radius: 0.5rem;
+  resize: vertical;
+}
+.walk .iq-writing::placeholder {
+  color: #51676e;
+}
+.walk .iq-reason {
+  padding: 0.7rem 0;
+  margin: 0;
+}
+.walk .iq-reason summary {
+  color: var(--teal-dark);
+  font-weight: 750;
+  cursor: pointer;
+}
+.walk .iq-clear {
+  font-size: 0.88rem;
+  padding: 0.55rem 0.8rem;
+}
+.walk .reflection:focus {
+  outline: 3px solid #0f7470;
+  outline-offset: -3px;
+}
+.walk .iq-read[hidden],
+.walk .reflection[hidden] {
+  display: none;
+}
+@container (max-width: 510px) {
+  .walk .inquiry,
+  .walk .reflection {
+    padding: 0.8rem;
+  }
+  .walk .iq-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .walk .iq-pick {
+    flex: auto;
+    padding: 0.55rem 0.75rem;
+  }
+  .walk .iq-go {
+    min-height: 2.75rem;
+  }
+}
+@media print {
+  .inquiry,
+  .reflection {
+    display: none;
+  }
+}

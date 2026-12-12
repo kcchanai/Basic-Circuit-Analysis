@@ -10,12 +10,14 @@ A sensor input has just been connected to a new voltage. Can its next sample be 
 
 A **first-order circuit** has one independent energy-storage state. A resistor–capacitor (RC) circuit uses capacitor voltage $x=v_C$. A resistor–inductor (RL) circuit uses inductor current $x=i_L$. A **natural response** is the waveform produced by the initial stored energy with all independent sources set to zero. A **step input** changes abruptly from one constant level to another. From zero initial energy, the resulting waveform is the **zero-state step response**. With energy already stored, the complete response to the step also includes the contribution from the initial state.
 
+**Draw three marks before using a formula.** Put the starting value at the switch time. Draw a horizontal line for the eventual value. Now mark one time constant after the switch. The curve will have covered about 63% of the distance between those two levels. If your calculation puts the curve outside that interval, check the sign of the starting gap and which instant you called zero.
+
 ### Analyze a switching interval
 
 1. Draw the connections **before** switching. A circuit specified to have been at a stable DC condition for a long time can use the open-capacitor or short-inductor rules to find $x(0^-)$. A specified initial state also suffices.
 2. Draw the connections **after** switching. Use continuity to carry $x(0^-)$ across to $x(0^+)$. Keep the same voltage polarity or current arrow on both drawings.
 3. Find the final state $x_\infty$ from the new DC circuit if a stable finite final state exists. Keep the independent sources active in this calculation.
-4. Find the resistance $R_{\rm eq}$ seen **between the storage element's two terminals** in the new circuit. Remove the element, set independent voltage sources to shorts and independent current sources to opens. Keep controlled sources active, using an applied test voltage and the current it sends into the port if necessary.
+4. Find the resistance $R_{\rm eq}$ seen **between the storage element's two terminals** in the new circuit. Remove the element, set independent voltage sources to shorts and independent current sources to opens. Keep any controlled sources active. The resistance reductions in these examples use independent sources.
 5. For an ordinary stable resistive port, compute $\tau=R_{\rm eq}C$ for RC or $\tau=L/R_{\rm eq}$ for RL. Both have units of seconds. Reconstruct the waveform and check its starting direction from KCL or KVL.
 
 If switching takes place at $t_0$, measure elapsed time from that event. For a fixed topology with constant excitation and a positive finite time constant,
@@ -23,6 +25,8 @@ If switching takes place at $t_0$, measure elapsed time from that event. For a f
 $$
 x(t)=x_\infty+[x(t_0^+)-x_\infty]e^{-(t-t_0)/\tau},\qquad t\ge t_0.
 $$
+
+For a clock that reads 1 ms at the switch and a time constant of 30 ms, put the first time-constant cursor at **31 ms**. A rise from 0.60 V toward 3.00 V gives $0.60+0.632(3.00-0.60)\approx2.12$ V there. The percentage applies to the 2.40 V change.
 
 The exponential multiplies the **gap** from the final state. At one time constant 36.8% of the original gap remains. The state has moved 63.2% of the way from its starting value toward its final value, whether the state is rising or falling. At five time constants about 0.674% of the gap remains. Settling time depends on the error tolerance the application can accept.
 
@@ -50,7 +54,7 @@ For a capacitor discharging into a positive equivalent resistance $R_{\rm eq}$, 
 
 A 10 µF capacitor from A to 0 starts at +4.0 V. At $t=0$ the charging source is disconnected and a 30 kΩ resistor connects from A to 0. Reference $v=V_A-V_0$ and both capacitor and resistor currents downward. Both arrows leave A, so KCL at A is $-i_C-i_R=0$. With the passive element laws this becomes $-C\,dv/dt-v/R=0$. Hence $dv/dt=-v/(RC)$, which means the magnitude of the slope decreases with the remaining voltage.
 
-Here $v(0^+)=4.0$ V, $v_\infty=0$ and $\tau=(30\ \mathrm{k}\Omega)(10\,\mu\mathrm{F})=0.300$ s. The response is $v(t)=4.0e^{-t/0.300}$ V for $t$ in seconds. At $t=\tau$, $v=1.47$ V. Initially $i_R=4.0/30=0.133$ mA downward. The capacitor current is −0.133 mA downward, meaning that the charged plate supplies the resistor. The initial 80 µJ of capacitor energy eventually appears as resistor heat. Since energy is proportional to $v^2$, it decays as $e^{-2t/\tau}$.
+Here $v(0^+)=4.0$ V, $v_\infty=0$ and $\tau=(30\ \mathrm{k}\Omega)(10\,\mu\mathrm{F})=0.300$ s. The response is $v(t)=4.0e^{-t/0.300}$ V for $t$ in seconds. At $t=\tau$, $v=1.47$ V. Initially $i_R=4.0/30=0.133$ mA downward. The capacitor current is $-0.133$ mA **relative to the downward arrow**. The actual current goes **up** through the capacitor branch and down through the resistor. The capacitor supplies energy. The initial 80 µJ of capacitor energy eventually appears as resistor heat. Since energy is proportional to $v^2$, it decays as $e^{-2t/\tau}$.
 
 ### RL natural response
 

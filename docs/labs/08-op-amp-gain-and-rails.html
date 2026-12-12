@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../assets/models.css">
 <link rel="stylesheet" href="../assets/lab-tools.css">
 
+<link rel="stylesheet" href="../assets/inquiry.css"><script src="../assets/inquiry.js" defer></script>
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap mast-inner"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">Ω</span><span>Circuit Analysis</span></a>
 <nav class="primary-nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="../textbook/index.html">Textbook</a><a href="index.html" aria-current="location">Weekly labs</a><a href="../study-guide.html">Study guide</a><a href="report-guide.html">Report guide</a></nav></div></header>
@@ -41,6 +42,7 @@
 </ul>
 <p>Keep each saved-trace file beside its matching schematic. Open the <strong>.asc</strong> file in LTspice and select <strong>Simulate → Run</strong>. Click a trace name to attach a reading cursor.</p>
 <h2 id="part-a--investigate-the-starter">Part A · Investigate the starter</h2>
+<p><strong>Read the axes first.</strong> A DC sweep places input voltage on the horizontal axis. Pick one input value, move straight up to each output trace and read its height. Compare the sloping region with the nearly flat region near a supply limit. A simulated corner can be slightly rounded.</p>
 <p><a class="figure-open" href="../media/9fdf7d92fc2d2ac4021e69.png" title="Open full-size figure"><img src="../media/9fdf7d92fc2d2ac4021e69.png" alt="Both inverting amplifiers have closed 48 kΩ feedback paths, grounded noninverting inputs, 12 kΩ input and load resistors, and ±5 V rails. At +0.36 V input N is at 0 V and O at −1.44 V. At +1.80 V input N is at +0.44 V and O is pinned at −5.00 V." width="1920" height="930" loading="lazy" decoding="async"></a></p>
 <p><em>The chapter labels N and O correspond to NI and OI in the starter. Follow N as the inverting output reaches its lower rail.</em></p>
 <ol>

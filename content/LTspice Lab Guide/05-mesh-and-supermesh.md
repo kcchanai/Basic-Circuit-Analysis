@@ -29,12 +29,14 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 ## Part A · Investigate the starter
 
+**Fix the probe direction first.** Draw one downward arrow on the middle branch. Trace each clockwise loop with your finger, one at a time. Put a plus sign beside the mesh current moving with the probe and a minus sign beside the one moving against it.
+
 ![Along the central resistor from A to 0, the left clockwise mesh contributes 3 mA downward and the right clockwise mesh contributes 1.5 mA upward. The measured branch current is 1.5 mA downward. The top terminal is positive and the drop from A to 0 is 6 V.][a05]
 
 *The mesh currents traverse the shared resistor in opposite directions. A probe on that resistor measures the net branch current.*
 
 1. Reopen **04a-dc-network.asc**. In the two windows choose clockwise $I_1$ and $I_2$. Using mA and kΩ, walk the loops and solve $-12+2I_1+4(I_1-I_2)=0$ and $2I_2+2I_2+4(I_2-I_1)=0$. Predict the current that a probe pointing down the shared resistor will read.
-2. Run. Read **I(Rfeed)**, **I(Rright)** and **I(Rshared)**. Compare the shared reading with the difference of the first two and check its drop against **V(a)**. Explain why neither mesh arrow alone gives the shared current.
+2. Run. Read **I(Rfeed)**, **I(Rright)** and **I(Rshared)**. Compare the shared reading with the difference of the first two and check its drop against **V(a)**. Here **I(Rright)** and **I(Rshared)** happen to match. Compare the resistance of the right-hand path from A to 0 with that of the middle path. Explain why $I_1-I_2$ would still give the shared reading if the right-hand resistance changed.
 3. Open **05-supermesh.asc**. Follow the outer path that bypasses the 1 mA center source. With the 9 V supply and 1 kΩ and 2 kΩ outside resistors, write the outer KVL sum. Run once and check that **I(Rleft)** minus **I(Rright)** agrees with the downward center source.
 
 [Interactive figure · Separate the mesh arrows from the probe reading](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/05-mesh-and-supermesh.html#lab-visual)

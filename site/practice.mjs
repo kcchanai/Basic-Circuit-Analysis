@@ -293,15 +293,15 @@ export function practiceBlock(chapter, lab) {
     <label>${esc(check.control)}
       <select class="case-picker" disabled>${check.cases.map((c) => `<option>${esc(c.label)}</option>`).join("")}</select>
     </label>
-    <form hidden><div><label for="prediction">Your prediction</label><div class="answer-field">${input}</div></div>
-      <button class="button primary" type="submit">Check</button>
+    <form hidden><div><label for="prediction">1 · Predict</label><div class="answer-field">${input}</div></div>
+      <button class="button primary" type="submit">2 · Observe result</button>
     </form>
   </div>
   <p class="feedback" role="status"></p>
   <details class="hint"><summary>Get a hint</summary><p>${esc(check.hint)}</p></details>
   <details class="solution"><summary>Worked solution</summary>
     ${check.cases.map(solution).join("")}
-    <p><strong>Try a change.</strong> ${esc(check.change)}</p>
+    <p><strong>3 · Explain.</strong> Which step supports or changes your prediction? ${esc(check.change)}</p>
   </details>
   <div class="practice-links"><a href="#${esc(check.section)}">${esc(check.concept)}</a><a href="${relative(chapter.route, lab.route)}">Week ${lab.number} lab</a></div>
 </section>`;
