@@ -56,7 +56,11 @@ For a series string, choose $i$ from the source's positive terminal through the 
 
 The source holds S at 12 V relative to 0. The upper resistor runs from S to X, and the lower resistor runs from X to 0. With the input disconnected the resistors form a series string. The current is $12/12=1$ mA and $V_X=6$ V.
 
-Now connect the 3 kΩ sensor input between X and 0. The lower resistor and sensor share both end nodes. Their equivalent is $6\parallel3=2$ kΩ. The upper resistor is in series with that **group**, and the output is the drop across the group.
+Now attach the 3 kΩ sensor. Before calculating, trace from X down to 0. There are two paths for the arriving current, so the original 1 mA need no longer flow through both divider resistors.
+
+1. **Circle the matching endpoints.** The lower 6 kΩ resistor and the sensor each connect X to 0. The upper 6 kΩ resistor ends at S and X. Only the lower pair shares both endpoints.
+2. **Replace the pair on a fresh sketch.** In kΩ, $R_{\rm lower}=(6)(3)/(6+3)=2$. Check that the result is smaller than the smaller branch resistance, 3 kΩ.
+3. **Predict the change.** The output now spans 2 kΩ of an 8 kΩ series path. Expect one quarter of the supply at X. Apply voltage division to that simplified drawing.
 
 $$
 V_X=12\,\frac{2}{6+2}=3\ \mathrm V.
@@ -77,7 +81,11 @@ $$
 R_u\parallel R_b=\frac{R_uR_b}{R_u+R_b}.
 $$
 
-In the 12 V divider above, $R_u\parallel R_b=3$ kΩ. A 3 kΩ load retains one half of the unloaded 6 V. To retain at least 95%, solve $R_L/(R_L+3\,\mathrm{k}\Omega)\ge0.95$. This requires $R_L\ge57$ kΩ. At that boundary the output is 5.70 V. This calculation turns a permitted voltage error into an input-resistance requirement.
+For the station, the unloaded output is 6 V and $R_u\parallel R_b=3$ kΩ. A 3 kΩ input keeps just half the original voltage. How large must the input resistance be to limit the error to **5%**?
+
+1. **Convert error to a target.** Keep at least $1-0.05=0.95$ of the unloaded voltage. The lowest acceptable reading is $0.95(6)=5.70$ V.
+2. **Solve for the resistance.** With $R_L$ in kΩ, require $R_L/(R_L+3)\ge0.95$. Multiply by the positive denominator to obtain $R_L\ge0.95R_L+2.85$. Subtract $0.95R_L$ from both sides. This gives $0.05R_L\ge2.85$, or **$R_L\ge57$ kΩ**.
+3. **Check the boundary.** At 57 kΩ, the retained fraction is $57/(57+3)=0.95$. Increasing the input resistance draws less current and brings X closer to the unloaded reading.
 
 ![For two 6 kΩ resistors on 12 V, the loaded midpoint rises from zero as load resistance increases and approaches the 6 V open-circuit limit. Marked load readings are 3 V at 3 kΩ and 5.70 V at 57 kΩ, or 95 percent of the open voltage.][fig-divider-loading-curve]
 

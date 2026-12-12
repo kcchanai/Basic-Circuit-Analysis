@@ -63,6 +63,17 @@ $$
 
 As the interval around the switch shrinks to zero, the area under the current trace and the voltage change both tend to zero. Thus $v_C(t_s^-)=v_C(t_s^+)$ at switching time $t_s$. The current immediately after the switch sets the slope **from that voltage**.
 
+**Zoom in numerically.** Take one reading 1 µs before the switch and a second reading 1 µs after it.
+
+| Instant | Capacitor voltage | Current into the upper plate |
+|---|---:|---:|
+| 1.999 ms | 2.9990 V | +2 mA |
+| 2 ms, left limit | 3.0000 V | +2 mA |
+| 2 ms, right limit | 3.0000 V | −1 mA |
+| 2.001 ms | 2.9995 V | −1 mA |
+
+During the last microsecond of charging, $2$ mA adds $2$ nC. Dividing by $2$ µF gives a rise of $1$ mV. In the next microsecond, the reversed current removes $1$ nC, giving a fall of only $0.5$ mV. Shrinking either interval tenfold shrinks its voltage change tenfold. The two limiting currents still differ by 3 mA.
+
 **Read the power and energy traces.** For these passive references, $p_C=v_C i_C$ and $w_C=\tfrac12 C v_C^2$. In the first 2 ms, power rises from +2 to +6 mW. Its average of +4 mW transfers $+8$ µJ. At the reversal, the current changes sign while the voltage is still +3 V. Power jumps to −3 mW and then moves toward −1 mW. Over the next 4 ms the average of −2 mW returns 8 µJ. The stored energy rises from 1 to 9 µJ and falls back to 1 µJ. Its maximum occurs where the signed power changes from absorption to delivery.
 
 ### Worked example — Charge and energy in a sample-and-hold capacitor
@@ -105,6 +116,17 @@ $$
 $$
 
 As the interval around the switch shrinks to zero, the voltage–time area also tends to zero. Thus $i_L(t_s^-)=i_L(t_s^+)$. The voltage immediately after the switch sets the slope **from that current**.
+
+**Make the same close-up for the coil.** One microsecond is 0.001 ms. Just before switching, the slope is $+50$ mA/ms, so the last microsecond adds $0.050$ mA. Just afterward the slope is $-25$ mA/ms, so the next microsecond subtracts $0.025$ mA.
+
+| Instant | Inductor current | Voltage drop from P to 0 |
+|---|---:|---:|
+| 1.999 ms | 149.950 mA | +1.0 V |
+| 2 ms, left limit | 150.000 mA | +1.0 V |
+| 2 ms, right limit | 150.000 mA | −0.5 V |
+| 2.001 ms | 149.975 mA | −0.5 V |
+
+The current is positive on both sides. The negative voltage after the switch tells you that the current is **decreasing**. To find its direction, read the sign of the current itself.
 
 **Read the power and energy traces.** The passive references give $p_L=v_L i_L$ and $w_L=\tfrac12 L i_L^2$. During the first 2 ms, power increases from +50 to +150 mW. The area is $(100\ \mathrm{mW})(2\ \mathrm{ms})=+200$ µJ. When voltage reverses at 2 ms, current is still +150 mA, so power jumps to −75 mW. It then moves toward −25 mW, returning 200 µJ over 4 ms. The field starts with 25 µJ, reaches 225 µJ, and ends at 25 µJ. The coil delivers energy while its current continues in the original direction.
 

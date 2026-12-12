@@ -51,7 +51,9 @@ function page(route, title, active, content, description, script = "") {
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} · ECE 211</title><meta name="description" content="${esc(description)}">
 <meta name="theme-color" content="#064e4b">
-${script ? `<script src="${relative(route, script)}" defer></script>` : ""}
+${script ? `<script src="${relative(route, script)}" defer></script>
+<script src="${relative(route, "assets/walkthroughs.js")}" defer></script>
+<link rel="stylesheet" href="${relative(route, "assets/walkthroughs.css")}">` : ""}
 <link rel="stylesheet" href="${relative(route, "assets/katex/katex.min.css")}"><link rel="stylesheet" href="${relative(route, "assets/course.css")}">
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap mast-inner"><a class="brand" href="${relative(route, "index.html")}"><span class="brand-mark" aria-hidden="true">Ω</span><span>Circuit Analysis</span></a>
@@ -99,6 +101,8 @@ export function home(chapters, labs) {
   </section>
   <aside class="resources"><h2>Study materials</h2>
     <p>${navLink(route, studyRoute, "How to study a circuit")}<span>Start with a voltmeter, then try a self-check for each chapter.</span></p>
+    <p><a href="${relative(route, chapter(4).route)}#node-voltage-method">Walk through a circuit</a><span>Follow the same sensor through node voltages, mesh currents and equivalent circuits.</span></p>
+    <p><a href="${relative(route, chapter(6).route)}#capacitor-voltage-cannot-jump-instantaneously">Explore a capacitor in 3D</a><span>Rotate the plates and follow the voltage as current reverses.</span></p>
     <p>${fileLink(route, pdfArchive, "All eight chapter PDFs (ZIP)")}<span>Keep the extracted files together to use the chapter links offline.</span></p>
     <p>${fileLink(route, starterArchive, "All LTspice starters (ZIP)")}<span>Get the schematics and saved plots for Weeks 1–15.</span></p>
     <p>${navLink(route, report, "Writing your lab report")}<span>See an example and check what belongs in your PDF.</span></p>

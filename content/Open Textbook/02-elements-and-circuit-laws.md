@@ -169,7 +169,13 @@ $$
 \frac{9-v}{1}-\frac{v}{3}-2=0.
 $$
 
-Multiplying by three and collecting terms gives $21-4v=0$, hence $v=5.25$ V. The feed carries 3.75 mA. The resistor to 0 carries 1.75 mA. With the 2 mA source leaving X, the numerical check is $(+3.75-1.75-2.00)\,\mathrm{mA}=0$. The source branch also has 5.25 V across it. KCL found the voltage that lets the current source and both resistors obey their own laws.
+Work the arithmetic one term at a time. Use the same units throughout this calculation.
+
+1. **Clear the denominators.** Multiply every term by 3, including the current-source term. This gives $3(9-v)-v-6=0$.
+2. **Collect the terms.** The constant part is $27-6=21$ and the voltage terms are $-3v-v=-4v$. From $21-4v=0$, obtain $v=5.25$ V.
+3. **Put the answer back into the branches.** The feed carries $(9-5.25)/1=3.75$ mA. The resistor to 0 carries $5.25/3=1.75$ mA. The current source still draws 2 mA. The check at X is $(+3.75-1.75-2.00)\,\mathrm{mA}=0$.
+
+The current source has 5.25 V across it. Its printed arrow gave you its current. You found its voltage by requiring all three branches to balance at X.
 
 Try a current reference pointing from X toward S for the feed resistor. Mark its voltage drop $+$ at X and $-$ at S to match that arrow. Its current is $(v-9)/1=-3.75$ mA. All three arrows now leave X, so KCL is $-i_{\rm back}-i_R-i_s=0$. Substituting the signed values gives $\big[-(-3.75)-1.75-2.00\big]\,\mathrm{mA}=0$. The negative feed current tells you that 3.75 mA actually enters X.
 
@@ -218,6 +224,8 @@ $$
 $$
 
 Solving gives $i=12/(20+100)=+0.100$ A, so current flows clockwise. Check each drop with that current. The lead drops 2.0 V and the sensor drops 10.0 V, giving $-12+2.0+10.0=0$ V around the loop. Had you chosen a counterclockwise current arrow, your signed current would be $-0.100$ A, describing the same physical flow.
+
+**Why can X have both a minus and a plus beside it?** Walk into X through the cable. The cable ends there, so X is the lower-potential end of that resistor. Walk out of X into the sensor. X is the higher-potential end of the sensor. Write the two drops as $12-V_X$ and $V_X-0$. Their sum is 12 V for every value of $V_X$. Ohm’s law tells you how much of that 12 V belongs to each resistor.
 
 A voltmeter at the supply and a voltmeter at the sensor would therefore give different readings at the same time. Moving the second meter's probe from X to S adds the lead's voltage drop to its reading.
 

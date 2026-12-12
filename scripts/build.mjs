@@ -364,6 +364,8 @@ put(formerReview, `<!doctype html><html lang="en"><meta charset="utf-8"><title>W
 
 copy(path.join(root, "site/course.css"), "assets/course.css");
 copy(path.join(root, "site/practice.js"), "assets/practice.js");
+copy(path.join(root, "site/walkthroughs.js"), "assets/walkthroughs.js");
+copy(path.join(root, "site/walkthroughs.css"), "assets/walkthroughs.css");
 copy(path.join(root, "site/assets/series-step.png"), "assets/series-step.png");
 const pkg = (p) => path.join(root, "node_modules", p);
 copy(

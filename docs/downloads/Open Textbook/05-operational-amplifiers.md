@@ -49,7 +49,13 @@ A schematic places the input and output wherever the drawing is easiest to read.
 
 An ideal signal source holds I at +0.36 V relative to 0. The input resistor runs from I to N, the feedback resistor from O to N, and the load from O to 0. P is connected directly to 0. The supplies are +5 V and −5 V. Assume linear operation. Increasing O raises N through the feedback resistor, confirming negative feedback.
 
-With $v_n=v_p=0$, N is a **virtual ground**. Its potential is held near zero by feedback. The current arriving from I is $(0.36-0)/12=0.030$ mA. The op-amp input draws zero current, so all 30 µA continues from N through the feedback resistor to O. At N the input-resistor current enters and the feedback current leaves. The pin current $i_N$ points from N into the amplifier, so it leaves the node. For an ideal input $i_N=0$. In mA, KCL gives $0.030-(0-v_o)/48-i_N=0$, which yields $v_o=-1.44$ V. This fits the stated rails. The general result for this topology is $v_o=-(R_f/R_{\rm in})v_i$.
+**Start at N.** Which branch can carry the current arriving through 12 kΩ? Make a prediction before you calculate the output.
+
+1. **Make a provisional assumption.** While the output can move freely under negative feedback, $v_n=v_p=0$. N is a **virtual ground**. There is no wire to ground at N.
+2. **Compute the arriving current.** The 12 kΩ resistor drops $0.36-0=0.36$ V, so the current from I to N is $0.36/12=0.030$ mA.
+3. **Follow the current out.** Point the feedback current from N to O and the pin current $i_N$ from N into the amplifier. In mA, KCL at N is $+0.030-(0-v_o)/48-i_N=0$. The ideal input draws $i_N=0$. All 30 µA must leave through the feedback resistor.
+4. **Recover the output sign.** Moving from N to O with the current, the 48 kΩ resistor must drop $(0.030)(48)=1.44$ V. Starting at 0 V and dropping 1.44 V places O at $-1.44$ V.
+5. **Test the assumption.** The result lies between $-5$ V and $+5$ V. This justifies the starting assumption. For any input in that linear range, the same steps give $v_o=-(R_f/R_{\rm in})v_i$.
 
 Check the output voltage with Kirchhoff's voltage law (KVL). Walk from 0 through the signal source to I, through the input resistor to N, through the feedback resistor to O, and through the load back to 0. The feedback resistor contributes $V_N-V_O=0-(-1.44)=+1.44$ V. The load contributes $V_O-V_0=-1.44$ V. In walk order, the four signed drops sum to $-0.36+0.36+1.44-1.44=0$ V.
 
@@ -89,11 +95,17 @@ Start at the rising zero crossing of the input. The output initially falls. When
 
 ### Worked example — When the virtual ground moves
 
-Leave the same resistors and rails in place and raise I to +1.80 V. The linear calculation requests $-4(1.80)=-7.20$ V. Use an idealized amplifier that clips exactly at its ±5 V rails and can sink the required current. Set $v_o=-5$ V. N is now connected through 12 kΩ to +1.80 V and through 48 kΩ to −5 V. The third branch, from N into the input pin, draws zero current. Reference each resistor current toward N. Both enter the node with these arrows, and the pin current $i_N=0$ leaves. Using currents in mA gives
+Raise I to +1.80 V. First predict whether N can still be at 0 V. Use the same idealized output limits of ±5 V and assume the amplifier can sink the required current.
+
+1. **Try the linear gain.** The requested output is $-4(1.80)=-7.20$ V. This falls 2.20 V below the lower limit. Set $v_o=-5$ V.
+2. **Release the virtual-ground assumption.** If N stayed at 0 V, $1.80/12=0.150$ mA would arrive. Only $5/48=0.1042$ mA could leave through the feedback path. The input pin takes zero, so those two currents could never balance at 0 V.
+3. **Solve for N.** Reference both resistor currents toward N. The pin current $i_N=0$ leaves. With currents in mA, KCL gives
 
 $$
-\frac{1.80-v_n}{12}+\frac{-5-v_n}{48}-i_N=0,\qquad v_n=0.44\ \mathrm V.
+\frac{1.80-v_n}{12}+\frac{-5-v_n}{48}-i_N=0.
 $$
+
+Multiply by 48 to get $4(1.80-v_n)+(-5-v_n)=0$. Collect terms to obtain $2.20-5v_n=0$. Thus $v_n=+0.44$ V.
 
 The differential input $v_p-v_n=-0.44$ V drives the output toward the negative rail, consistent with the assumed state. The resistor drops give a separate check. With current from I to N to O, the drops are $1.80-0.44=1.36$ V and $0.44-(-5)=5.44$ V. Dividing each by its resistance gives the same 0.113 mA. Holding N at zero would give incompatible currents.
 

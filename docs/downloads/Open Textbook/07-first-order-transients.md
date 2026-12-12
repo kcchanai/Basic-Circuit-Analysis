@@ -82,7 +82,12 @@ The capacitor is from A to 0 with plus at A. Its initial voltage is +0.60 V, est
 
 The first panel shows one way the earlier circuit could have established 0.60 V. Trace the switch from the precharge contact to the divider contact, keeping the capacitor's positive terminal at A. The next two panels show the active circuit at the first instant and after settling. The resistance inset answers a separate question about the network seen from A and 0.
 
-At final DC the capacitor current is zero, so the divider gives $v_\infty=9(3)/(6+3)=3.00$ V. To find $R_{\rm eq}$, zero the ideal source. S becomes node 0 and the two resistors appear in parallel at the capacitor terminals. Thus $R_{\rm eq}=6\parallel3=2.00$ kΩ and $\tau=30.0$ ms. The complete response is
+**Use three separate drawings.** The same pair of resistors looks different in each one. Write the quantity you are finding above each sketch.
+
+1. **First instant.** Carry the capacitor’s 0.60 V into the new circuit. Immediately after switching, its terminals still hold A at 0.60 V above 0. Keep both resistors connected.
+2. **Final voltage.** Leave the 9 V supply operating. At steady DC the capacitor branch draws zero current. The remaining path has 6 kΩ in series with 3 kΩ, so $v_\infty=9(3)/(6+3)=3.00$ V. The voltage should rise toward 3 V.
+3. **Time constant.** Take the capacitor out of a fresh copy of the new circuit and zero the voltage source. Trace the wire from S to 0. Both resistors now connect A to 0. Therefore $R_{\rm eq}=6\parallel3=2.00$ kΩ and $\tau=(2.00\ \mathrm{k}\Omega)(15\ \mu\mathrm F)=30.0$ ms.
+4. **Assemble the response.** Start with the final value, 3.00 V. The exponential must supply $0.60-3.00=-2.40$ V at $t=0$. As it fades, the voltage rises. Thus
 
 $$
 v_A(t)=3.00-2.40e^{-t/(30.0\,\mathrm{ms})}\ \mathrm V.
@@ -92,7 +97,12 @@ For an initially uncharged capacitor in this same circuit, the zero-state step r
 
 At 30.0 ms the voltage is 2.117 V. Check the initial slope using the actual connections. The feed supplies $(9-0.60)/6=1.40$ mA, and the 3 kΩ branch draws 0.20 mA. With the capacitor current pointing from A to 0, KCL at A in mA is $1.40-0.20-i_C(0^+)=0$. The capacitor receives 1.20 mA, so $dv/dt=\frac{1.20\,\mathrm{mA}}{15\,\mu\mathrm{F}}=80.0$ V/s. The expression above starts with the same slope, $(3.00-0.60)/0.030$ V/s.
 
-The time to a target can matter more than the value at a given time. To reach 2.40 V, the remaining gap must be $3.00-2.40=0.60$ V, one quarter of the original 2.40 V gap. Thus $e^{-t/\tau}=1/4$ and $t=\tau\ln4=41.6$ ms. A reading taken earlier will still be below the target for this initial condition.
+**When can the sensor sample at 2.40 V?** A common mistake is to use the fraction $2.40/3.00$ in the exponential. The response starts above zero, and the exponential measures the fraction of the **original gap still open**.
+
+1. The original gap is $3.00-0.60=2.40$ V. At the target the remaining gap is $3.00-2.40=0.60$ V.
+2. Divide the two gaps. The remaining fraction is $0.60/2.40=1/4$, so $e^{-t/\tau}=1/4$.
+3. Take the natural logarithm of both sides. From $-t/\tau=\ln(1/4)$, get $t=\tau\ln4=41.6$ ms.
+4. Check direction and size. At one time constant the voltage is only 2.117 V. Reaching 2.40 V must take longer than 30 ms.
 
 #### Measure the time constant on the voltage trace
 
@@ -123,6 +133,8 @@ $$
 With zero initial inductor current, the same 12 V step would give $0.500(1-e^{-t/(4.00\,\mathrm{ms})})$ A. The initially negative current in the worked circuit adds $-0.100e^{-t/(4.00\,\mathrm{ms})}$ A to that zero-state step response.
 
 Walk from 0 through the source to S, through the resistor to A, and through the inductor back to 0. The signed drops give $-12+24i_L+v_L=0$. At $0^+$, the resistor drop from S to A is $24(-0.100)=-2.40$ V, so the inductor drop from A to 0 is $+14.4$ V. The loop checks as $-12-2.40+14.4=0$ V. The initial slope is $14.4/0.096=150$ A/s. The current crosses zero when $e^{-t/\tau}=5/6$, giving $t=\tau\ln(6/5)=0.729$ ms. The exponential law allows a sign crossing on the way to the final state.
+
+**Read a negative start on a sketch.** Mark $-0.100$ A at the switch and draw the final level at $+0.500$ A. The current must climb by 0.600 A in total. It reaches zero after climbing only 0.100 A, one sixth of that change. At the crossing, five sixths of the original gap remains. This explains both the $5/6$ in the calculation and why the crossing occurs well before one time constant.
 
 ## Compare the four worked responses
 

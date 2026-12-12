@@ -28,6 +28,12 @@ An **ideal basic circuit element** has two terminals. It represents a single ele
 
 The drawing defines positive current from A through the device to B and positive voltage as A relative to B. If a measurement gives $v_{AB}=-2$ V, B is 2 V above A. If $i=-3$ mA, positive charge is moving from B toward A at 3 mC per second. The drawing can keep its original labels from setup through interpretation.
 
+**Try the probes on a real reading.** A voltmeter displays the potential at its red lead minus the potential at its black lead. Suppose the station has two test points, A at 1.0 V and B at 3.0 V, both measured from the same return.
+
+1. **Choose the quantity first.** For $v_{AB}$, put red at A and black at B. The first subscript tells you where red goes.
+2. **Subtract in that order.** The display reads $1.0-3.0=-2.0$ V. Both points are above the return, yet their difference is negative.
+3. **Swap just the leads.** Red at B gives $v_{BA}=3.0-1.0=+2.0$ V. The two readings add to zero. If you get the same nonzero sign twice, trace which wire each probe actually touches.
+
 Milli (m) means $10^{-3}$ and micro (µ) means $10^{-6}$. A current of 1 mA sustained for 1 ms moves 1 µC. This unit check will help when you read a current waveform.
 
 For a constant current, the transferred charge is current times time. For a changing current, add the signed area under the current curve.
@@ -99,6 +105,8 @@ Let $p_{\rm abs}$ be positive when energy enters a two-terminal element and nega
 | B | B to A | $-6.0$ V | $+2.0$ mA | $vi=(-6)(+2)=-12$ mW |
 
 All four readings describe **12 mW delivered** by the device. If the actual current reverses while A stays 6.0 V above B, the device **absorbs 12 mW**. Reversing a meter probe changes a reading. Reversing the physical current can change the direction of energy transfer.
+
+**Diagnose a sign error.** Cover the power column and use the second row. First follow the arrow from B to A. It enters the marked minus terminal, so put a minus sign in front of the product. Then substitute the readings, $-(+6)(+2)=-12$ mW. A minus sign in the formula describes the probe arrangement. A minus sign in the **answer** means the element delivers energy.
 
 ### Worked circuit — A logger in its awake state
 

@@ -1,0 +1,225 @@
+.walk-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.15rem;
+  margin: -0.5rem 0 1.5rem;
+  font-size: 0.95rem;
+}
+.walk-links strong {
+  color: var(--muted);
+}
+.walk {
+  margin: 1.4rem 0 1.7rem;
+  border: 1px solid #aecac6;
+  border-radius: 0.65rem;
+  overflow: clip;
+  font: 1rem/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+  background: white;
+  container-type: inline-size;
+}
+.walk > header,
+.walk-answer {
+  padding: 1rem 1.35rem;
+}
+.walk > header {
+  background: #edf6f4;
+  border-bottom: 1px solid #d3e4df;
+}
+.walk > header strong {
+  font-size: 1.16rem;
+  color: var(--teal-dark);
+}
+.prose .walk p {
+  margin: 0.28rem 0 0;
+}
+.walk-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  background: linear-gradient(0deg, #fcfefd, #fff);
+  padding: 0.7rem 0.8rem;
+}
+.walk-stage svg {
+  display: block;
+  width: 100%;
+  max-width: 36rem;
+  height: auto;
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.walk-stage text {
+  paint-order: stroke;
+  stroke: white;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.walk-plates svg {
+  width: 50%;
+}
+.walk-coil svg {
+  max-width: 27rem;
+}
+.walk-tools,
+.walk-choice,
+.walk-stops {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.walk-tools {
+  padding: 0.5rem 0.85rem 1rem;
+  gap: 0.6rem;
+}
+.walk button {
+  font: 650 0.94rem/1.2 var(--sans);
+  color: var(--teal-dark);
+  background: #fff;
+  border: 1px solid #92b7b0;
+  border-radius: 0.4rem;
+  padding: 0.62rem 0.9rem;
+  min-height: 2.65rem;
+  cursor: pointer;
+}
+.walk button:hover:enabled {
+  background: #d8efea;
+}
+.walk button:is([aria-pressed="true"], [data-action="next"]) {
+  color: white;
+  background: var(--teal-dark);
+  border-color: var(--teal-dark);
+}
+.walk button:is([aria-pressed="true"], [data-action="next"]):hover {
+  background: #0b706b;
+}
+.walk button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.walk-count {
+  min-width: 4rem;
+  text-align: center;
+}
+.walk-time {
+  min-width: 5.4rem;
+  text-align: center;
+}
+.walk-stops {
+  flex-basis: 100%;
+}
+.walk label {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  font-size: 0.94rem;
+  font-weight: 650;
+}
+.walk input[type="range"] {
+  width: clamp(6rem, 42cqw, 21rem);
+  accent-color: var(--teal);
+  min-height: 2.25rem;
+}
+.walk-answer {
+  border-top: 1px solid #d3e4df;
+  background: #f5f9f8;
+}
+.walk-answer strong {
+  color: var(--teal-dark);
+}
+.walk-equation {
+  margin: 0.36rem 0;
+  color: var(--ink);
+  font: 1.2rem/1.45 var(--serif);
+}
+.walk-bars {
+  width: min(34rem, 100%);
+  font-size: 0.95rem;
+}
+.walk-bars > div {
+  display: grid;
+  grid-template-columns: 5.4rem 1fr 5rem;
+  align-items: center;
+  gap: 0.65rem;
+  margin-block: 0.18rem;
+}
+.walk-bars span {
+  background: #e7efee;
+  border-radius: 0.2rem;
+  overflow: hidden;
+}
+.walk-bars i {
+  display: block;
+  height: 0.72rem;
+}
+.walk-trace {
+  stroke-dasharray: 2.3 2;
+  stroke-width: 3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .walk-trace {
+    animation: follow-path 2.6s ease-out;
+  }
+  @keyframes follow-path {
+    from {
+      stroke-dashoffset: 100;
+      stroke-dasharray: 100 100;
+    }
+    88% {
+      stroke-dashoffset: 0;
+      stroke-dasharray: 100 100;
+    }
+    to {
+      stroke-dashoffset: 0;
+      stroke-dasharray: 2.3 2;
+    }
+  }
+}
+@container (max-width: 35rem) {
+  .walk > header,
+  .walk-answer {
+    padding: 0.85rem;
+  }
+  .walk-stage {
+    padding: 0.4rem 0.2rem;
+  }
+  .walk-plates svg {
+    width: 100%;
+    max-width: 20rem;
+  }
+  .walk-plates svg:first-child {
+    max-width: 14rem;
+  }
+  .walk-tools {
+    padding: 0.5rem 0.4rem 0.9rem;
+    gap: 0.4rem;
+  }
+  .walk button {
+    padding-inline: 0.58rem;
+    font-size: 0.88rem;
+  }
+  .walk-count {
+    min-width: 3rem;
+    font-size: 0.88rem;
+  }
+  .walk-equation {
+    font-size: 1.07rem;
+  }
+  .walk-bars {
+    padding-inline: 0.5rem;
+    font-size: 0.83rem;
+  }
+  .walk-bars > div {
+    grid-template-columns: 4.2rem 1fr 4.4rem;
+    gap: 0.4rem;
+  }
+}
+@media print {
+  .walk,
+  .walk-links {
+    display: none;
+  }
+}
