@@ -34,6 +34,11 @@ const prefix = (item) =>
 const navLink = (route, target, label, extra = "") =>
   `<a href="${esc(relative(route, target))}"${extra}>${esc(label)}</a>`;
 const inUnit = (items, unit) => items.filter((item) => unitOf(item) === unit);
+const bookIcon = "data:image/svg+xml," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">' +
+  '<rect width="40" height="40" rx="8" fill="#064e4b"/>' +
+  '<path fill="white" d="M7 31v-6h2l1 3h5C4 20 8 7 20 7s16 13 5 21h5l1-3h2v6H22v-3c8-6 7-19-2-19s-10 13-2 19v3Z"/></svg>'
+);
 const navItems = [
   ["index.html", "Overview"],
   [chapterIndex, "Textbook"],
@@ -50,7 +55,8 @@ function page(route, title, active, content, description, script = "") {
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} · ECE 211</title><meta name="description" content="${esc(description)}">
-<meta name="theme-color" content="#064e4b">
+<meta name="theme-color" content="#064e4b">${route === "index.html" || route.startsWith("textbook/") ? `
+<link rel="icon" type="image/svg+xml" href="${bookIcon}">` : ""}
 ${script ? `<script src="${relative(route, script)}" defer></script>
 <link rel="stylesheet" href="${relative(route, "assets/walkthroughs.css")}">` : ""}
 <link rel="stylesheet" href="${relative(route, "assets/katex/katex.min.css")}"><link rel="stylesheet" href="${relative(route, "assets/course.css")}">${script || route === "index.html" ? `
