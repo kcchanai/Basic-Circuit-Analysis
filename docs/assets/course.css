@@ -1331,3 +1331,82 @@ footer {
 .chapter-tutor p { margin: .55rem 0 .8rem; }
 .chapter-tutor button { cursor: pointer; font: inherit; }
 .chapter-tutor button[hidden] { display: none; }
+
+/* Focus a diagram without losing the reader's position in a long lesson. */
+@media screen {
+  .prose .figure-open {
+    position: relative;
+    border-radius: .72rem;
+    border-color: #c9dcd9;
+    box-shadow: 0 4px 13px #10364409;
+  }
+  .prose .figure-open:hover { border-color: var(--teal); }
+  .prose p:has(> .figure-bar) .figure-open { margin-bottom: 0; border-radius:.72rem .72rem 0 0; }
+}
+.figure-bar,.figure-commands,.viewer-animation {
+  display:flex;
+  align-items:center;
+  gap:.48rem;
+  flex-wrap:wrap;
+  font: 650 .89rem/1.3 var(--sans);
+}
+.figure-bar {
+  padding:.55rem .7rem;
+  border:1px solid #c9dcd9;
+  border-top:0;
+  background:#f0f7f7;
+  border-radius:0 0 .72rem .72rem;
+}
+:is(.figure-bar,.figure-commands) button,.figure-commands a, .figure-bar a {
+  border:1px solid #bed5d2;
+  background:white;
+  color:#124c50;
+  border-radius:.45rem;
+  padding:.45rem .72rem;
+  cursor:pointer;
+  min-height:2.35rem;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font:inherit;
+  text-decoration:none;
+}
+.figure-commands button { min-width:2.45rem; }
+.figure-commands button:disabled { opacity:.6; cursor:default; }
+.figure-bar button:last-child,.figure-commands button:last-child {margin-left:auto;}
+.figure-bar button:first-child,.viewer-animation button:first-child,.figure-commands>button:last-child {
+  background:var(--teal-dark);
+  border-color:var(--teal-dark);
+  color:white;
+}
+:is(.figure-bar,.figure-commands) :is(a,button):hover:enabled, .figure-bar a:hover,.figure-commands a:hover {
+  background:#0a4654;
+  color:white;
+}
+.figure-viewer {
+  width:min(96vw,108rem);
+  height:94vh;
+  height:94dvh;
+  border:none;
+  padding:0;
+  border-radius:.85rem;
+  background:white;
+  color:var(--ink);
+  overflow:hidden;
+}
+.figure-viewer[open] {display:flex;flex-direction:column;}
+.figure-viewer::backdrop {background:#06222fed;}
+body:has(.figure-viewer[open]) {overflow:hidden;}
+.figure-commands {padding:.7rem;background:#edf6f5;border-bottom:1px solid #ccddda;}
+.viewer-animation:empty {display:none;}
+.figure-pan {overflow:auto;min-height:0;flex:1;display:flex;overscroll-behavior:contain;}
+.figure-pan.pannable {cursor:grab;}
+.figure-pan.pannable:active {cursor:grabbing;}
+.figure-pan img {max-width:none;flex:none;margin:auto;user-select:none;align-self:flex-start;}
+@media(max-width:35rem){
+  .figure-bar,.figure-commands,.viewer-animation {gap:.26rem;font-size:.79rem;}
+  .figure-commands,.figure-bar {padding:.4rem;}
+  .viewer-animation:not(:empty) {width:100%;}
+  :is(.figure-bar,.figure-commands) button,.figure-commands a,.figure-bar a {padding:.46rem;}
+}
+@media print { .figure-bar, .figure-viewer {display:none!important;} }

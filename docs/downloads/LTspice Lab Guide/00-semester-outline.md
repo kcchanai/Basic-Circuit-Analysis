@@ -1,4 +1,4 @@
-# ECE 211 Lab Guide — 16-week semester outline
+# ECE 211 Lab Guide · 16-week semester outline
 
 Kapiʻolani Community College · ECE 211 Circuit Analysis
 
@@ -64,7 +64,7 @@ Transform the starter’s source first. Use its open and shorted terminals to ob
 
 **Learning outcome.** Obtain $V_{\mathrm{Th}}=V_{\mathrm{oc}}=6$ V, $I_{\mathrm{N}}=I_{\mathrm{sc}}=3$ mA and $R_{\mathrm{Th}}=V_{\mathrm{oc}}/I_{\mathrm{sc}}=2$ kΩ. Independently check the resistance by zeroing the independent voltage source and looking into the unloaded port. The original, transformed pair and both equivalents each give 3 V across their 2 kΩ loads. Chapter 4 · [Source transformations](../Open%20Textbook/04-dc-analysis-methods.md#source-transformations), [Finding the open-circuit voltage](../Open%20Textbook/04-dc-analysis-methods.md#finding-the-open-circuit-voltage), [Finding the short-circuit current](../Open%20Textbook/04-dc-analysis-methods.md#finding-the-short-circuit-current), [Deactivating independent sources](../Open%20Textbook/04-dc-analysis-methods.md#deactivating-independent-sources) and [Norton equivalent](../Open%20Textbook/04-dc-analysis-methods.md#norton-equivalent).
 
-### Week 7 · [Exam 1 review — one load check](07-dc-review.md)
+### Week 7 · [Exam 1 review · One load check](07-dc-review.md)
 
 **10–15 minutes before Exam 1.** Read the original and equivalent outputs with 4 kΩ loads on the starter. Build the three-component Thévenin loop from a blank sheet, attach a 1 kΩ load and check one new output voltage. The one-page caption tells the school team what happens when a replacement sensor draws more current.
 
@@ -96,7 +96,7 @@ Trace current and coil voltage during the starter’s rise from negative current
 
 **Learning outcome.** Measure $\tau=L/R_{\mathrm{eq}}=4$ ms during the step and the natural decay. Use the voltage reversal and continuing current to explain why the coil starts delivering its stored energy to the resistor. Chapter 6 · [Inductor current cannot jump instantaneously](../Open%20Textbook/06-energy-storage-and-coupling.md#inductor-current-cannot-jump-instantaneously) and [Carry the state through a switch](../Open%20Textbook/06-energy-storage-and-coupling.md#carry-the-state-through-a-switch). Chapter 7 · [RL natural response](../Open%20Textbook/07-first-order-transients.md#rl-natural-response) and [RL step response](../Open%20Textbook/07-first-order-transients.md#rl-step-response).
 
-### Week 12 · [Exam 2 review — mark two familiar plots](12-op-amp-rc-review.md)
+### Week 12 · [Exam 2 review · Mark two familiar plots](12-op-amp-rc-review.md)
 
 **10–15 minutes before Exam 2.** Mark the start of op amp clipping and one RC time constant on two familiar plots. Reproduce one reading with a starter. Build a one-source, one-resistor, one-capacitor circuit and use one cursor to measure its time constant. Use the two review plots to tell sensor clipping from filter delay.
 

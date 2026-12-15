@@ -1,4 +1,4 @@
-# Week 12 · Exam 2 review — read two familiar plots
+# Week 12 · Exam 2 review · Read two familiar plots
 
 **What you should be able to do.** Locate the start of clipping and measure one first-order time constant.
 

@@ -2,6 +2,7 @@ import * as T from "three";
 import { V, clamp, materials, mount, group } from "./objects.mjs";
 import { capacitor, inductor, oscillator } from "./storage.mjs";
 import { packageView, network, meter } from "./bench.mjs";
+import { meshes, outputLimits } from "./experiments.mjs";
 import { labModes } from "./lab-scenes.mjs";
 
 // Keep a complete HTML + SVG reading path. Initializing near the viewport
@@ -27,6 +28,33 @@ const modes = {
     network,
     "Solved node voltages",
     "Check your solution. Each wire stays level. Both paths from A to the return lose 6 V. The height represents potential above node 0.",
+  ],
+  meshes: [
+    meshes,
+    "Clockwise mesh paths",
+    "Follow the green left walk and gold right walk. They pass through the middle resistor in opposite directions. The white dots trace the walks you use to write KVL.",
+  ],
+  transform: [
+    network,
+    "Change the source",
+    "Height shows voltage above node 0. Watch P as you exchange a voltage source and series resistance for a current source and parallel resistance.",
+  ],
+  thevenin: [
+    network,
+    "Open and short the port",
+    "Watch the height of P above 0. An open port allows a voltage with no load current. A short forces the voltage to zero while carrying current.",
+  ],
+  rails: [
+    outputLimits,
+    "Output limits",
+    "Copper bars mark the supplies. Move the input slider. When the output reaches a limit, a white ring shows where the gain formula alone would put it.",
+    true,
+  ],
+  settling: [
+    capacitor,
+    "Charge during the step",
+    "Compare charge on the plates with the voltage trace. As the voltage approaches its final value, the charging current approaches zero.",
+    true,
   ],
   load: [
     network,
@@ -173,6 +201,7 @@ function prepare(panel, kind, config = modes[kind]) {
     near?.disconnect();
     renderer?.dispose();
   }
+  const plotOnly = beside && !["plates", "lab-floating"].includes(kind);
   let show, flat;
   const link = document.querySelector('.walk-links a[href="#walk-' + kind + '"]');
   if (link && !link.textContent.includes("3D")) link.classList.add("has-model");
@@ -186,9 +215,9 @@ function prepare(panel, kind, config = modes[kind]) {
     );
     flat = button(
       toolbar,
-      beside && kind !== "plates" ? "Plot only" : "Diagram",
+      plotOnly ? "Plot only" : "Diagram",
       () => setMode(false),
-      "Show " + (beside && kind !== "plates" ? "graph only" : "diagram") + " for " + name,
+      "Show " + (plotOnly ? "graph only" : "diagram") + " for " + name,
     );
     stage.before(toolbar);
   } else {

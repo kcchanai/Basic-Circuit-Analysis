@@ -192,7 +192,7 @@ export function meter({ root, mat, tag }) {
   };
 }
 
-const resistanceBands = (value) => {
+export const resistanceBands = (value) => {
   const digits = [
     0x141414, 0x6c351e, 0xbb2219, 0xef6a0b, 0xf6c939, 0x04744b, 0x15449b, 0x6c3393, 0x676767, 0xffffff,
   ];
@@ -204,7 +204,7 @@ export function network({ root, tag, probe, mat, kind }) {
   const check = kind === "nodes",
     laws = kind === "lab-laws",
     loop = kind === "loop",
-    swap = kind === "load";
+    swap = ["load", "transform", "thevenin"].includes(kind);
   const floor = -1.73,
     back = -1.29,
     front = 1.28;
@@ -236,6 +236,10 @@ export function network({ root, tag, probe, mat, kind }) {
   const [s, a, b, g, d] = pins;
   rod(root, lower, upper, 0.067, lead);
   const bottom = rod(root, lower, point(right, 0, front), 0.067, lead);
+  const shortWire = rod(root, [0,0,0], [1,0,0], 0.082, gold);
+  const offWire = rod(root, [0,0,0], [1,0,0], 0.082, gold);
+  const shortLabel = tag(shortWire,[0,0,0],"↓ 3 mA","warm");
+  shortLabel.dataset.dx = -40;
   for (const x of [left, mid, right]) {
     if (!loop || x !== mid) rod(root, [x, floor - 0.2, front], [x, floor, front], 0.124, mat.brass);
   }
@@ -376,7 +380,12 @@ export function network({ root, tag, probe, mat, kind }) {
       if (n === 2) cursor.position.z += 0.16 * Math.sin(Math.PI * (u - n));
       return t < 1;
     },
-    update({ v, load: res, model, step, supply, feed, fixed, node, inspect }, previous, now) {
+    update({ v, load: res, model, step, supply, feed, fixed, node, inspect, form }, previous, now) {
+      const off = form === "off", short = res === 0;
+      if (form) {
+        model = {original:0, off:0, thevenin:1, norton:2, parallel:3}[form];
+        v = off || short ? 0 : res === Infinity ? 6 : 6 * res / (res + 2);
+      }
       if (loop) {
         whichStep = step;
         animationStart = now;
@@ -387,7 +396,7 @@ export function network({ root, tag, probe, mat, kind }) {
       const th = swap && model === 1,
         transformed = swap && model === 3,
         no = swap && (model === 2 || transformed);
-      const voltage = swap ? (no ? v : th ? 6 : 9) : (supply ?? 12);
+      const voltage = off ? 0 : swap ? (no ? v : th ? 6 : 9) : (supply ?? 12);
       const va = loop ? 10 : check ? 6 : v;
       const vb = check ? 3 : va;
       const p = point(left, voltage),
@@ -414,11 +423,18 @@ export function network({ root, tag, probe, mat, kind }) {
       source.scale.y = h;
       plus.position.set(left, p[1] - 0.46, back + 0.45);
       minus.position.set(left, floor + 0.46, back + 0.45);
-      plus.visible = minus.visible = !no;
+      source.visible = !off;
+      plus.visible = minus.visible = !no && !off;
+      shortWire.visible = short;
+      shortLabel.hidden = !short;
+      offWire.visible = off;
+      // Both terminals of a bypassed element sit at the same height.
+      if (short) span(shortWire, r, bottomB);
+      if (off) span(offWire, p, lower);
       direction.visible = no;
       direction.position.y = floor + 0.18 * h;
       direction.scale.y = 0.64 * h;
-      source.children[0].material = loop && step === 1 ? gold : mat.plastic;
+      source.children[0].material = (loop && step === 1) || (kind === "transform" && step <= 1) ? gold : mat.plastic;
       [p, q, r, lower, bottomA, bottomB].forEach((pos, i) => pins[i].position.set(...pos));
       a.visible = d.visible = !loop && !th;
       a.material = check && [1, 2, 3].includes(step) ? gold : mat.brass;
@@ -434,7 +450,7 @@ export function network({ root, tag, probe, mat, kind }) {
       const paths = [
         [
           !no && [p, loop || th ? r : q],
-          (loop && step === 2) || (check && [2, 3].includes(step)) || (laws && inspect === 1),
+          (loop && step === 2) || (check && [2, 3].includes(step)) || (laws && inspect === 1) || (kind === "transform" && [0, 4, 5].includes(step)),
           "S",
           junction,
           voltage,
@@ -442,17 +458,17 @@ export function network({ root, tag, probe, mat, kind }) {
         ],
         [
           !loop && !th && [q, bottomA],
-          (check && [2, 3].includes(step)) || (laws && inspect === 1),
+          (check && [2, 3].includes(step)) || (laws && inspect === 1) || (kind === "transform" && [2, 3].includes(step)),
           junction,
           "0",
           va,
           0,
         ],
         transformed
-          ? [[point(-1.72, va), point(-1.72, 0, front)], false, junction, "0", va, 0]
+          ? [[point(-1.72, va), point(-1.72, 0, front)], true, junction, "0", va, 0]
           : [check && [q, r], check && [2, 3, 4].includes(step), "A", "B", va, vb],
         [
-          (loop || check || Number.isFinite(res)) && [r, bottomB],
+          (loop || check || (Number.isFinite(res) && !short)) && [r, bottomB],
           (loop && step === 3) || (check && step === 4),
           check ? "B" : junction,
           "0",
@@ -472,7 +488,7 @@ export function network({ root, tag, probe, mat, kind }) {
       }
       jumper.visible = !loop && !check && !th;
       if (jumper.visible) span(jumper, no ? p : q, r);
-      src.textContent = no ? "↑ 3 mA" : "S  " + voltage + " V";
+      src.textContent = off ? "S = 0 V · wire" : no ? "↑ 3 mA" : "S  " + voltage + " V";
       middle.hidden = !check;
       middle.textContent = "A  6 V";
       load.textContent =
@@ -482,7 +498,7 @@ export function network({ root, tag, probe, mat, kind }) {
             "  " +
             Number(vb.toFixed(2)) +
             " V" +
-            (res === Infinity ? " · open" : "");
+            (short ? " · short" : res === Infinity ? " · open" : "");
     },
   };
 }

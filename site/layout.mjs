@@ -66,6 +66,7 @@ ${script ? `<script src="${relative(route, script)}" defer></script>
 ${lab ? `<link rel="stylesheet" href="${relative(route, "assets/lab-tools.css")}">` : `<script src="${relative(route, "assets/walkthroughs.js")}" defer></script>`}
 ${includeModels ? `<script src="${relative(route, "assets/models.js")}" defer></script>` : ""}
 ${script ? `<link rel="stylesheet" href="${relative(route, "assets/inquiry.css")}"><script src="${relative(route, "assets/inquiry.js")}" defer></script>` : ""}` : ""}
+<script src="${relative(route, "assets/figures.js")}" defer></script>
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap mast-inner"><a class="brand" href="${relative(route, "index.html")}"><span class="brand-mark" aria-hidden="true">Ω</span><span>Circuit Analysis</span></a>
 <nav class="primary-nav" aria-label="Main navigation">${navItems.map(([to, label]) => navLink(route, to, label, current(to))).join("")}</nav></div></header>
@@ -75,6 +76,21 @@ ${script ? `<link rel="stylesheet" href="${relative(route, "assets/inquiry.css")
 const labsFor = (item, labs) => labs.filter((l) => l.readChapters.includes(item.number));
 const fileLink = (route, target, label) =>
   navLink(route, target, label, ` download="${esc(path.posix.basename(target))}"`);
+
+// Small visual cues for the same eight activities students will open.
+function topicIcon(i) {
+  const paths = [
+    '<circle cx="29" cy="21" r="14"/><path d="M21 17Q29 9 37 17M29 24l6-8M5 20h10m28 0h11M7 12v6m-3-3h6m39 0h6"/>',
+    '<path d="M7 17V8h12l3-4 5 8 5-8 5 8 3-4h11v24H7v-8m-5-7h10m-8 6h6m13-3h12m-4-4 4 4-4 4"/>',
+    '<path d="M10 6h15v4l-5 2 10 3-5 2v6l-5 2 10 3-5 2v5H10m15-15h22"/><circle cx="25" cy="20" r="2"/><circle cx="50" cy="20" r="3"/>',
+    '<path d="M4 7h50v26H4zM29 7v26M21 23a6 6 0 1 1 0-6l-4 1m4-1-1-4m26 10a6 6 0 1 1 0-6l-4 1m4-1-1-4"/>',
+    '<path d="M14 10h30v20H14v-7a3 3 0 0 0 0-6zM18 5v5m7-5v5m8-5v5m7-5v5M18 30v5m7-5v5m8-5v5m7-5v5"/><circle cx="21" cy="24" r="1"/>',
+    '<path d="M3 24h7c0-14 10-14 10 0 0-14 10-14 10 0 0-14 10-14 10 0 0-14 10-14 10 0h6M11 9h38"/>',
+    '<path d="M4 32h7V8h42" stroke-dasharray="2 4" opacity=".6"/><path d="M4 32h7Q18 8 53 8"/>',
+    '<path d="M3 20h52" stroke-dasharray="2 4" opacity=".6"/><path d="M3 20Q7-12 15 20T27 20Q32 4 38 20T48 20Q51 13 55 20"/>',
+  ];
+  return `<svg class="model-icon" width="58" height="40" viewBox="0 0 58 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">${paths[i]}</svg>`;
+}
 
 export function home(chapters, labs) {
   const route = "index.html";
@@ -127,9 +143,9 @@ export function home(chapters, labs) {
 </div>
 <section class="wrap quick"><div class="section-top"><h2>Explore the models</h2><a href="${relative(route, chapter(8).route)}#self-check">Try the damping self-check →</a></div>
   <div class="model-index">${[
-    ["Reverse the probes","signs"], ["Walk a voltage loop","loop"], ["Load a divider","divider"], ["Compare equivalent circuits","load"],
+    ["Reverse the probes","signs"], ["Walk a voltage loop","loop"], ["Load a divider","divider"], ["Walk both meshes","meshes"],
     ["Turn over an op amp","pinout"], ["Look inside a coil","coil"], ["Reverse the current","reversal"], ["Trace stored energy","energy"]
-  ].map(([title,id],i)=>`<a href="${relative(route,chapter(i+1).route)}#walk-${id}"><small>Chapter ${i+1}</small>${title} →</a>`).join("")}</div>
+  ].map(([title,id],i)=>`<a href="${relative(route,chapter(i+1).route)}#walk-${id}">${topicIcon(i)}<small>Chapter ${i+1}</small>${title} →</a>`).join("")}</div>
 </section>
 <section class="wrap quick"><div class="section-top"><h2>Find a concept</h2><a href="${relative(route, chapter(1).route)}#book-topic-index">Full topic index</a></div><div class="topic-links">${topics}</div></section>`,
     "Open textbook, fifteen LTspice labs and an Aladdin design workbook for ECE 211 Circuit Analysis at Kapiʻolani Community College.",
@@ -209,6 +225,7 @@ export function studyGuide(chapters, labs) {
         <a class="guide-figure" href="${diagram}" title="Open full-size diagram"><img src="${diagram}" alt="A 5 V source and 1 kΩ resistor connect between P and ground. The meter’s positive lead touches P and its reference lead touches ground."></a>
       </div>
       <section class="guide-block" id="practice-by-chapter"><h2>Practice by chapter</h2>
+        <p>Select any textbook diagram to enlarge it. On graphs with <strong>Play trace</strong>, predict where the marker will go next. Watch once, then explain the change in your own words.</p>
         <p>Use the same three steps in the chapter figures and weekly labs. Pick a prediction or say it aloud. Choose <strong>Observe</strong> to set the controls for that experiment. Read the value, sign and units, then explain the change in your own words before opening the comparison. These exercises are ungraded. The notes disappear when you reload the page.</p>
         <p>Each chapter also has a self-check with a hint, a worked solution and a setting you can change. Try a second setting to see if your explanation still works.</p>
         <ol class="skills-list">${skills}</ol>

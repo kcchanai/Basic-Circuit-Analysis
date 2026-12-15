@@ -18,12 +18,18 @@ You can ask yourself the same questions on paper. After a run, close the worked 
 
 Read from the broad base to the pointed apex. The bracket groups **Analyze**, **Evaluate**, and **Create**, the three highest levels of cognitive complexity.
 
-- **Remember** (*recall, recognize, list*) — Bring facts or definitions to mind.
-- **Understand** (*explain, interpret, summarize*) — Put an idea into your own words.
-- **Apply** (*use, demonstrate, solve*) — Use what you know to solve a problem.
-- **Analyze** (*compare, distinguish, relate*) — Break an idea into parts and find connections.
-- **Evaluate** (*check, judge, justify*) — Use criteria and evidence to judge a claim.
-- **Create** (*imagine, design, plan*) — Combine ideas to make something new.
+- **Remember** (*recall, recognize, list*)\
+  Bring facts or definitions to mind.
+- **Understand** (*explain, interpret, summarize*)\
+  Put an idea into your own words.
+- **Apply** (*use, demonstrate, solve*)\
+  Use what you know to solve a problem.
+- **Analyze** (*compare, distinguish, relate*)\
+  Break an idea into parts and find connections.
+- **Evaluate** (*check, judge, justify*)\
+  Use criteria and evidence to judge a claim.
+- **Create** (*imagine, design, plan*)\
+  Combine ideas to make something new.
 
 ## Choose how to write your report
 

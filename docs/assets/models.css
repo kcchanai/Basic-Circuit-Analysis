@@ -13,6 +13,10 @@
   font-weight: 680;
   text-decoration: none;
 }
+.model-index a:nth-child(4n + 2) { background: linear-gradient(130deg,#fffbf5,#fff1dd); border-color:#efd6ba; color:#88450d; }
+.model-index a:nth-child(4n + 3) { background: linear-gradient(130deg,#f8fcff,#e8f3ff); border-color:#c6dced; color:#155583; }
+.model-index a:nth-child(4n) { background: linear-gradient(130deg,#fbfaff,#f0edff); border-color:#dcd3ed; color:#584184; }
+.model-icon { float:right; margin-left:.4rem; }
 .model-index a:is(:hover, :focus-visible) {
   background: #def0ea;
   border-color: var(--teal);

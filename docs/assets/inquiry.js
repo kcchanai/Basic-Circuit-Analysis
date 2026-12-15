@@ -259,7 +259,7 @@
   function observe(panel, preset) {
     if (typeof preset === "number") {
       const diagram = [...panel.querySelectorAll(".model-switch button")].find((b) => b.textContent === "Diagram");
-      if (diagram && diagram.getAttribute("aria-pressed") !== "true") diagram.click();
+      if (panel.id === "walk-nodes" && diagram && diagram.getAttribute("aria-pressed") !== "true") diagram.click();
       panel.showStep(preset);
       return;
     }

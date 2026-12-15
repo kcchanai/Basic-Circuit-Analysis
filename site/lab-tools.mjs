@@ -560,7 +560,7 @@ function supernode() {
       ],
     ];
     draw(
-      {},
+      { a, b, x, ia, ib, ra, rb, gain, mode },
       svg(506, 303, "Sensing pins at X and 0, Eab output between A and B with both inside one supernode", fig),
       ...cases[mode],
     );
@@ -630,7 +630,7 @@ function mesh() {
           label(347, 140, "walk", orange)
         : "");
     draw(
-      {},
+      { vs, r1, r2, shared, mode },
       svg(500, 261, "Two clockwise meshes meeting at a central " + (shared ? "resistor" : "downward source"), fig),
       l
         ? "Left mesh · downward at A"
@@ -699,7 +699,7 @@ function gainLab() {
         const s = amplifier(input, build);
         update(input);
         draw(
-          s,
+          { ...s, input, build },
           null,
           build
             ? `OUT ${sign(s.out)} V · N ${sign(s.n)} V · IN ${sign(input)} V`

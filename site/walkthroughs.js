@@ -119,7 +119,7 @@
     nav.append(jump);
   }
 
-  function walkthrough({ stage, controls, answer, panel }, steps, drawing) {
+  function walkthrough({ stage, controls, answer, panel }, steps, drawing, state = step => ({ step })) {
     controls.innerHTML =
       button("back", "← Back") +
       `<span class="walk-count"></span>` +
@@ -139,7 +139,7 @@
       const last = index === steps.length - 1;
       const [heading, equation, explanation] = steps[index];
       stage.innerHTML = drawing(index);
-      modelState(panel, { step: index });
+      modelState(panel, state(index));
       count.textContent = `${index + 1} of ${steps.length}`;
       back.disabled = index === 0;
       next.textContent = last ? "Restart" : "Next →";
@@ -480,7 +480,7 @@
           [
             "Find a true series pair",
             "9 V in series with 3 kΩ",
-            "Only two elements touch S. All current from the source passes through 3 kΩ before it can split at P. Keep the permanent 6 kΩ branch and the sensor outside the dashed box.",
+            "Only two elements touch S. All current from the source passes through 3 kΩ before it can split at P. Leave the permanent 6 kΩ branch and the sensor in place. Only the source and its 3 kΩ resistor change form.",
           ],
           [
             "Exchange voltage for current",
@@ -509,6 +509,7 @@
           ],
         ],
         (step) => biasCircuit(frames[step][0], "2 kΩ", frames[step][1]),
+        (step) => ({ step, form: frames[step][0], load: 2 }),
       );
     },
   );
@@ -535,7 +536,7 @@
           [
             "Separate the sensor from the supply",
             "v = V<sub>P</sub> − V₀   ·   i leaves P through the load",
-            "The shaded box includes the permanent 6 kΩ return. Imagine unplugging just the sensor. Would the 9 V source still drive any current?",
+            "The supply includes the permanent 6 kΩ return. Imagine unplugging just the sensor. Would the 9 V source still drive any current?",
           ],
           [
             "Open the port with the source active",
@@ -569,6 +570,10 @@
           ],
         ],
         (step) => biasCircuit(...frames[step]),
+        (step) => {
+          const [form, port] = frames[step];
+          return { step, form, load: port === "open" ? Infinity : port === "short" ? 0 : 2 };
+        },
       );
     },
   );
@@ -933,6 +938,7 @@
           predicted = -4 * input;
         const output = Math.max(-5, Math.min(5, predicted));
         const vn = (4 * input + output) / 5;
+        modelState(stage.closest(".walk"), { input, output, predicted, rail: 5 });
         stage.innerHTML = plot({
           width: 500,
           height: 256,
@@ -1228,6 +1234,7 @@
         (t) => {
           const v = value(t);
           return {
+            state: { volts: v, mA: (3 - v) / 2, high: 3, cap: 15 },
             image: plot({
               width: 510,
               height: 254,

@@ -1,4 +1,4 @@
-# Week 7 · Exam 1 review — one load check
+# Week 7 · Exam 1 review · One load check
 
 **What you should be able to do.** Check whether an equivalent still predicts the output when the load changes.
 

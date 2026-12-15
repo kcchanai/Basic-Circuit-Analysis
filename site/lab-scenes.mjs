@@ -1,4 +1,5 @@
 import * as T from "three";
+import { floatingPort, meshes, outputLimits } from "./experiments.mjs";
 import { meter, network } from "./bench.mjs";
 import { capacitor, inductor, oscillator, plates } from "./storage.mjs";
 import {
@@ -36,6 +37,26 @@ export const labModes = {
     network,
     "Sensor port",
     "Height represents voltage. Disconnect only the sensor. The bottom resistor stays in the circuit.",
+  ],
+  4: [
+    "lab-floating",
+    floatingPort,
+    "Three node voltages",
+    "Height shows volts above node 0. Choose Output to see the difference between A and B. Compare that gap with the control voltage X times the gain.",
+    true,
+  ],
+  5: [
+    "lab-mesh",
+    meshes,
+    "Mesh paths",
+    "Green traces the left walk and gold traces the right. Choose a current source case and trace the blue outer walk. Which branch did you skip?",
+  ],
+  8: [
+    "lab-limits",
+    outputLimits,
+    "Amplifier limits",
+    "Copper bars mark the supply limits. A white ring appears when the requested output lies beyond a limit. Match each colored marker to its trace.",
+    true,
   ],
   6: [
     "load",

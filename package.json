@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "node scripts/test-lab-models.mjs",
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "figures": "node scripts/make-plots.mjs"
   },
   "engines": {
     "node": ">=22"
@@ -20,7 +21,9 @@
     "markdown-it-texmath": "1.0.0"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
     "esbuild": "0.25.12",
+    "gifenc": "1.0.3",
     "three": "0.180.0"
   }
 }

@@ -15,6 +15,8 @@ Each chapter links to the labs that assign it. For Weeks 1–15, use the downloa
 
 Choose **Interactive figure** at the top of any weekly lab to check a prediction before building your own circuit or house. Try [tracing a loop](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/02-ohm-kcl-kvl.html#lab-visual), [comparing capacitor values](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/10-rc-switching.html#lab-visual) or [changing the roof array](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/16-aladdin-net-zero-house.html#lab-visual). These optional models run in the browser. Collect your lab observations in LTspice or Aladdin.
 
+Select a figure to enlarge it. Use **+** and **−** to zoom, drag to pan, and press **Esc** to return. Choose **Play trace** for a single pass through an animated graph. Each trace also has a GIF download. The static charts remain visible until you press Play.
+
 ## Editing the course
 
 Each of the 15 chapter figures and 16 lab figures has an optional **Predict → Observe → Explain** exercise. Students choose an outcome, apply a preset to the actual figure and explain the observation before comparing their reasoning. The exercises do not store responses or send them to a server. Keep the [exercise presets](site/inquiry.js) in sync with control labels and the underlying circuits.
@@ -23,7 +25,8 @@ Each of the 15 chapter figures and 16 lab figures has an optional **Predict → 
 - [Lab guide Markdown and starters](content/LTspice%20Lab%20Guide/) contains the 16 handouts, semester outline, report guide and simulation files.
 - Each handout links to its own `#lab-visual`. The build turns that link into an inline [lab figure](site/lab-tools.mjs). The [circuit equations](site/lab-math.mjs) drive both the plots and [lab models](site/lab-scenes.mjs). Keep model settings and test cases in sync with the schematics.
 - [Site layout](site/) contains the navigation, course units, styling and cover. The cover uses the same series RLC natural response as the Chapter 8 energy model. Its fallback chart compares three 1 V step responses.
-- [Interactive figures](site/walkthroughs.js) share calculated quantities with the [3D views](site/models.mjs). The model geometry is in [objects](site/objects.mjs), [measurements and circuits](site/bench.mjs), and [energy storage](site/storage.mjs). The build bundles Three.js for offline use. For a quick check, select **First zero** on the cover. The capacitor has released its energy, the inductor holds 0.029 mJ, and 0.771 mJ has become heat.
+- [Interactive figures](site/walkthroughs.js) share calculated quantities with the [3D views](site/models.mjs). The model geometry is in [objects](site/objects.mjs), [measurements and circuits](site/bench.mjs), [mesh paths and voltage gauges](site/experiments.mjs), and [energy storage](site/storage.mjs). The build bundles Three.js for offline use. For a quick check, select **First zero** on the cover. The capacitor has released its energy, the inductor holds 0.029 mJ, and 0.771 mJ has become heat.
+- [Graph sources](scripts/make-plots.mjs) generate the vector plots, GIFs and matching embedded PNGs. Run `npm run figures` when changing the graph functions. Check axis labels and the marked values before rebuilding the PDFs and running `npm run build`. Normal builds use the committed images.
 - [Practice cases](site/practice.mjs) define the questions, hints, worked answers and reading targets. [Browser behavior](site/practice.js) checks predictions and draws the transient plots. These activities supplement the source chapters on the website.
 
 After changing the Markdown or layout, use Node.js 22 or newer to rebuild the reader.
@@ -38,7 +41,7 @@ The build writes **docs/**, renders equations with KaTeX and checks section link
 
 For a local HTTP preview from the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --directory docs` and open `http://127.0.0.1:8000`. The build runs locally and does not deploy the site.
 
-For optional browser checks after the build, run `python scripts/check-exercises.py` with Chrome and Python Playwright available. Run again with `--fallback` to check the phone layout without WebGL. Both runs compare the displayed readings and all chapter self-checks with expected results.
+For optional browser checks after the build, run `python scripts/check-exercises.py` with Chrome and Python Playwright available. Run again with `--fallback` to check the phone layout without WebGL. Both runs compare the displayed readings and all chapter self-checks with expected results. Run `python scripts/check-figures.py` to test the zoom controls, on-demand animations and 3D views at desktop and phone widths.
 
 ## Reuse
 

@@ -562,7 +562,7 @@
         ]
       ];
       draw(
-        {},
+        { a, b, x, ia, ib, ra, rb, gain, mode },
         svg(506, 303, "Sensing pins at X and 0, Eab output between A and B with both inside one supernode", fig),
         ...cases[mode]
       );
@@ -591,7 +591,7 @@
       const route = shared || !both ? "" : line("M75 197V79H419V197H75", orange, 4, 'class="walk-trace" pathLength="100"');
       const fig = source(43, 47, 226) + resistor(43, 47, 246, 47, left) + resistor(246, 47, 452, 47, right) + label(140, 28, r1 + " kΩ", left) + label(349, 28, r2 + " kΩ", right) + (shared ? resistor(246, 47, 246, 226, orange) + resistor(452, 47, 452, 226) + label(464, 184, "2 kΩ", ink, 16) : source(246, 47, 226, true, true) + line("M452 47V226")) + line("M452 226H43") + dot(246, 47) + dot(246, 226) + label(246, 26, "A") + label(246, 249, "0") + label(43, 27, vs + " V", ink, 17) + label(234, 186, shared ? "4 kΩ" : "1 mA", orange, 16, "end") + route + (l || both && shared ? line("M104 165A48 48 0 1 1 172 165", teal, 3) + arrow(186, 142, 172, 166) + arrow(209, 95, 209, 168) + label(138, 137, "I₁", teal, 22) : "") + (r || both && shared ? line("M314 165A48 48 0 1 1 382 165", blue, 3) + arrow(396, 142, 382, 166, blue) + arrow(285, 168, 285, 95, blue) + label(348, 137, "I₂", blue, 22) : "") + (both && !shared ? arrow(130, 79, 177, 79, orange) + arrow(377, 197, 338, 197, orange) + label(144, 140, "Outer", orange) + label(347, 140, "walk", orange) : "");
       draw(
-        {},
+        { vs, r1, r2, shared, mode },
         svg(500, 261, "Two clockwise meshes meeting at a central " + (shared ? "resistor" : "downward source"), fig),
         l ? "Left mesh · downward at A" : r ? "Right mesh · upward to A" : shared ? "Downward probe · I₁ − I₂" : `Outer KVL in V, −${vs} + ${r1 === 1 ? "" : r1}I₁ + ${r2}I₂ = 0`,
         l ? "The left mesh contributes +I₁ to a downward probe. It moves from S toward A across the left resistor." : r ? "The right mesh contributes −I₂ to the same probe. Keep the probe reference fixed." : shared ? "Read I(Rfeed) minus I(Rright). Compare that difference with I(Rshared), then multiply by 4 kΩ to check V(a)." : "Walk around both windows to bypass the unknown source voltage. The downward source imposes I₁ − I₂ = 1 mA. Use mA with kΩ."
@@ -644,7 +644,7 @@
           const s = amplifier(input, build);
           update(input);
           draw(
-            s,
+            { ...s, input, build },
             null,
             build ? `OUT ${sign(s.out)} V · N ${sign(s.n)} V · IN ${sign(input)} V` : `OI ${sign(s.oi)} V · ON ${sign(s.on)} V · NI ${sign(s.ni)} V`,
             build ? Math.abs(input) > 2 ? "The output has reached a supply rail. N still follows the feedback divider. Compare N with IN." : "In the linear range, N follows IN. The feedback divider gives N = OUT/3." : Math.abs(input) > 1.25 ? "The inverting stage has clipped. NI is now set by the 12 kΩ and 48 kΩ resistors. Compare it with ground." : Math.abs(input) >= 1 ? "The noninverting stage has reached a rail. Check the slope of OI near this input." : "Near zero, use two points on each line. Divide the output change by the input change to check the signed gain."

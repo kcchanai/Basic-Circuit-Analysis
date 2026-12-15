@@ -18,6 +18,8 @@ const posix = path.posix;
 const files = new Map();
 const pages = new Map();
 const images = new Map();
+const plots = JSON.parse(fs.readFileSync(path.join(root,"site/assets/plots/index.json"),"utf8"));
+const plotFiles = new Map();
 const references = [];
 const source = (key) => path.join(root, "content", key);
 const namesIn = (folder) => fs.readdirSync(source(folder)).sort();
@@ -28,6 +30,8 @@ const copy = (file, route) => put(route, fs.readFileSync(file));
 function register(folder, name, kind) {
   const key = posix.join(folder, name);
   const markdown = fs.readFileSync(source(key), "utf8");
+  if (/\u2014|&(?:mdash|#8212|#x2014);/i.test(markdown))
+    throw new Error("Unexpected em dash in " + key);
   const firstLine = markdown.split(/\r?\n/, 1)[0];
   if (!firstLine.startsWith("# ")) throw new Error("Missing title in " + key);
   let title = firstLine.slice(2);
@@ -124,14 +128,21 @@ function storeImages(item) {
         .update(bytes)
         .digest("hex")
         .slice(0, 22);
-      const route = "media/" + hash + ".png";
+      // Use vector plots online. The same plots remain embedded as PNG in the Markdown.
+      const plot = plots[label];
+      const route = plot ? "media/" + plot.slug + ".svg" : "media/" + hash + ".png";
       item.figures.set(label, route);
       if (!images.has(route)) {
         images.set(route, {
           width: bytes.readUInt32BE(16),
           height: bytes.readUInt32BE(20),
         });
-        put(route, bytes);
+        if (plot) {
+          const base = path.join(root,"site/assets/plots",plot.slug);
+          copy(base+".svg", route);
+          copy(base+".gif", "media/"+plot.slug+".gif");
+          plotFiles.set(route, plot);
+        } else put(route, bytes);
       }
       return prefix + relative(item.route, route);
     },
@@ -249,6 +260,12 @@ md.renderer.rules.image = (tokens, idx, options, env, self) => {
   t.attrSet("height", String(dimensions.height));
   t.attrSet("loading", "lazy");
   t.attrSet("decoding", "async");
+  const movie = plotFiles.get(key);
+  if (movie) {
+    t.attrSet("data-clip",relative(env.item.route,"media/"+movie.slug+".gif"));
+    t.attrSet("data-duration",String(movie.ms));
+    t.attrSet("data-name",movie.title);
+  }
   env.item.figureCount++;
   return (
     '<a class="figure-open" href="' +
@@ -377,7 +394,9 @@ const formerReview = "labs/16-rlc-final-review.html";
 const finalLab = relative(formerReview, labs.find((item) => item.number === 16).route);
 put(formerReview, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Week 16 · Aladdin</title><meta http-equiv="refresh" content="0;url=${esc(finalLab)}"><p><a href="${esc(finalLab)}">Open the Week 16 Aladdin lab</a></p></html>`);
 
+if (plotFiles.size !== Object.keys(plots).length) throw new Error("Unlinked plot in manifest.");
 copy(path.join(root, "site/course.css"), "assets/course.css");
+copy(path.join(root, "site/figures.js"), "assets/figures.js");
 copy(path.join(root, "site/practice.js"), "assets/practice.js");
 copy(path.join(root, "site/walkthroughs.js"), "assets/walkthroughs.js");
 copy(path.join(root, "site/walkthroughs.css"), "assets/walkthroughs.css");
@@ -443,6 +462,8 @@ function destination(rel) {
   return absolute;
 }
 for (const [route, data] of files) {
+  if (/\.(html|svg|js|css)$/i.test(route) && /\u2014|&(?:mdash|#8212|#x2014);/i.test(data.toString("utf8")))
+    throw new Error("Unexpected em dash in " + route);
   const file = destination(route);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   if (!fs.existsSync(file) || !fs.readFileSync(file).equals(data))

@@ -1,0 +1,57 @@
+{
+  "fig-radio-current-waveform": {
+    "slug": "charge",
+    "ms": 8060,
+    "title": "How much charge has moved?"
+  },
+  "fig-cable-potential-walk": {
+    "slug": "drops",
+    "ms": 8550,
+    "title": "A clockwise walk around the loop"
+  },
+  "fig-divider-loading-curve": {
+    "slug": "loading",
+    "ms": 7820,
+    "title": "How strongly does the sensor load the divider?"
+  },
+  "fig-thevenin-port-characteristic": {
+    "slug": "port",
+    "ms": 7090,
+    "title": "Which voltage and current satisfy both circuits?"
+  },
+  "fig-inverting-clipped-waveform": {
+    "slug": "clipping",
+    "ms": 7820,
+    "title": "Where does the amplifier clip?"
+  },
+  "fig-capacitor-voltage-current-reversal": {
+    "slug": "capacitor",
+    "ms": 8060,
+    "title": "Capacitor voltage stays continuous"
+  },
+  "fig-inductor-current-voltage-reversal": {
+    "slug": "coil",
+    "ms": 8060,
+    "title": "Inductor current stays continuous"
+  },
+  "fig-time-constant-reading": {
+    "slug": "settling",
+    "ms": 7090,
+    "title": "One time constant closes 63.2% of the gap"
+  },
+  "fig-rlc-energy-budget": {
+    "slug": "energy",
+    "ms": 7210,
+    "title": "Follow the original 0.800 mJ"
+  },
+  "a10": {
+    "slug": "rc-edges",
+    "ms": 9760,
+    "title": "Two switching edges in the RC starter"
+  },
+  "a11": {
+    "slug": "rl-edges",
+    "ms": 9760,
+    "title": "Two switching edges in the RL starter"
+  }
+}
