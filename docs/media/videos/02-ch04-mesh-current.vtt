@@ -1,0 +1,152 @@
+WEBVTT
+
+00:00:00.380 --> 00:00:03.794
+Take a look at the resistor
+down the middle of this circuit.
+
+00:00:03.846 --> 00:00:07.908
+Two arrows pass beside it,
+and they point in opposite directions.
+
+00:00:08.374 --> 00:00:12.499
+How many currents would a meter
+actually measure in that resistor?
+
+00:00:12.802 --> 00:00:16.255
+Let's work it out.
+First, identify the meshes.
+
+00:00:16.650 --> 00:00:21.150
+On a flat circuit diagram, look
+for loops that enclose no smaller loops.
+
+00:00:21.649 --> 00:00:23.265
+Here we have two windows.
+
+00:00:23.686 --> 00:00:27.312
+Give the left window
+a clockwise mesh current called I₁.
+
+00:00:27.824 --> 00:00:31.386
+Give the right window
+a clockwise mesh current called I₂.
+
+00:00:31.932 --> 00:00:34.182
+Follow both arrows with your finger.
+
+00:00:34.557 --> 00:00:39.025
+On the shared branch, I₁ goes down.
+I₂ goes up.
+
+00:00:39.420 --> 00:00:43.285
+Choose downward as the reference
+for the actual branch current.
+
+00:00:43.337 --> 00:00:46.051
+That gives us I₁ minus I₂.
+
+00:00:47.011 --> 00:00:49.011
+Use the passive sign convention.
+
+00:00:49.508 --> 00:00:53.820
+Put the plus sign at A, where
+the downward arrow enters the resistor.
+
+00:00:54.046 --> 00:00:56.108
+Put the minus sign at the bottom.
+
+00:00:56.481 --> 00:01:00.501
+The downward voltage drop is four times
+the difference between our mesh currents,
+
+00:01:00.553 --> 00:01:02.528
+using kilohms and milliamps.
+
+00:01:03.162 --> 00:01:05.476
+Now walk the left mesh clockwise.
+
+00:01:05.962 --> 00:01:08.150
+We count voltage drops as positive.
+
+00:01:08.455 --> 00:01:11.955
+Going up through the source
+takes us from minus to plus.
+
+00:01:12.101 --> 00:01:14.620
+That's a rise, so write negative 12.
+
+00:01:15.173 --> 00:01:18.348
+Across the top resistor,
+add two times I₁.
+
+00:01:18.799 --> 00:01:23.512
+Down the shared resistor,
+add four times the quantity I₁ minus I₂.
+
+00:01:23.988 --> 00:01:25.922
+Set that sum equal to zero.
+
+00:01:26.368 --> 00:01:29.249
+Leave the polarity marks
+exactly where they are.
+
+00:01:29.301 --> 00:01:33.812
+Start the right walk at the bottom,
+and go up through the shared resistor.
+
+00:01:33.864 --> 00:01:41.703
+What sign belongs in front
+of that entire shared term?
+
+00:01:41.803 --> 00:01:45.256
+A minus sign.
+We entered at the minus terminal.
+
+00:01:45.487 --> 00:01:49.881
+We've reversed our walk through the
+resistor, so we subtract the whole drop.
+
+00:01:49.933 --> 00:01:53.752
+Keep the subtraction inside
+the parentheses just as you wrote it.
+
+00:01:53.804 --> 00:01:55.179
+Finish the right walk.
+
+00:01:55.467 --> 00:01:58.635
+Each of the two remaining resistors
+contributes a positive drop
+
+00:01:58.687 --> 00:02:00.385
+of two times I₂.
+
+00:02:00.825 --> 00:02:03.025
+Set the signed sum equal to zero.
+
+00:02:03.425 --> 00:02:07.144
+Two meshes, two unknowns,
+two independent equations.
+
+00:02:07.894 --> 00:02:12.722
+Solving gives 3 milliamps on the left
+and one and a half milliamps on the right.
+
+00:02:12.774 --> 00:02:13.874
+Subtract them.
+
+00:02:14.007 --> 00:02:18.302
+A meter on the shared branch would
+read one and a half milliamps downward.
+
+00:02:18.354 --> 00:02:20.620
+Check that against the node voltages.
+
+00:02:20.672 --> 00:02:24.422
+Six volts across four kilohms
+gives the very same current.
+
+00:02:24.847 --> 00:02:27.034
+Try reversing just the meter leads.
+
+00:02:27.360 --> 00:02:29.048
+Which reading changes sign?

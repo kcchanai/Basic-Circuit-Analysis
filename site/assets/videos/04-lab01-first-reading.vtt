@@ -1,0 +1,89 @@
+WEBVTT
+
+00:00:00.454 --> 00:00:01.554
+Aloha.
+
+00:00:01.683 --> 00:00:04.698
+Let's get your first
+voltage reading in LTspice.
+
+00:00:05.456 --> 00:00:09.166
+Open the Week 1 starter
+and find the wire labeled P.
+
+00:00:10.283 --> 00:00:13.720
+Run your finger down the resistor
+to the ground symbol.
+
+00:00:14.305 --> 00:00:16.960
+You've just found both
+ends of the measurement.
+
+00:00:18.354 --> 00:00:21.220
+The little .op instruction
+asks the simulator
+
+00:00:21.272 --> 00:00:24.084
+to find the circuit's
+steady operating point.
+
+00:00:24.877 --> 00:00:27.702
+Before you click Run,
+picture a voltmeter.
+
+00:00:28.675 --> 00:00:30.405
+The red probe is at P.
+
+00:00:31.061 --> 00:00:32.875
+The black probe is at ground.
+
+00:00:33.511 --> 00:00:36.578
+The battery puts P
+five volts above ground.
+
+00:00:37.275 --> 00:00:44.780
+What number will you see,
+and what sign will it have?
+
+00:00:44.880 --> 00:00:47.496
+Click Run, and look for V(p).
+
+00:00:48.484 --> 00:00:52.694
+You should see positive 5 volts.
+The meter takes the voltage
+
+00:00:52.746 --> 00:00:56.621
+at the red probe and subtracts
+the voltage at the black probe.
+
+00:00:57.096 --> 00:00:58.942
+That's five minus zero.
+
+00:01:00.559 --> 00:01:04.122
+Now open the meter in your lab
+guide and swap the probes.
+
+00:01:04.958 --> 00:01:10.058
+Zero minus five gives negative 5 volts.
+The battery stayed put.
+
+00:01:10.232 --> 00:01:11.732
+The resistor stayed put.
+
+00:01:11.925 --> 00:01:14.550
+Only the order
+of the measurement changed.
+
+00:01:15.895 --> 00:01:19.699
+For your report, make sure someone
+can read the node name, the value,
+
+00:01:19.751 --> 00:01:21.814
+and its units in your screenshot.
+
+00:01:22.823 --> 00:01:25.438
+Now try the 3 volt circuit in Part B.
+
+00:01:26.409 --> 00:01:29.409
+Decide what you expect
+to see before you run it.

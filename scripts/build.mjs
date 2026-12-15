@@ -9,6 +9,7 @@ import GithubSlugger from "github-slugger";
 import { zipSync } from "fflate";
 import { build as bundle } from "esbuild";
 import { directory, esc, home, reader, relative, studyGuide } from "../site/layout.mjs";
+import { videos } from "../site/videos.mjs";
 import { checks, practiceBlock } from "../site/practice.mjs";
 import { pdfArchive, quickTopics, starterArchive, studyRoute, unitOf } from "../site/course.mjs";
 
@@ -395,6 +396,15 @@ const finalLab = relative(formerReview, labs.find((item) => item.number === 16).
 put(formerReview, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Week 16 · Aladdin</title><meta http-equiv="refresh" content="0;url=${esc(finalLab)}"><p><a href="${esc(finalLab)}">Open the Week 16 Aladdin lab</a></p></html>`);
 
 if (plotFiles.size !== Object.keys(plots).length) throw new Error("Unlinked plot in manifest.");
+for (const { slug, id } of videos) {
+  for (const ext of ["mp4", "jpg", "vtt"]) {
+    const name = slug + "." + ext;
+    copy(path.join(root, "site/assets/videos", name), "media/videos/" + name);
+  }
+  const count = [...pages.values()].filter(p => files.get(p.route).includes('id="video-' + id + '"')).length;
+  if (count !== 1) throw new Error("Expected one player for " + slug);
+}
+copy(path.join(root, "site/video.js"), "assets/video.js");
 copy(path.join(root, "site/course.css"), "assets/course.css");
 copy(path.join(root, "site/figures.js"), "assets/figures.js");
 copy(path.join(root, "site/practice.js"), "assets/practice.js");
@@ -462,7 +472,7 @@ function destination(rel) {
   return absolute;
 }
 for (const [route, data] of files) {
-  if (/\.(html|svg|js|css)$/i.test(route) && /\u2014|&(?:mdash|#8212|#x2014);/i.test(data.toString("utf8")))
+  if (/\.(html|svg|js|css|vtt)$/i.test(route) && /\u2014|&(?:mdash|#8212|#x2014);/i.test(data.toString("utf8")))
     throw new Error("Unexpected em dash in " + route);
   const file = destination(route);
   fs.mkdirSync(path.dirname(file), { recursive: true });

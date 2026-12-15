@@ -1,0 +1,178 @@
+WEBVTT
+
+00:00:00.380 --> 00:00:03.377
+Suppose your sensor
+is connected at node B.
+
+00:00:03.932 --> 00:00:06.870
+You need the voltage there.
+Where do you start?
+
+00:00:07.607 --> 00:00:11.965
+Step one in the node-voltage method
+is to choose a reference node.
+
+00:00:12.645 --> 00:00:14.958
+Look along the bottom of the diagram.
+
+00:00:15.412 --> 00:00:18.469
+Follow that wire
+from the negative terminal of the source,
+
+00:00:18.521 --> 00:00:21.896
+past the middle resistor,
+to the bottom of the sensor.
+
+00:00:22.785 --> 00:00:25.472
+There's no component
+interrupting the wire.
+
+00:00:25.652 --> 00:00:28.534
+Every point along it
+belongs to the same node.
+
+00:00:29.122 --> 00:00:33.799
+Label it zero.
+Now trace the 12 volt source upward.
+
+00:00:34.521 --> 00:00:37.005
+Its positive terminal is at node S.
+
+00:00:37.526 --> 00:00:41.025
+That puts S at 12 volts
+relative to our reference.
+
+00:00:41.553 --> 00:00:43.513
+One voltage is already known.
+
+00:00:44.836 --> 00:00:47.771
+Next,
+label the remaining essential nodes.
+
+00:00:48.407 --> 00:00:50.524
+At A, three branches meet.
+
+00:00:50.947 --> 00:00:52.782
+At B, only two meet.
+
+00:00:53.236 --> 00:00:57.361
+We're keeping B in our equations
+because it's the reading we want.
+
+00:00:57.414 --> 00:01:01.965
+Count the unknowns.
+The voltage at A, and the voltage at B.
+
+00:01:02.511 --> 00:01:05.424
+That means we need
+two independent equations.
+
+00:01:06.039 --> 00:01:08.476
+Let's draw one arrow for each resistor.
+
+00:01:08.971 --> 00:01:11.256
+Point the first from S to A.
+
+00:01:11.788 --> 00:01:14.586
+Point the middle one down from A to zero.
+
+00:01:15.247 --> 00:01:17.522
+Point the third from A to B.
+
+00:01:18.043 --> 00:01:21.501
+Finally, point the sensor
+current from B to zero.
+
+00:01:22.332 --> 00:01:24.952
+Focus on the arrow between A and B.
+
+00:01:25.569 --> 00:01:28.382
+We count current entering
+a node as positive.
+
+00:01:28.817 --> 00:01:37.918
+What sign will that one arrow have at A?
+What about at B?
+
+00:01:38.018 --> 00:01:41.154
+It leaves A,
+so it gets a minus sign there.
+
+00:01:41.786 --> 00:01:44.762
+It enters B,
+so it gets a plus sign there.
+
+00:01:45.405 --> 00:01:47.753
+Same current, two different nodes.
+
+00:01:48.280 --> 00:01:50.513
+Now use Kirchhoff's current law.
+
+00:01:51.178 --> 00:01:55.616
+We'll work in volts and kilohms,
+so our currents come out in milliamps.
+
+00:01:56.060 --> 00:01:58.793
+For each arrow,
+take the voltage at its tail,
+
+00:01:58.845 --> 00:02:02.782
+subtract the voltage at its head,
+and divide by the resistance.
+
+00:02:03.347 --> 00:02:05.926
+At A, start with the incoming current.
+
+00:02:06.363 --> 00:02:10.302
+That's 12 minus the voltage
+at A, all divided by two.
+
+00:02:11.062 --> 00:02:13.722
+Subtract
+the current down the middle resistor.
+
+00:02:13.774 --> 00:02:16.310
+That's the voltage at A divided by four.
+
+00:02:16.907 --> 00:02:19.220
+Then subtract the current going to B.
+
+00:02:19.661 --> 00:02:23.911
+That's the difference between the
+two node voltages, divided by two.
+
+00:02:24.140 --> 00:02:26.341
+Set the whole sum equal to zero.
+
+00:02:27.616 --> 00:02:31.105
+At B, copy that last branch
+current with a plus sign.
+
+00:02:31.666 --> 00:02:35.604
+Subtract the voltage at B divided
+by two for the sensor branch.
+
+00:02:35.896 --> 00:02:38.098
+Set that sum equal to zero too.
+
+00:02:38.713 --> 00:02:41.838
+Solve the pair and check
+the heights in the model.
+
+00:02:42.208 --> 00:02:43.928
+A is at 6 volts.
+
+00:02:44.172 --> 00:02:45.924
+B is at 3 volts.
+
+00:02:46.325 --> 00:02:50.558
+At B, one and a half milliamps
+enter, and one and a half leave.
+
+00:02:51.146 --> 00:02:55.018
+The signed sum is zero.
+Now check A yourself.
+
+00:02:55.598 --> 00:02:59.580
+Can you account for all three
+milliamps that come in from the source?

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "nodes",
+    "slug": "01-ch04-node-voltage",
+    "title": "From a diagram to two node equations",
+    "seconds": 180,
+    "replay": 85.47,
+    "pause": 93.018,
+    "parts": [
+      0.38,
+      44.836,
+      98.018,
+      147.616
+    ]
+  },
+  {
+    "id": "meshes",
+    "slug": "02-ch04-mesh-current",
+    "title": "Why the shared resistor changes sign",
+    "seconds": 150,
+    "replay": 89.2,
+    "pause": 96.803,
+    "parts": [
+      0.38,
+      47.011,
+      101.803,
+      127.894
+    ]
+  },
+  {
+    "id": "thevenin",
+    "slug": "03-ch04-thevenin",
+    "title": "Source transformations and the Thévenin equivalent",
+    "seconds": 210,
+    "replay": 102.46,
+    "pause": 109.714,
+    "parts": [
+      0.38,
+      49.769,
+      114.714,
+      158.502
+    ]
+  },
+  {
+    "id": "first-reading",
+    "slug": "04-lab01-first-reading",
+    "title": "Your first LTspice reading",
+    "seconds": 90,
+    "replay": 33.41,
+    "pause": 39.88,
+    "parts": [
+      0.454,
+      18.354,
+      44.88,
+      60.559,
+      75.895
+    ]
+  },
+  {
+    "id": "rc-cursors",
+    "slug": "05-lab10-rc-cursors",
+    "title": "Two cursors and a new clock",
+    "seconds": 120,
+    "replay": 35.8,
+    "pause": 43.463,
+    "parts": [
+      0.38,
+      48.463,
+      88.411
+    ]
+  },
+  {
+    "id": "op-amp",
+    "slug": "06-lab08-op-amp-limits",
+    "title": "When the gain formula fails",
+    "seconds": 120,
+    "replay": 44.61,
+    "pause": 54.29,
+    "parts": [
+      0.38,
+      59.29,
+      99.267
+    ]
+  },
+  {
+    "id": "aladdin",
+    "slug": "07-lab16-aladdin",
+    "title": "A design decision for a client",
+    "seconds": 90,
+    "replay": 26.64,
+    "pause": 34.932,
+    "parts": [
+      0.45,
+      39.932,
+      72.246
+    ]
+  }
+]

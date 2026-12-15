@@ -1,5 +1,6 @@
 import path from "node:path";
 import { labModes } from "./lab-scenes.mjs";
+import { attachVideos, videoDirectory } from "./videos.mjs";
 import {
   units,
   chapterDescriptions,
@@ -66,7 +67,7 @@ ${script ? `<script src="${relative(route, script)}" defer></script>
 ${lab ? `<link rel="stylesheet" href="${relative(route, "assets/lab-tools.css")}">` : `<script src="${relative(route, "assets/walkthroughs.js")}" defer></script>`}
 ${includeModels ? `<script src="${relative(route, "assets/models.js")}" defer></script>` : ""}
 ${script ? `<link rel="stylesheet" href="${relative(route, "assets/inquiry.css")}"><script src="${relative(route, "assets/inquiry.js")}" defer></script>` : ""}` : ""}
-<script src="${relative(route, "assets/figures.js")}" defer></script>
+<script src="${relative(route, "assets/figures.js")}" defer></script>${content.includes('class="video-lesson"') ? `\n<script src="${relative(route, "assets/video.js")}" defer></script>` : ""}
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap mast-inner"><a class="brand" href="${relative(route, "index.html")}"><span class="brand-mark" aria-hidden="true">Ω</span><span>Circuit Analysis</span></a>
 <nav class="primary-nav" aria-label="Main navigation">${navItems.map(([to, label]) => navLink(route, to, label, current(to))).join("")}</nav></div></header>
@@ -141,7 +142,7 @@ export function home(chapters, labs) {
     <p>${navLink(route, report, "Writing your lab report")}<span>See an example and check what belongs in your PDF.</span></p>
   </aside>
 </div>
-<section class="wrap quick"><div class="section-top"><h2>Explore the models</h2><a href="${relative(route, chapter(8).route)}#self-check">Try the damping self-check →</a></div>
+<section class="wrap quick"><div class="section-top"><h2>Explore the models</h2><div class="practice-links"><a href="${relative(route, chapter(8).route)}#self-check">Try the damping self-check →</a><a href="${relative(route, studyRoute)}#videos">Watch seven videos →</a></div></div>
   <div class="model-index">${[
     ["Reverse the probes","signs"], ["Walk a voltage loop","loop"], ["Load a divider","divider"], ["Walk both meshes","meshes"],
     ["Turn over an op amp","pinout"], ["Look inside a coil","coil"], ["Reverse the current","reversal"], ["Trace stored energy","energy"]
@@ -209,7 +210,7 @@ export function studyGuide(chapters, labs) {
       <p class="eyebrow">ECE 211 · Study guide</p>
       <h1>How to study a circuit</h1>
       <p class="lede">Try one small change at a time. If you are new to circuits, a prediction as simple as “the voltage will fall” is a good place to start.</p>
-      <div class="directory-tools"><a class="button primary" href="#practice-by-chapter">Practice by chapter</a>${navLink(route, labIndex, "Find this week’s lab")}</div>
+      <div class="directory-tools"><a class="button primary" href="#practice-by-chapter">Practice by chapter</a><a href="#videos">Video walkthroughs</a>${navLink(route, labIndex, "Find this week’s lab")}</div>
       <div class="first-reading">
         <div><p class="eyebrow">Your first measurement</p>
           <h2>What if you swap the leads?</h2>
@@ -224,6 +225,7 @@ export function studyGuide(chapters, labs) {
         </div>
         <a class="guide-figure" href="${diagram}" title="Open full-size diagram"><img src="${diagram}" alt="A 5 V source and 1 kΩ resistor connect between P and ground. The meter’s positive lead touches P and its reference lead touches ground."></a>
       </div>
+      ${videoDirectory(chapters, labs, route, relative, esc)}
       <section class="guide-block" id="practice-by-chapter"><h2>Practice by chapter</h2>
         <p>Select any textbook diagram to enlarge it. On graphs with <strong>Play trace</strong>, predict where the marker will go next. Watch once, then explain the change in your own words.</p>
         <p>Use the same three steps in the chapter figures and weekly labs. Pick a prediction or say it aloud. Choose <strong>Observe</strong> to set the controls for that experiment. Read the value, sign and units, then explain the change in your own words before opening the comparison. These exercises are ungraded. The notes disappear when you reload the page.</p>
@@ -331,6 +333,9 @@ export function reader(item, body, chapters, labs) {
     tools.push('<a href="#lab-visual">Interactive figure</a>');
     tools.push(`<a href="#${item.bundle ? "pdf-lab-report" : "submit-your-workbook"}">What to submit</a>`);
   }
+  const lessons = attachVideos(item, body, chapters, labs, relative, esc);
+  body = lessons.body;
+  if (lessons.local.length === 1) tools.push(`<a href="#video-${lessons.local[0].id}">Watch video · ${lessons.local[0].runtime}</a>`);
   tools.push(fileLink(route, "downloads/" + item.key, "Download Markdown"));
   return page(
     route,
@@ -339,7 +344,7 @@ export function reader(item, body, chapters, labs) {
     `<div class="wrap read-head"><div class="crumb">${navLink(route, book ? chapterIndex : labIndex, book ? "Textbook" : "Weekly labs")}<span aria-hidden="true">/</span><span>${book || weekly ? prefix(item) : section}</span></div>
   <h1 id="${esc(item.headings[0].id)}">${esc(item.title)}</h1>
   <div class="read-meta">${book || weekly ? `<span>${esc(unitOf(item).title)}</span>` : ""}${book ? `<span>Related weeks · ${related.map((l) => l.number).join(", ")}</span>` : ""}${weekly && isShortLab(item.number) ? "<span>One-page report</span>" : ""}</div>
-  <nav class="reader-tools" aria-label="Page resources">${tools.join("")}</nav></div>
+  <nav class="reader-tools" aria-label="Page resources">${tools.join("")}</nav></div>${lessons.local.length > 1 ? `\n  <nav class="wrap chapter-videos" id="chapter-videos" aria-label="Chapter video walkthroughs"><strong>Videos</strong>${lessons.local.map(v => `<a href="#video-${v.id}">${esc(v.short)} · ${v.runtime}</a>`).join("")}</nav>` : ""}
   <div class="wrap reader-layout"><aside class="reader-rail">
   <div class="desktop-contents"><p class="rail-title">On this page</p><nav aria-label="On this page">${tocLinks}</nav></div>
   <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page">${tocLinks}</nav></details>

@@ -1,0 +1,119 @@
+WEBVTT
+
+00:00:00.380 --> 00:00:03.255
+Look at the two traces
+in the Week 10 starter.
+
+00:00:04.072 --> 00:00:06.850
+The upper trace shows capacitor voltage.
+
+00:00:07.266 --> 00:00:11.828
+The lower trace shows current entering
+the capacitor's positive terminal.
+
+00:00:12.144 --> 00:00:17.082
+Line them up so that a single vertical
+line picks out the same instant on both.
+
+00:00:17.727 --> 00:00:20.796
+The capacitor starts at 0.6 volts.
+
+00:00:21.308 --> 00:00:25.257
+The drive changes one millisecond
+after the simulation begins.
+
+00:00:25.766 --> 00:00:28.068
+Put your first cursor at that edge.
+
+00:00:28.815 --> 00:00:31.873
+Move your second cursor
+to 31 milliseconds.
+
+00:00:32.651 --> 00:00:35.588
+Before you read the voltage,
+make a prediction.
+
+00:00:35.901 --> 00:00:39.881
+Has the capacitor been charging
+for 30 milliseconds, or 31?
+
+00:00:40.909 --> 00:00:48.363
+And which trace can jump
+when the drive changes?
+
+00:00:48.463 --> 00:00:51.376
+Subtract the first cursor
+time from the second.
+
+00:00:51.844 --> 00:00:55.141
+Thirty-one
+minus one gives 30 milliseconds.
+
+00:00:55.615 --> 00:00:58.240
+That's one time constant
+for this circuit.
+
+00:00:58.630 --> 00:01:00.880
+Here's the part that's easy to miss.
+
+00:01:00.982 --> 00:01:03.767
+In one time constant,
+the voltage closes about
+
+00:01:03.819 --> 00:01:08.132
+63 percent of the gap between where
+it started and where it's headed.
+
+00:01:08.877 --> 00:01:10.662
+The target is 3 volts.
+
+00:01:11.081 --> 00:01:13.145
+We started at 0.6.
+
+00:01:13.623 --> 00:01:16.267
+That leaves a gap of 2.4 volts.
+
+00:01:16.804 --> 00:01:20.679
+Sixty-three percent of that gap
+is about one and a half volts.
+
+00:01:21.113 --> 00:01:23.176
+Add that to the starting voltage.
+
+00:01:23.638 --> 00:01:26.934
+Your cursor should read about 2.12 volts.
+
+00:01:28.411 --> 00:01:30.341
+Now zoom in on the first edge.
+
+00:01:31.077 --> 00:01:33.140
+The current changes very quickly.
+
+00:01:33.550 --> 00:01:36.300
+That changes the slope
+of the voltage trace.
+
+00:01:36.624 --> 00:01:38.999
+The voltage itself stays continuous.
+
+00:01:39.470 --> 00:01:43.158
+A finite current needs time
+to move charge onto the plates.
+
+00:01:43.755 --> 00:01:47.020
+At 241 milliseconds, the drive falls.
+
+00:01:47.456 --> 00:01:49.024
+Start a new clock there.
+
+00:01:49.716 --> 00:01:54.341
+Use the voltage the capacitor has actually
+reached as your starting value.
+
+00:01:54.487 --> 00:01:56.951
+Where will you put
+your second cursor this time,
+
+00:01:57.003 --> 00:01:59.473
+and what sign do you
+expect for the current?

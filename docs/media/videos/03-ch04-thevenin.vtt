@@ -1,0 +1,200 @@
+WEBVTT
+
+00:00:00.380 --> 00:00:02.442
+Imagine you're choosing a sensor.
+
+00:00:02.837 --> 00:00:04.891
+Each time you try a different sensor,
+
+00:00:04.943 --> 00:00:07.630
+you'd like to know
+the voltage it will get.
+
+00:00:07.839 --> 00:00:11.526
+Would you solve the entire
+circuit from scratch every time?
+
+00:00:12.262 --> 00:00:14.637
+Here's a way to do the hard part once.
+
+00:00:15.104 --> 00:00:18.166
+Find the two terminals
+where the sensor connects.
+
+00:00:18.239 --> 00:00:20.485
+They're labeled P and zero.
+
+00:00:20.958 --> 00:00:23.738
+Together, those terminals form a port.
+
+00:00:24.205 --> 00:00:27.182
+Our goal is to replace
+everything supplying that port
+
+00:00:27.234 --> 00:00:30.434
+with one voltage source
+and one series resistor.
+
+00:00:31.162 --> 00:00:34.707
+That's the Thévenin equivalent.
+Let's see why it works.
+
+00:00:35.358 --> 00:00:40.035
+The original circuit has a 9 volt
+source in series with 3 kilohms.
+
+00:00:40.640 --> 00:00:44.552
+A permanent 6 kilohm
+resistor runs from P to zero.
+
+00:00:45.112 --> 00:00:48.489
+The 2 kilohm resistor beside
+it represents the sensor.
+
+00:00:49.769 --> 00:00:51.956
+Start with a source transformation.
+
+00:00:52.460 --> 00:00:56.710
+Look at the connection between the source
+and the 3 kilohm resistor.
+
+00:00:56.955 --> 00:00:58.830
+There's no third branch there.
+
+00:00:59.024 --> 00:01:02.086
+The same current must pass
+through both elements.
+
+00:01:02.553 --> 00:01:05.186
+Divide 9 volts by 3 kilohms.
+
+00:01:05.762 --> 00:01:07.704
+That gives 3 milliamps.
+
+00:01:08.078 --> 00:01:13.573
+Draw a current source pointing up toward
+P, and put 3 kilohms in parallel with it.
+
+00:01:14.458 --> 00:01:18.525
+Keep the permanent resistor
+and the sensor connected where they were.
+
+00:01:18.577 --> 00:01:22.217
+Now trace the ends of the 3
+and 6 kilohm resistors.
+
+00:01:22.932 --> 00:01:26.100
+Both reach P at the top
+and zero at the bottom.
+
+00:01:26.748 --> 00:01:31.161
+Their parallel resistance is 2 kilohms.
+Transform back.
+
+00:01:31.452 --> 00:01:37.136
+Three milliamps times 2 kilohms gives
+6 volts, in series with 2 kilohms.
+
+00:01:37.804 --> 00:01:40.242
+Let's test that answer a different way.
+
+00:01:40.311 --> 00:01:42.311
+Go back to the original circuit.
+
+00:01:42.563 --> 00:01:46.626
+To measure the open-circuit voltage,
+which resistor do we remove?
+
+00:01:47.389 --> 00:01:54.614
+And should the 9 volt supply still be on?
+
+00:01:54.714 --> 00:01:58.659
+Remove only the sensor.
+Leave the supply on.
+
+00:01:59.179 --> 00:02:03.133
+Current can still flow
+through the 3 and 6 kilohm resistors.
+
+00:02:03.603 --> 00:02:05.524
+They form a voltage divider.
+
+00:02:05.861 --> 00:02:09.298
+Six of the nine volts appear
+across the lower resistor.
+
+00:02:09.756 --> 00:02:13.972
+That's our open-circuit voltage,
+and it's the Thévenin voltage.
+
+00:02:14.542 --> 00:02:18.242
+Now, in the simulation,
+connect a zero volt sensing source
+
+00:02:18.294 --> 00:02:21.892
+across the empty port,
+with its positive terminal at P.
+
+00:02:22.890 --> 00:02:26.828
+It acts as a short and lets us
+read the current from P to zero.
+
+00:02:27.416 --> 00:02:31.087
+Both ends of the permanent
+resistor are now at zero volts.
+
+00:02:31.536 --> 00:02:33.286
+No current flows through it.
+
+00:02:33.510 --> 00:02:37.448
+All 3 milliamps from the upper
+resistor flow through the short.
+
+00:02:38.502 --> 00:02:42.314
+Divide the open-circuit voltage
+by the short-circuit current.
+
+00:02:42.736 --> 00:02:46.858
+Six volts divided by
+3 milliamps gives 2 kilohms.
+
+00:02:47.381 --> 00:02:50.481
+Here's a check.
+Remove the simulated short.
+
+00:02:51.037 --> 00:02:53.911
+This circuit has only
+independent sources.
+
+00:02:54.316 --> 00:02:57.945
+To find the resistance,
+set the 9 volt source to zero.
+
+00:02:58.415 --> 00:03:01.698
+An ideal zero volt source
+behaves like a wire.
+
+00:03:02.064 --> 00:03:07.852
+Looking in from P, you can now see the 3
+and 6 kilohm resistors in parallel again.
+
+00:03:08.612 --> 00:03:13.228
+Finally, turn the supply back on.
+Reconnect the sensor.
+
+00:03:13.822 --> 00:03:17.983
+The equivalent has two equal
+resistances sharing 6 volts,
+
+00:03:18.035 --> 00:03:20.092
+so the sensor gets 3 volts.
+
+00:03:20.811 --> 00:03:23.748
+Switch between the original
+and the equivalent.
+
+00:03:24.214 --> 00:03:26.776
+The voltage at the sensor stays the same.
+
+00:03:27.188 --> 00:03:29.003
+That's the test that matters.

@@ -1,0 +1,117 @@
+WEBVTT
+
+00:00:00.380 --> 00:00:03.692
+How can you tell when the gain
+formula stops working?
+
+00:00:04.234 --> 00:00:07.663
+In the Week 8 model,
+follow the inverting amplifier.
+
+00:00:08.037 --> 00:00:10.380
+Its output is labeled OI.
+
+00:00:10.812 --> 00:00:13.482
+Its inverting input is labeled NI.
+
+00:00:13.998 --> 00:00:17.795
+Start
+with a positive input of 0.36 volts.
+
+00:00:18.188 --> 00:00:20.284
+The gain is negative four.
+
+00:00:20.603 --> 00:00:24.420
+That predicts
+negative 1.44 volts at the output.
+
+00:00:24.982 --> 00:00:26.170
+Look at the marker.
+
+00:00:26.530 --> 00:00:30.909
+It's between the supply limits,
+and the output agrees with the prediction.
+
+00:00:30.961 --> 00:00:33.262
+Now slowly increase the input.
+
+00:00:33.883 --> 00:00:35.611
+Watch the output move down.
+
+00:00:36.324 --> 00:00:41.232
+At one and a quarter volts in, we've used
+up all the room on the negative side.
+
+00:00:41.284 --> 00:00:44.251
+Take the input to positive 1.8 volts.
+
+00:00:44.708 --> 00:00:48.741
+Multiplying by negative four
+gives negative 7.2 volts.
+
+00:00:48.922 --> 00:00:52.094
+The supplies are
+positive five and negative five.
+
+00:00:52.591 --> 00:00:59.190
+What output do you expect to measure?
+
+00:00:59.290 --> 00:01:02.178
+The output stops at negative five volts.
+
+00:01:02.295 --> 00:01:05.295
+The white ring shows what
+the formula asked for.
+
+00:01:05.554 --> 00:01:08.366
+The marker shows what
+this model can deliver.
+
+00:01:08.465 --> 00:01:11.094
+That flat part
+of the graph is saturation.
+
+00:01:11.642 --> 00:01:14.228
+There's another clue.
+In the linear region,
+
+00:01:14.280 --> 00:01:18.240
+negative feedback held
+the inverting input close to zero volts.
+
+00:01:18.714 --> 00:01:20.026
+Can it still do that?
+
+00:01:20.544 --> 00:01:23.482
+Try the current balance
+at the inverting input.
+
+00:01:23.695 --> 00:01:29.408
+If that node were at zero, the 12 kilohm
+resistor would bring in 150 microamps.
+
+00:01:29.698 --> 00:01:35.452
+The 48 kilohm feedback resistor could
+carry away only about 104 microamps.
+
+00:01:35.676 --> 00:01:38.172
+The signed sum wouldn't be zero.
+
+00:01:39.267 --> 00:01:43.580
+Use the measured output of negative
+five volts in your node equation.
+
+00:01:43.735 --> 00:01:48.638
+Solve it and you'll find positive
+0.44 volts at the inverting input.
+
+00:01:49.374 --> 00:01:51.726
+Check that against NI on the graph.
+
+00:01:52.361 --> 00:01:55.332
+The next time you calculate
+a gain, check the supply limits
+
+00:01:55.384 --> 00:01:59.196
+before you assume the two input
+pins are at the same voltage.
