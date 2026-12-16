@@ -142,7 +142,7 @@ export function home(chapters, labs) {
     <p>${navLink(route, report, "Writing your lab report")}<span>See an example and check what belongs in your PDF.</span></p>
   </aside>
 </div>
-<section class="wrap quick"><div class="section-top"><h2>Explore the models</h2><div class="practice-links"><a href="${relative(route, chapter(8).route)}#self-check">Try the damping self-check →</a><a href="${relative(route, studyRoute)}#videos">Watch seven videos →</a></div></div>
+<section class="wrap quick"><div class="section-top"><h2>Explore the models</h2><div class="practice-links"><a href="${relative(route, chapter(8).route)}#self-check">Try the damping self-check →</a><a href="${relative(route, studyRoute)}#videos">Explore all nine videos →</a></div></div>
   <div class="model-index">${[
     ["Reverse the probes","signs"], ["Walk a voltage loop","loop"], ["Load a divider","divider"], ["Walk both meshes","meshes"],
     ["Turn over an op amp","pinout"], ["Look inside a coil","coil"], ["Reverse the current","reversal"], ["Trace stored energy","energy"]
@@ -210,7 +210,7 @@ export function studyGuide(chapters, labs) {
       <p class="eyebrow">ECE 211 · Study guide</p>
       <h1>How to study a circuit</h1>
       <p class="lede">Try one small change at a time. If you are new to circuits, a prediction as simple as “the voltage will fall” is a good place to start.</p>
-      <div class="directory-tools"><a class="button primary" href="#practice-by-chapter">Practice by chapter</a><a href="#videos">Video walkthroughs</a>${navLink(route, labIndex, "Find this week’s lab")}</div>
+      <div class="directory-tools"><a class="button primary" href="#practice-by-chapter">Practice by chapter</a><a href="#videos">All videos</a>${navLink(route, labIndex, "Find this week’s lab")}</div>
       <div class="first-reading">
         <div><p class="eyebrow">Your first measurement</p>
           <h2>What if you swap the leads?</h2>
@@ -335,7 +335,7 @@ export function reader(item, body, chapters, labs) {
   }
   const lessons = attachVideos(item, body, chapters, labs, relative, esc);
   body = lessons.body;
-  if (lessons.local.length === 1) tools.push(`<a href="#video-${lessons.local[0].id}">Watch video · ${lessons.local[0].runtime}</a>`);
+  if (lessons.local.length === 1) tools.push(`<a href="#video-${lessons.local[0].id}">${lessons.local[0].shortFilm ? "Circuit Break" : "Watch video"} · ${lessons.local[0].runtime}</a>`);
   tools.push(fileLink(route, "downloads/" + item.key, "Download Markdown"));
   return page(
     route,

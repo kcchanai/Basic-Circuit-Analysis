@@ -1,4 +1,4 @@
-"""Exercise the seven captioned lessons in the built site with Python Playwright and Chrome."""
+"""Exercise the captioned lessons in the built site with Python Playwright and Chrome."""
 import argparse
 import json
 from pathlib import Path
@@ -18,9 +18,9 @@ def run(browser, base, width, shots):
     page.goto(urljoin(base, "index.html"))
     page.locator('a[href="study-guide.html#videos"]').click()
     menu = page.locator("#videos")
-    expect(menu.locator(".video-index-item")).to_have_count(7)
+    expect(menu.locator(".video-index-item")).to_have_count(len(CLIPS))
     urls = menu.locator("a").evaluate_all("els=>els.map(e=>e.href)")
-    assert len(set(urls)) == 7
+    assert len(set(urls)) == len(CLIPS)
     if shots:
         menu.screenshot(path=shots/f"library-{width}.png")
     for clip in CLIPS:
@@ -36,7 +36,7 @@ def run(browser, base, width, shots):
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
         assert panel.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
         assert page.locator(panel.locator(".lesson-try").get_attribute("href")).count()==1
-        if shots and clip["id"] in ("meshes","op-amp"):
+        if shots and clip["id"] in ("meshes","op-amp","sensor-mystery","one-volt-dash"):
             panel.screenshot(path=shots/f"{clip['id']}-{width}.png")
         panel.locator(".lesson-actions a[data-time]").click()
         handle=v.element_handle()

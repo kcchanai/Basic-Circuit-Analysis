@@ -1498,6 +1498,25 @@ body:has(.figure-viewer[open]) {overflow:hidden;}
 .video-index-item time { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-nums; }
 .video-index-icon { background: #d8eeea; color: var(--teal-dark); text-align: center; line-height: 2.45rem; width:2.45rem; border-radius: 50%; padding-left:.14rem; font-size:.95rem; }
 .video-index small { margin-bottom:.28rem; }
+[data-break="anime"] { --short-bg: #fff4de; --short-ink: #89360e; --short-line: #e8943e; }
+[data-break="pixel"] { --short-bg: #f2efff; --short-ink: #503696; --short-line: #8763df; }
+.video-lesson[data-break] header {
+  background: var(--short-bg);
+  border-top: .28rem solid var(--short-line);
+}
+.video-lesson[data-break] .lesson-kicker,
+.video-index-item[data-break] small { color: var(--short-ink); }
+.video-index-item[data-break] .video-index-icon { color: var(--short-ink); background: var(--short-bg); }
+.prose .video-lesson .lesson-follow {
+  margin: 0;
+  padding: 1rem 1.26rem .12rem;
+  font: 450 1rem/1.55 var(--sans);
+}
+.lesson-follow strong { display: block; color: var(--short-ink); }
+.lesson-scene { display: block; margin-top: .35rem; color: #45616d; }
+@media (max-width: 38rem) {
+  .prose .video-lesson .lesson-follow { padding-inline: .85rem; }
+}
 @media(max-width:38rem) {
   .lesson-captions:not([hidden]) { min-height: 5.4em; white-space: normal; }
   .lesson-actions a[download] { margin-inline-start:0; }

@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:02.620 --> 00:00:04.320
+[Malia] Six volts at X.
+
+00:00:04.370 --> 00:00:06.380
+School weather station, ready!
+
+00:00:06.430 --> 00:00:08.470
+Plugging in the sensor…
+
+00:00:08.520 --> 00:00:10.900
+Three volts? Who took the other three?
+
+00:00:11.600 --> 00:00:13.620
+[Niko] Before we arrest the battery,
+
+00:00:13.670 --> 00:00:14.810
+check the supply.
+
+00:00:16.020 --> 00:00:19.180
+[Malia] Still twelve volts. Same ground.
+
+00:00:19.230 --> 00:00:21.170
+Is our brand new sensor broken?
+
+00:00:22.100 --> 00:00:23.430
+[Niko] Let's unplug it.
+
+00:00:23.480 --> 00:00:25.740
+Two equal 6 kΩ resistors
+
+00:00:25.790 --> 00:00:27.890
+split 12 volts in half.
+
+00:00:27.940 --> 00:00:29.220
+There's our six again.
+
+00:00:30.290 --> 00:00:33.550
+[Malia] The sensor input
+acts like a 3 kΩ resistor.
+
+00:00:33.600 --> 00:00:35.320
+Where does that new path go?
+
+00:00:36.430 --> 00:00:37.720
+[Niko] Your turn, detective.
+
+00:00:37.770 --> 00:00:40.480
+Which resistor is
+in parallel with the sensor?
+
+00:00:40.530 --> 00:00:48.120
+The upper one, the lower one, or neither?
+
+00:00:48.320 --> 00:00:49.470
+[Malia] The lower one!
+
+00:00:49.520 --> 00:00:52.110
+Both paths start at X and end at ground.
+
+00:00:53.050 --> 00:00:54.160
+[Niko] Exactly.
+
+00:00:54.210 --> 00:00:57.900
+6 kΩ in parallel with 3 gives 2 kΩ.
+
+00:00:57.950 --> 00:01:00.780
+Now the divider has six
+on top and two below.
+
+00:01:03.150 --> 00:01:06.430
+[Malia] So X gets two
+eighths of 12 volts.
+
+00:01:06.480 --> 00:01:07.620
+That's three volts!
+
+00:01:08.790 --> 00:01:11.960
+[Niko] And the other nine volts
+drop across the upper resistor.
+
+00:01:12.010 --> 00:01:14.080
+The sensor changed the circuit.
+
+00:01:14.130 --> 00:01:15.050
+That's loading.
+
+00:01:16.230 --> 00:01:17.430
+[Malia] Case closed.
+
+00:01:17.480 --> 00:01:19.120
+I owe the battery an apology.
+
+00:01:20.370 --> 00:01:21.440
+[Niko] One more mystery.
+
+00:01:21.490 --> 00:01:23.590
+Try a higher sensor resistance.
+
+00:01:23.640 --> 00:01:29.250
+Does X move closer to six
+volts, or farther away?

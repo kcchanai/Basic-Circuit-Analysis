@@ -94,5 +94,46 @@
       39.932,
       72.246
     ]
+  },
+  {
+    "id": "sensor-mystery",
+    "slug": "08-ch03-disappearing-voltage",
+    "title": "The Case of the Disappearing Voltage",
+    "seconds": 90,
+    "replay": 36.5,
+    "pause": 43.2,
+    "parts": [
+      2.62,
+      11.6,
+      22.1,
+      30.29,
+      36.43,
+      48.32,
+      53.05,
+      63.15,
+      68.79,
+      76.23,
+      80.37
+    ]
+  },
+  {
+    "id": "one-volt-dash",
+    "slug": "09-ch08-one-volt-dash",
+    "title": "The Three Faces of Damping",
+    "seconds": 80,
+    "replay": 27.9,
+    "pause": 33,
+    "parts": [
+      0.66,
+      9.49,
+      14.92,
+      28.17,
+      38.11,
+      45.23,
+      52.0,
+      58.4,
+      64.41,
+      71.73
+    ]
   }
 ]

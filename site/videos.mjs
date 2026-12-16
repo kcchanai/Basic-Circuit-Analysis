@@ -3,6 +3,20 @@ import fs from "node:fs";
 // Each lesson has one full player. Other sections link to that same player.
 const source = (file) => new URL("./assets/videos/" + file, import.meta.url);
 const placement = {
+  "sensor-mystery": [
+    "chapter",
+    3,
+    "predict-how-a-load-changes-a-divider",
+    "walk-divider",
+    "The weather station reads 6 V until Malia connects a sensor. Help her and Niko trace the new path from X to ground.",
+  ],
+  "one-volt-dash": [
+    "chapter",
+    8,
+    "what-changes-when-only-the-series-resistance-changes",
+    "self-check",
+    "Each racer’s position shows capacitor voltage. Pick the first to reach 0.90 V without ever going above 1.00 V.",
+  ],
   nodes: [
     "chapter",
     4,
@@ -53,6 +67,36 @@ const placement = {
     "Use this example to plan a fair comparison. Report the annual readings from your own Aladdin runs.",
   ],
 };
+// Original shorts use a cast, a visual transcript and an optional follow-up.
+const shorts = {
+  "sensor-mystery": {
+    style: "anime",
+    format: "Anime",
+    credit: "ElevenLabs AI voices include Jessica as Malia and Will as Niko.",
+    action: "Try the divider",
+    followUp: "Predict what happens to X if the sensor resistance increases from 3 kΩ to 12 kΩ. Test both settings. Which two branches still share both endpoints?",
+    visuals: {
+      0: "A meter reads between X and ground. Its display changes from 6.00 V to 3.00 V when the sensor connects.",
+      2: "A 12 V source feeds two 6 kΩ resistors in series. X is their midpoint. The bottom of the lower resistor is grounded.",
+      6: "The two paths below X are replaced by a single 2 kΩ resistor. The upper 6 kΩ resistor stays in place.",
+      8: "Walking up through the source and down through the resistors gives −12 V + 9 V + 3 V = 0.",
+    },
+  },
+  "one-volt-dash": {
+    style: "pixel",
+    format: "Pixel art",
+    credit: "ElevenLabs AI voices include Chris as the announcer, Harry as Zip, Sarah as Glide and Callum as Tank.",
+    action: "Try the damping self-check",
+    followUp: "Now allow overshoot. Which racer gets to 0.90 V first? In the self-check, choose that racer’s series resistance and predict the damping class. Use the trace to explain your pick.",
+    visuals: {
+      0: "Each series circuit has a 0.25 H inductor and a 100 µF capacitor. The input steps from 0 V to 1 V. Initial current and capacitor voltage are zero.",
+      1: "The three lanes share a voltage scale. The checkered line marks 0.90 V and the overshoot boundary is 1.00 V.",
+      5: "Zip reaches 0.90 V at 8.34 ms. The 20 Ω trace rises above 1 V and oscillates around it.",
+      6: "The 100 Ω trace reaches 0.90 V at 19.45 ms and approaches 1 V from below.",
+      7: "The 250 Ω trace reaches 0.90 V at 56.23 ms and also approaches 1 V from below.",
+    },
+  },
+};
 const shortTitles = {
   nodes: "Node voltage",
   meshes: "Mesh current",
@@ -64,6 +108,8 @@ const related = {
   "chapter-5": ["worked-example--when-the-virtual-ground-moves", "op-amp"],
   "chapter-6": ["capacitor-voltage-cannot-jump-instantaneously", "rc-cursors"],
   "chapter-7": ["measure-the-time-constant-on-the-voltage-trace", "rc-cursors"],
+  "lab-3": ["read-first", "sensor-mystery"],
+  "lab-15": ["read-first", "one-volt-dash"],
   "lab-4": ["read-first", "nodes"],
   "lab-5": ["read-first", "meshes"],
   "lab-6": ["read-first", "thevenin"],
@@ -105,6 +151,7 @@ export const videos = JSON.parse(fs.readFileSync(source("index.json"), "utf8")).
     throw new Error("Missing transcript passage in " + row.slug);
   return {
     ...row,
+    shortFilm: shorts[row.id],
     kind,
     number,
     label,
@@ -125,30 +172,31 @@ const target = (lesson, chapters, labs, route, relative) => {
 };
 
 export function videoDirectory(chapters, labs, route, relative, esc) {
-  const order = ["first-reading", "nodes", "meshes", "thevenin", "op-amp", "rc-cursors", "aladdin"];
+  const order = ["first-reading", "sensor-mystery", "nodes", "meshes", "thevenin", "op-amp", "rc-cursors", "one-volt-dash", "aladdin"];
   const cards = order.map((id) => {
     const lesson = videos.find((v) => v.id === id);
-    return `<a class="video-index-item" href="${target(lesson, chapters, labs, route, relative)}">
+    return `<a class="video-index-item"${lesson.shortFilm ? ` data-break="${lesson.shortFilm.style}"` : ""} href="${target(lesson, chapters, labs, route, relative)}">
       <span class="video-index-icon" aria-hidden="true">▶</span>
-      <span><small>${lesson.label}</small>${esc(lesson.title)}</span><time datetime="PT${lesson.seconds}S">${lesson.runtime}</time></a>`;
+      <span><small>${lesson.label}${lesson.shortFilm ? " · Circuit Break" : ""}</small>${esc(lesson.title)}</span><time datetime="PT${lesson.seconds}S">${lesson.runtime}</time></a>`;
   });
-  return `<section class="guide-block" id="videos"><h2>Video walkthroughs</h2>
-    <p>Try each prediction during the five-second pause. Replay the question or use the transcript to revisit a step, then try the interactive figure yourself.</p>
+  return `<section class="guide-block" id="videos"><h2>Walkthroughs and Circuit Breaks</h2>
+    <p>Use a walkthrough to follow a calculation or lab step. For a quick challenge, try the optional Circuit Break animations in Chapters 3 and 8. Make a prediction during the five-second pause, then test your reasoning on the page.</p>
     <div class="video-index">${cards.join("")}</div></section>`;
 }
 
 function player(lesson, route, relative, esc) {
   const src = relative(route, "media/videos/" + lesson.slug);
   const key = "video-" + lesson.id;
+  const film = lesson.shortFilm;
   const paragraphs = lesson.sections
     .map(
       ({ start, text }, i) =>
-        `<p><a class="lesson-seek" href="${src}.mp4#t=${start}" data-time="${Math.max(0, start - 0.08).toFixed(2)}" aria-label="Play section ${i + 1} at ${clock(start)}">${clock(start)}</a> ${esc(text)}</p>`,
+        `<p><a class="lesson-seek" href="${src}.mp4#t=${start}" data-time="${Math.max(0, start - 0.08).toFixed(2)}" aria-label="Play section ${i + 1} at ${clock(start)}">${clock(start)}</a> ${esc(text)}${film?.visuals[i] ? ` <em class="lesson-scene">${esc(film.visuals[i])}</em>` : ""}</p>`,
     )
     .join("");
   // A data track works both on GitHub Pages and when a student opens the saved site with file://.
-  return `<section id="${key}" class="video-lesson" aria-labelledby="${key}-title">
-    <header><div class="lesson-kicker">Video walkthrough <span>·</span> ${lesson.runtime}</div>
+  return `<section id="${key}" class="video-lesson"${film ? ` data-break="${film.style}"` : ""} aria-labelledby="${key}-title">
+    <header><div class="lesson-kicker">${film ? `Circuit Break <span>·</span> ${film.format}` : "Video walkthrough"} <span>·</span> ${lesson.runtime}</div>
       <strong id="${key}-title">${esc(lesson.title)}</strong>
       <p>${esc(lesson.prompt)}</p></header>
     <video width="1920" height="1080" controls playsinline preload="none" poster="${src}.jpg"
@@ -156,13 +204,13 @@ function player(lesson, route, relative, esc) {
       <track kind="captions" srclang="en" label="English" default src="data:text/vtt;base64,${lesson.track}">
       <a href="${src}.mp4">Open the MP4</a>
     </video>
-    <div class="lesson-actions">
+    ${film ? `<p class="lesson-follow"><strong>After watching</strong> ${esc(film.followUp)}</p>\n    ` : ""}<div class="lesson-actions">
       <a href="${src}.mp4#t=${lesson.replay}" data-time="${lesson.replay}">Replay prediction</a>
-      <a class="lesson-try" href="#${lesson.figure}"${lesson.kind === "chapter" ? " hidden" : ""}>Try the figure</a>
+      <a class="lesson-try" href="#${lesson.figure}"${lesson.kind === "chapter" ? " hidden" : ""}>${film?.action ?? "Try the figure"}</a>
       <a href="${src}.mp4" download>Download MP4</a>
     </div>
     <details><summary>Transcript and captions</summary>
-      <div class="lesson-text"><p class="lesson-credit">Narrated with the ElevenLabs Mentor AI voice. <a href="${src}.vtt" download>Download captions</a></p>${paragraphs}</div>
+      <div class="lesson-text"><p class="lesson-credit">${film?.credit ?? "Narrated with the ElevenLabs Mentor AI voice."} <a href="${src}.vtt" download>Download captions</a></p>${paragraphs}</div>
     </details>
   </section>`;
 }
@@ -185,7 +233,7 @@ export function attachVideos(item, body, chapters, labs, relative, esc) {
     body = insert(
       body,
       id,
-      `<p class="video-reference"><a href="${href}"><span aria-hidden="true">▶</span> ${esc(clip.title)}</a> · ${clip.runtime}</p>`,
+      `<p class="video-reference"><a href="${href}"><span aria-hidden="true">▶</span> ${clip.shortFilm ? "Optional Circuit Break · " : ""}${esc(clip.title)}</a> · ${clip.runtime}</p>`,
     );
   }
   return { body, local };

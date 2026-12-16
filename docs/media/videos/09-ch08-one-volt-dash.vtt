@@ -1,0 +1,104 @@
+WEBVTT
+
+00:00:00.660 --> 00:00:02.840
+[Announcer] Welcome to the One Volt Dash!
+
+00:00:02.890 --> 00:00:05.120
+Three series RLC circuits.
+
+00:00:05.170 --> 00:00:07.530
+Same inductor. Same capacitor.
+
+00:00:07.580 --> 00:00:08.790
+Zero stored energy.
+
+00:00:09.490 --> 00:00:12.340
+[Announcer] Each racer's
+position shows capacitor voltage.
+
+00:00:12.390 --> 00:00:14.160
+Only the resistance changes.
+
+00:00:14.920 --> 00:00:16.460
+[Zip] Zip, 20 ohms.
+
+00:00:16.510 --> 00:00:18.090
+I was born for this!
+
+00:00:18.670 --> 00:00:20.930
+[Glide] Glide. 100 ohms.
+
+00:00:20.980 --> 00:00:22.200
+Watch my landing.
+
+00:00:22.710 --> 00:00:25.520
+[Tank] Tank. 250 ohms.
+
+00:00:25.570 --> 00:00:27.030
+I packed snacks.
+
+00:00:28.170 --> 00:00:29.780
+[Announcer] Reach 0.9 volts first,
+
+00:00:29.830 --> 00:00:31.820
+without ever going past one volt.
+
+00:00:31.870 --> 00:00:37.920
+Who's your pick?
+
+00:00:38.110 --> 00:00:39.950
+[Announcer] One volt step. Go!
+
+00:00:41.430 --> 00:00:42.770
+[Zip] First across!
+
+00:00:42.820 --> 00:00:44.680
+Wait. Where are the brakes?
+
+00:00:45.230 --> 00:00:47.600
+[Announcer] Zip peaks at 1.53 volts,
+
+00:00:47.650 --> 00:00:49.350
+then rings back and forth.
+
+00:00:49.400 --> 00:00:51.450
+Underdamped. Too much overshoot!
+
+00:00:52.000 --> 00:00:54.980
+[Glide] 0.9 volts
+in about 19 milliseconds.
+
+00:00:55.030 --> 00:00:56.240
+No overshoot.
+
+00:00:56.290 --> 00:00:57.770
+That's critical damping.
+
+00:00:58.400 --> 00:01:01.070
+[Tank] 56 milliseconds for me.
+
+00:01:01.120 --> 00:01:02.340
+Overdamped.
+
+00:01:02.390 --> 00:01:03.690
+Anybody want a snack?
+
+00:01:04.410 --> 00:01:05.790
+[Announcer] Glide wins!
+
+00:01:05.840 --> 00:01:07.870
+Of these three,
+the critically damped circuit
+
+00:01:07.920 --> 00:01:10.300
+gets there fastest without overshooting.
+
+00:01:11.730 --> 00:01:13.210
+[Announcer] Now change the rules.
+
+00:01:13.260 --> 00:01:16.350
+If crossing 0.9 volts
+first is all that matters,
+
+00:01:16.400 --> 00:01:19.250
+who wins?
