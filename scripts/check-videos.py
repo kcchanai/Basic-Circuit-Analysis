@@ -21,6 +21,11 @@ def run(browser, base, width, shots, only=None):
     expect(menu.locator(".video-index-item")).to_have_count(len(CLIPS))
     stories = [c for c in CLIPS if c["id"] not in {"first-reading", "nodes", "meshes", "thevenin", "op-amp", "rc-cursors", "aladdin"}]
     expect(menu.locator(".video-index-item[data-break]")).to_have_count(len(stories))
+    # The two stories in a chapter use distinct visual treatments.
+    for chapter in range(1, 9):
+        cards = menu.locator(f'a.video-index-item[data-break][href*="textbook/{chapter:02d}-"]')
+        expect(cards).to_have_count(2)
+        assert len(set(cards.evaluate_all("cards=>cards.map(c=>c.dataset.break)")))==2
     urls = menu.locator("a").evaluate_all("els=>els.map(e=>e.href)")
     assert len(set(urls)) == len(CLIPS)
     if shots:

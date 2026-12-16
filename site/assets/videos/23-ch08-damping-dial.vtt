@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:02.380 --> 00:00:05.019
+[Mina] Two circuits,
+two resistance dials.
+
+00:00:05.060 --> 00:00:07.259
+I'll turn both up to stop the ringing.
+
+00:00:07.549 --> 00:00:09.828
+[Sol] Both? Check the wiring.
+
+00:00:09.869 --> 00:00:13.188
+On the left, the current
+follows one series path.
+
+00:00:13.229 --> 00:00:16.069
+On the right,
+the branches are in parallel.
+
+00:00:16.359 --> 00:00:19.059
+[Mina] Same inductance
+and capacitance in both.
+
+00:00:19.100 --> 00:00:21.739
+A quarter henry
+and a hundred microfarads.
+
+00:00:21.780 --> 00:00:25.520
+That gives a natural frequency
+of two hundred radians per second.
+
+00:00:25.810 --> 00:00:27.869
+[Sol] Start at critical damping.
+
+00:00:27.910 --> 00:00:32.460
+That's a hundred ohms in series,
+but only twenty five ohms in parallel.
+
+00:00:32.750 --> 00:00:35.089
+[Mina] Now double each resistance.
+
+00:00:35.130 --> 00:00:37.249
+Which circuit will ring after a step?
+
+00:00:37.290 --> 00:00:45.477
+The series one,
+the parallel one, or both?
+
+00:00:45.627 --> 00:00:48.246
+[Sol] In series, resistance is on top.
+
+00:00:48.287 --> 00:00:51.046
+Doubling it doubles
+the damping coefficient to four
+
+00:00:51.087 --> 00:00:53.875
+hundred per second. Overdamped.
+
+00:00:54.165 --> 00:00:57.248
+[Mina] In parallel,
+resistance is in the denominator.
+
+00:00:57.289 --> 00:01:00.008
+Doubling it cuts the damping
+coefficient in half,
+
+00:01:00.049 --> 00:01:02.823
+to a hundred per second. Underdamped!
+
+00:01:03.113 --> 00:01:07.063
+[Sol] Watch two step responses
+starting with no stored energy.
+
+00:01:07.104 --> 00:01:09.784
+Compare each with its own final value.
+
+00:01:10.074 --> 00:01:12.679
+[Mina] The series capacitor
+voltage creeps up.
+
+00:01:12.720 --> 00:01:15.879
+The parallel inductor
+current overshoots and rings.
+
+00:01:15.920 --> 00:01:18.020
+Same turn, opposite effects.
+
+00:01:18.310 --> 00:01:20.689
+[Sol] Reset both dials to critical.
+
+00:01:20.730 --> 00:01:27.400
+Now cut each resistance in half.
+Which circuit will ring this time?

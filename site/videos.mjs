@@ -3,6 +3,13 @@ import fs from "node:fs";
 // Each lesson has one full player. Other sections link to that same player.
 const source = (file) => new URL("./assets/videos/" + file, import.meta.url);
 const placement = {
+  "damping-dial": [
+    "chapter",
+    8,
+    "predict-the-waveform-from-the-roots",
+    "try-damping-dial",
+    "Mina doubles two resistance settings. Both circuits started at critical damping. Will they still respond the same way?"
+  ],
   "memory-machine": [
     "chapter",
     7,
@@ -160,6 +167,28 @@ const placement = {
 };
 // Original shorts use a cast, a visual transcript and an optional follow-up.
 const shorts = {
+  "damping-dial": {
+    "style": "miniature",
+    "action": "Turn both dials down",
+    "followUp": "Reset both circuits to critical damping, then turn each resistance down to half its critical value. Compare the two damping coefficients.",
+    "format": "Stop-motion miniature",
+    "credit": "ElevenLabs AI voices. Laura plays Mina and George plays Sol.",
+    "predictFirst": true,
+    "visuals": {
+      "1": "The series circuit places all three elements on one path. In parallel, each of the three branches spans the same two nodes.",
+      "3": "Each circuit has L = 0.25 H and C = 100 µF. Both start at critical damping with 100 Ω in series and 25 Ω in parallel.",
+      "4": "Both knobs rotate clockwise. The series dial reaches 200 Ω and the parallel dial reaches 50 Ω.",
+      "5": "The series coefficient R/(2L) rises from 200 to 400 per second.",
+      "6": "The parallel coefficient 1/(2RC) falls from 200 to 100 per second.",
+      "7": "For a 1 V step, the series trace shows capacitor voltage as a percentage of 1 V. For a 1 mA step, the parallel trace shows inductor current as a percentage of 1 mA.",
+      "8": "The parallel current first peaks near 116% of its final value. The series voltage approaches 100% without crossing it."
+    },
+    "experiment": [
+      "Reverse the experiment",
+      "Reset to the two critical resistance values. With the same L and C, set the series resistance to 50 Ω and the parallel resistance to 12.5 Ω. Which step response now rings?",
+      "The series coefficient is 50/(2 × 0.25) = 100 per second, below 200 per second, so the series response rings. The parallel coefficient is 1/(2 × 12.5 × 0.0001) = 400 per second, above 200 per second. Its response is overdamped."
+    ]
+  },
   "memory-machine": {
     "style": "blueprint",
     "action": "Shorten the second pulse",
@@ -505,7 +534,7 @@ export function videoDirectory(chapters, labs, route, relative, esc) {
   return `<section class="guide-block" id="videos"><h2>Video library</h2>
     <p>Use the five-second pause to make a prediction. Replay the question or jump to a moment in the transcript, then test your reasoning on the page.</p>
     <h3>Circuit Break</h3>
-    <p>Choose a story and make your prediction before the characters reveal the answer. Each short is optional.</p>
+    <p>Each chapter has two optional animated stories. Pick one, make a prediction during the pause, then try the follow-up in the chapter.</p>
     <div class="video-index">${animations.map(card).join("")}</div>
     <h3>Worked examples and lab walkthroughs</h3>
     <div class="video-index">${walkthroughs.map(card).join("")}</div></section>`;
