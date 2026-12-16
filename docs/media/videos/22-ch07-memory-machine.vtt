@@ -1,0 +1,90 @@
+WEBVTT
+
+00:00:02.380 --> 00:00:05.459
+[Iris] Can a smaller
+pulse undo a bigger one?
+
+00:00:05.500 --> 00:00:09.256
+This integrator starts with
+its output at plus one volt.
+
+00:00:09.546 --> 00:00:12.065
+[Theo] The capacitor
+remembers the output.
+
+00:00:12.106 --> 00:00:15.665
+Resistance times capacitance
+is five milliseconds.
+
+00:00:15.706 --> 00:00:18.785
+To find the change,
+take the signed input area,
+
+00:00:18.826 --> 00:00:22.346
+divide by five milliseconds,
+and reverse the sign.
+
+00:00:22.636 --> 00:00:26.935
+[Iris] First pulse. Positive point two
+five volts for twenty milliseconds.
+
+00:00:26.976 --> 00:00:29.516
+That's five volt milliseconds of area.
+
+00:00:29.806 --> 00:00:33.745
+[Theo] So the output drops
+one volt, from one to zero.
+
+00:00:33.786 --> 00:00:36.006
+Now set the input to zero.
+
+00:00:36.296 --> 00:00:38.395
+[Iris] Twenty milliseconds go by.
+
+00:00:38.436 --> 00:00:42.156
+No new area, no change. The output holds.
+
+00:00:42.446 --> 00:00:45.445
+[Theo] Here comes a negative
+pulse. Half the height,
+
+00:00:45.486 --> 00:00:49.045
+twice the time. Will
+the output finish below, at,
+
+00:00:49.086 --> 00:00:56.476
+or above its original one volt?
+
+00:00:56.626 --> 00:01:00.525
+[Iris] Negative point one two five
+volts times forty milliseconds.
+
+00:01:00.566 --> 00:01:04.076
+Negative five volt milliseconds.
+The areas cancel!
+
+00:01:04.366 --> 00:01:07.805
+[Theo] Reverse the sign.
+That's a rise of one volt.
+
+00:01:07.846 --> 00:01:11.338
+The output climbs half as
+fast for twice as long.
+
+00:01:11.628 --> 00:01:14.630
+[Iris] Back to one volt.
+And with zero input again,
+
+00:01:14.671 --> 00:01:18.331
+it stays there. Zero input
+doesn't erase the memory.
+
+00:01:18.621 --> 00:01:20.688
+[Theo] Try a shorter second pulse.
+
+00:01:20.729 --> 00:01:24.128
+Same negative voltage,
+but only twenty milliseconds.
+
+00:01:24.169 --> 00:01:28.400
+Where does the output finish?

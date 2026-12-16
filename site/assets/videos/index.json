@@ -399,5 +399,25 @@
       69.127,
       77.298
     ]
+  },
+  {
+    "id": "memory-machine",
+    "slug": "22-ch07-memory-machine",
+    "title": "The Memory Machine",
+    "seconds": 89,
+    "replay": 42.1,
+    "pause": 51.526,
+    "parts": [
+      2.38,
+      9.546,
+      22.636,
+      29.806,
+      36.296,
+      42.446,
+      56.626,
+      64.366,
+      71.628,
+      78.621
+    ]
   }
 ]

@@ -3,6 +3,13 @@ import fs from "node:fs";
 // Each lesson has one full player. Other sections link to that same player.
 const source = (file) => new URL("./assets/videos/" + file, import.meta.url);
 const placement = {
+  "memory-machine": [
+    "chapter",
+    7,
+    "a-pulse-a-pause-and-a-return-to-the-starting-voltage",
+    "try-memory-machine",
+    "Can a smaller pulse undo a larger one? Watch the shaded input area and the output trace on the same time axis."
+  ],
   "energy-deposit": [
     "chapter",
     6,
@@ -153,6 +160,27 @@ const placement = {
 };
 // Original shorts use a cast, a visual transcript and an optional follow-up.
 const shorts = {
+  "memory-machine": {
+    "style": "blueprint",
+    "action": "Shorten the second pulse",
+    "followUp": "Keep the first pulse and the pause. Change only the duration of the negative pulse. Use the output at the end of one interval to start the next.",
+    "format": "Luminous blueprint",
+    "credit": "ElevenLabs AI voices. Laura plays Iris and George plays Theo.",
+    "predictFirst": true,
+    "visuals": {
+      "1": "A 50 kΩ input resistor and a 100 nF feedback capacitor give RC = 5 ms. The initial output is +1 V.",
+      "2": "The input is +0.250 V for 20 ms. The shaded area is +5 V·ms, and the output drops from +1 V to zero.",
+      "4": "Both plots share the same time axis. The output holds at zero from 20 to 40 ms.",
+      "5": "A negative rectangle extends from 40 to 80 ms. Its height has half the magnitude of the first pulse.",
+      "7": "The output rises from 0 to +1 V over 40 ms.",
+      "9": "The second pulse now ends at 60 ms. The final reading is hidden."
+    },
+    "experiment": [
+      "A shorter return pulse",
+      "The output at 40 ms is 0 V. Apply −0.125 V for only 20 ms, then return the input to zero. For RC = 5 ms, what output will the ideal integrator hold?",
+      "The second area is (−0.125 V)(20 ms) = −2.5 V·ms. The change is −(−2.5 V·ms)/(5 ms) = +0.5 V. Starting from 0 V, the output reaches +0.5 V and stays there."
+    ]
+  },
   "energy-deposit": {
     "style": "blender",
     "action": "Halve the coil current",
