@@ -359,5 +359,25 @@
       64.504,
       71.321
     ]
+  },
+  {
+    "id": "sensor-rescue",
+    "slug": "20-ch05-sensor-rescue",
+    "title": "The Sensor Rescue",
+    "seconds": 85,
+    "replay": 39.35,
+    "pause": 46.845,
+    "parts": [
+      2.38,
+      9.47,
+      17.6,
+      26.508,
+      33.257,
+      39.705,
+      51.945,
+      58.34,
+      65.57,
+      73.04
+    ]
   }
 ]

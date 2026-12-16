@@ -3,6 +3,13 @@ import fs from "node:fs";
 // Each lesson has one full player. Other sections link to that same player.
 const source = (file) => new URL("./assets/videos/" + file, import.meta.url);
 const placement = {
+  "sensor-rescue": [
+    "chapter",
+    5,
+    "use-a-follower-to-drive-the-chapter-3-load",
+    "try-sensor-rescue",
+    "Scout’s recorder cuts a sensor reading in half. Can an amplifier with a voltage gain of one restore it?"
+  ],
   "moving-ground": [
     "chapter",
     4,
@@ -139,6 +146,26 @@ const placement = {
 };
 // Original shorts use a cast, a visual transcript and an optional follow-up.
 const shorts = {
+  "sensor-rescue": {
+    "style": "cel",
+    "action": "Change the recorder",
+    "followUp": "Double the recorder resistance while keeping the ideal follower connected. Predict the output voltage and the current drawn by the recorder.",
+    "format": "Cel shading",
+    "credit": "ElevenLabs AI voices. Harry plays Scout and Sarah plays Noa.",
+    "predictFirst": true,
+    "visuals": {
+      "1": "Two 6 kΩ resistors divide 12 V equally, placing X at 6 V with no recorder attached.",
+      "2": "Connecting 3 kΩ directly across the lower resistor makes the lower pair 2 kΩ. X drops to 3 V.",
+      "4": "X connects to the plus input. A wire returns the output to the minus input. The supply rails are +9 V and −9 V.",
+      "6": "The ideal input takes 0 mA. Both X and the output now read 6 V.",
+      "9": "The highlighted path leads from the positive supply through the amplifier to the recorder."
+    },
+    "experiment": [
+      "Is the extra current still needed?",
+      "Change the recorder from 3 kΩ to 6 kΩ. The divider resistors, feedback connection and supply voltages stay fixed. Find the new voltage and current at the recorder.",
+      "The ideal follower still drives 6 V. At 6 kΩ the current drops to 6 V ÷ 6 kΩ = 1 mA. The divider still supplies no current to the amplifier input."
+    ]
+  },
   "moving-ground": {
     "style": "blueprint",
     "action": "Make A the reference",
