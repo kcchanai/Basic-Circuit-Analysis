@@ -3,6 +3,13 @@ import fs from "node:fs";
 // Each lesson has one full player. Other sections link to that same player.
 const source = (file) => new URL("./assets/videos/" + file, import.meta.url);
 const placement = {
+  "probe-swap": [
+    "chapter",
+    1,
+    "give-each-measurement-a-reference",
+    "walk-signs",
+    "Kit has a positive battery reading. Jo asks for the voltage in the opposite direction. What should Kit change?"
+  ],
   "battery-trial": [
     "chapter",
     1,
@@ -111,6 +118,22 @@ const placement = {
 };
 // Original shorts use a cast, a visual transcript and an optional follow-up.
 const shorts = {
+  "probe-swap": {
+    "style": "blender",
+    "action": "Swap the voltage probes",
+    "followUp": "First answer Kit’s sensor question. In the model, keep the current arrow fixed and move the positive probe from A to B. Which sign changes?",
+    "format": "Blender 3D",
+    "credit": "ElevenLabs AI voices. Roger plays Kit and Bella plays Jo.",
+    "predictFirst": true,
+    "visuals": {
+      "1": "The left terminal is marked + and the right terminal is marked −.",
+      "2": "With red on the left and black on the right, Kit displays +1.5 V.",
+      "5": "The possible readings are +1.5 V, 0 V and −1.5 V.",
+      "6": "The probes cross while the cell stays fixed. The display clears during the swap and reads −1.5 V on contact.",
+      "9": "The meter subtracts the black probe’s 1.5 V from the red probe’s 0 V.",
+      "11": "Both contacts use the same return. A is at 1 V and B is at 3 V."
+    }
+  },
   "battery-trial": {
     style: "anime",
     format: "Anime",
@@ -313,12 +336,12 @@ export function videoDirectory(chapters, labs, route, relative, esc) {
   const card = (lesson) => {
     return `<a class="video-index-item"${lesson.shortFilm ? ` data-break="${lesson.shortFilm.style}"` : ""} href="${target(lesson, chapters, labs, route, relative)}">
       <span class="video-index-icon" aria-hidden="true">▶</span>
-      <span><small>${lesson.label}${lesson.shortFilm ? " · Circuit Break" : ""}</small>${esc(lesson.title)}</span><time datetime="PT${lesson.seconds}S">${lesson.runtime}</time></a>`;
+      <span><small>${lesson.label}${lesson.shortFilm ? " · " + esc(lesson.shortFilm.format) : ""}</small>${esc(lesson.title)}</span><time datetime="PT${lesson.seconds}S">${lesson.runtime}</time></a>`;
   };
   return `<section class="guide-block" id="videos"><h2>Video library</h2>
     <p>Use the five-second pause to make a prediction. Replay the question or jump to a moment in the transcript, then test your reasoning on the page.</p>
     <h3>Circuit Break</h3>
-    <p>Each chapter has an optional animated story. Pick a chapter and see if you can solve the problem before the characters do.</p>
+    <p>Choose a story and make your prediction before the characters reveal the answer. Each short is optional.</p>
     <div class="video-index">${animations.map(card).join("")}</div>
     <h3>Worked examples and lab walkthroughs</h3>
     <div class="video-index">${walkthroughs.map(card).join("")}</div></section>`;
@@ -368,8 +391,8 @@ function insert(body, id, fragment, beforeParagraph = false) {
 export function attachVideos(item, body, chapters, labs, relative, esc) {
   const local = videos.filter((v) => v.kind === item.kind && v.number === item.number);
   for (const lesson of local) {
-    // Let the viewer predict the floor before the text supplies the clipping result.
-    body = insert(body, lesson.heading, player(lesson, item.route, relative, esc), lesson.id === "impossible-elevator");
+    // Place a prediction before any paragraph that reveals its answer.
+    body = insert(body, lesson.heading, player(lesson, item.route, relative, esc), lesson.id === "impossible-elevator" || Boolean(lesson.shortFilm?.predictFirst));
     if (lesson.id === "frozen-switch") {
       body = insert(body, "inductor-current-cannot-jump-instantaneously",
         '<p class="video-reference"><a href="#video-frozen-switch">Return to Circuit Break · The Switch That Stopped Time</a> and choose <strong>Replay the coil</strong> to start the second experiment.</p>');

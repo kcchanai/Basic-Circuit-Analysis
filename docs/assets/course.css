@@ -1499,6 +1499,7 @@ body:has(.figure-viewer[open]) {overflow:hidden;}
 .video-index-icon { background: #d8eeea; color: var(--teal-dark); text-align: center; line-height: 2.45rem; width:2.45rem; border-radius: 50%; padding-left:.14rem; font-size:.95rem; }
 .video-index small { margin-bottom:.28rem; }
 #videos h3 { margin-block: 1.8rem .7rem; }
+[data-break="blender"] { --short-bg: #e6f4ff; --short-ink: #12496c; --short-line: #3585ae; }
 [data-break="anime"] { --short-bg: #fff4de; --short-ink: #89360e; --short-line: #e8943e; }
 [data-break="pixel"] { --short-bg: #f2efff; --short-ink: #503696; --short-line: #8763df; }
 .video-lesson[data-break] header {

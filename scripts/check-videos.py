@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CLIPS = json.loads((ROOT / 'site/assets/videos/index.json').read_text('utf8'))
 
 
-def run(browser, base, width, shots):
+def run(browser, base, width, shots, only=None):
     page = browser.new_page(viewport={"width": width, "height": 920}, reduced_motion="reduce")
     page.set_default_timeout(13000)
     errors = []
@@ -19,12 +19,15 @@ def run(browser, base, width, shots):
     page.locator('a[href="study-guide.html#videos"]').click()
     menu = page.locator("#videos")
     expect(menu.locator(".video-index-item")).to_have_count(len(CLIPS))
-    expect(menu.locator(".video-index-item[data-break]")).to_have_count(8)
+    stories = [c for c in CLIPS if c["id"] not in {"first-reading", "nodes", "meshes", "thevenin", "op-amp", "rc-cursors", "aladdin"}]
+    expect(menu.locator(".video-index-item[data-break]")).to_have_count(len(stories))
     urls = menu.locator("a").evaluate_all("els=>els.map(e=>e.href)")
     assert len(set(urls)) == len(CLIPS)
     if shots:
         menu.screenshot(path=shots/f"library-{width}.png")
     for clip in CLIPS:
+        if only and clip["id"] not in only:
+            continue
         label = "#video-" + clip["id"]
         url, = [u for u in urls if u.endswith(label)]
         page.goto(url)
@@ -97,9 +100,10 @@ if __name__ == "__main__":
     args.add_argument("--base",default=(ROOT/'docs').as_uri()+'/')
     args.add_argument("--shots",type=Path)
     args.add_argument("--widths",nargs="+",type=int,default=[1280,375])
+    args.add_argument("--only", nargs="+", choices=[c["id"] for c in CLIPS])
     opt=args.parse_args()
     with sync_playwright() as pw:
         br=pw.chromium.launch(channel="chrome",args=["--enable-unsafe-swiftshader"])
         for width in opt.widths:
-            run(br,opt.base,width,opt.shots)
+            run(br,opt.base,width,opt.shots,opt.only)
         br.close()

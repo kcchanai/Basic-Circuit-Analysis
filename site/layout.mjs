@@ -1,6 +1,6 @@
 import path from "node:path";
 import { labModes } from "./lab-scenes.mjs";
-import { attachVideos, videoDirectory } from "./videos.mjs";
+import { attachVideos, videoDirectory, videos } from "./videos.mjs";
 import {
   units,
   chapterDescriptions,
@@ -142,7 +142,7 @@ export function home(chapters, labs) {
     <p>${navLink(route, report, "Writing your lab report")}<span>See an example and check what belongs in your PDF.</span></p>
   </aside>
 </div>
-<section class="wrap quick"><div class="section-top"><h2>Explore the models</h2><div class="practice-links"><a href="${relative(route, chapter(8).route)}#self-check">Try the damping self-check →</a><a href="${relative(route, studyRoute)}#videos">Explore all 15 videos →</a></div></div>
+<section class="wrap quick"><div class="section-top"><h2>Explore the models</h2><div class="practice-links"><a href="${relative(route, chapter(8).route)}#self-check">Try the damping self-check →</a><a href="${relative(route, studyRoute)}#videos">Explore all ${videos.length} videos →</a></div></div>
   <div class="model-index">${[
     ["Reverse the probes","signs"], ["Walk a voltage loop","loop"], ["Load a divider","divider"], ["Walk both meshes","meshes"],
     ["Turn over an op amp","pinout"], ["Look inside a coil","coil"], ["Reverse the current","reversal"], ["Trace stored energy","energy"]
@@ -336,6 +336,12 @@ export function reader(item, body, chapters, labs) {
   const lessons = attachVideos(item, body, chapters, labs, relative, esc);
   body = lessons.body;
   if (lessons.local.length === 1) tools.push(`<a href="#video-${lessons.local[0].id}">${lessons.local[0].shortFilm ? "Circuit Break" : "Watch video"} · ${lessons.local[0].runtime}</a>`);
+  if (lessons.local.filter((clip) => clip.shortFilm).length > 1) {
+    const clips = lessons.local.slice().sort((a, b) => body.indexOf('id="video-' + a.id + '"') - body.indexOf('id="video-' + b.id + '"'));
+    for (const clip of clips.filter((c) => c.shortFilm)) {
+      tools.push(`<a href="#video-${clip.id}">${esc(clip.title)} · ${clip.runtime}</a>`);
+    }
+  }
   tools.push(fileLink(route, "downloads/" + item.key, "Download Markdown"));
   return page(
     route,
