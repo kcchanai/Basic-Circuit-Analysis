@@ -3,6 +3,13 @@ import fs from "node:fs";
 // Each lesson has one full player. Other sections link to that same player.
 const source = (file) => new URL("./assets/videos/" + file, import.meta.url);
 const placement = {
+  "moving-ground": [
+    "chapter",
+    4,
+    "solve-the-same-circuit-with-b-as-the-reference",
+    "try-moving-ground",
+    "Kai moves the ground symbol from C to B. Watch the ruler and decide which measurements change."
+  ],
   "circuit-disguise": [
     "chapter",
     3,
@@ -132,6 +139,26 @@ const placement = {
 };
 // Original shorts use a cast, a visual transcript and an optional follow-up.
 const shorts = {
+  "moving-ground": {
+    "style": "blueprint",
+    "action": "Make A the reference",
+    "followUp": "Keep every connection intact. Change only the node used as zero, then check a different branch.",
+    "format": "Luminous blueprint",
+    "credit": "ElevenLabs AI voices. Roger plays Kai and Bella plays Lea.",
+    "predictFirst": true,
+    "visuals": {
+      "2": "A starts at 4 V, B at 1 V and C at 0 V. The 3 V source has plus at A and minus at B.",
+      "4": "The ruler slides up until its zero mark aligns with B. The three node markers stay in place.",
+      "6": "A now reads 3 V, B reads 0 V and C reads −1 V.",
+      "7": "An arrow highlights the 2 kΩ branch from A to C. Its voltage drop remains 4 V, so the current is still 2 mA.",
+      "9": "The ground symbol moves to A. An arrow marks the current from B to C through 1 kΩ."
+    },
+    "experiment": [
+      "One last change of reference",
+      "From the original readings of 4 V at A, 1 V at B and 0 V at C, choose A as zero. Find B and C. How much current still flows from B to C through 1 kΩ?",
+      "Subtract 4 V from every original reading. B is at −3 V and C is at −4 V. The drop from B to C is (−3 V) − (−4 V) = 1 V. Dividing by 1 kΩ gives 1 mA from B to C."
+    ]
+  },
   "circuit-disguise": {
     "style": "miniature",
     "action": "Check the open branch",
