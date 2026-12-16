@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:02.380 --> 00:00:04.499
+[Operator] Welcome
+to the Inverting Hotel!
+
+00:00:04.540 --> 00:00:08.040
+Give me an input voltage. I'll
+take you to your output floor.
+
+00:00:09.090 --> 00:00:11.034
+[Rider] Half a volt, please.
+
+00:00:12.084 --> 00:00:14.163
+[Operator] Our gain is negative four.
+
+00:00:14.204 --> 00:00:16.867
+Positive half a volt takes
+you down to negative two.
+
+00:00:17.917 --> 00:00:21.517
+[Rider] What about negative
+zero point seven five volts?
+
+00:00:22.567 --> 00:00:25.364
+[Operator] Up to positive
+three! Mind the doors.
+
+00:00:26.414 --> 00:00:30.030
+[Rider] All right.
+Positive one point eight volts.
+
+00:00:31.080 --> 00:00:34.019
+[Operator] That requests
+negative seven point two.
+
+00:00:34.060 --> 00:00:43.379
+Wait. Our lowest floor is negative
+five. Where do we actually stop?
+
+00:00:43.529 --> 00:00:46.359
+[Operator] Negative five.
+We've reached the lower rail.
+
+00:00:46.400 --> 00:00:48.228
+The amplifier is saturated.
+
+00:00:49.278 --> 00:00:52.337
+[Rider] So the ghost elevator
+shows what the gain asks for,
+
+00:00:52.378 --> 00:00:54.698
+and the solid one shows what we get.
+
+00:00:55.748 --> 00:00:58.338
+[Operator] Exactly. At one
+point two five volts in,
+
+00:00:58.379 --> 00:01:03.381
+we already reach negative five out. A
+bigger positive input can't push us lower.
+
+00:01:04.431 --> 00:01:06.530
+[Rider] Watch the inverting input, too.
+
+00:01:06.571 --> 00:01:09.578
+In saturation, it can
+move away from zero.
+
+00:01:10.628 --> 00:01:13.806
+[Operator] Now ride a sine wave!
+See those flat sections?
+
+00:01:13.847 --> 00:01:15.667
+Both rails clip the output.
+
+00:01:16.717 --> 00:01:23.400
+[Rider] Last ride. If I enter negative
+two volts, which floor do we get?

@@ -3,6 +3,48 @@ import fs from "node:fs";
 // Each lesson has one full player. Other sections link to that same player.
 const source = (file) => new URL("./assets/videos/" + file, import.meta.url);
 const placement = {
+  "battery-trial": [
+    "chapter",
+    1,
+    "the-passive-sign-convention-and-absorbed-power",
+    "self-check",
+    "The battery is on trial. Watch the current probe and decide whether the defense has really changed the direction of power transfer.",
+  ],
+  "missing-milliamp": [
+    "chapter",
+    2,
+    "kirchhoffs-current-law-kcl",
+    "self-check",
+    "A detective finds 3 mA entering junction A and 4 mA leaving. The last meter is blank. Decide which way the missing current flows.",
+  ],
+  "circuit-illusion": [
+    "chapter",
+    4,
+    "thévenin-and-norton-equivalents",
+    "walk-load",
+    "A magician hides three different supplies behind a curtain. Can a sensor tell which one is connected using only its terminal voltage and current?",
+  ],
+  "impossible-elevator": [
+    "chapter",
+    5,
+    "output-saturation-and-clipping",
+    "walk-rails",
+    "The Inverting Hotel has floors from −5 to +5. Predict where the elevator stops when its gain asks for a floor outside the building.",
+  ],
+  "frozen-switch": [
+    "chapter",
+    6,
+    "capacitor-voltage-cannot-jump-instantaneously",
+    "walk-plates",
+    "Nova and Sol freeze two experiments at 2 ms. Watch the gold current arrow and the field inside each component. Which measurements can change abruptly?",
+  ],
+  "impatient-robot": [
+    "chapter",
+    7,
+    "first-order-step-responses",
+    "self-check",
+    "Pip wants to log a sensor reading as soon as it powers up. Follow the voltage curve and decide when the reading is accurate enough.",
+  ],
   "sensor-mystery": [
     "chapter",
     3,
@@ -69,6 +111,93 @@ const placement = {
 };
 // Original shorts use a cast, a visual transcript and an optional follow-up.
 const shorts = {
+  "battery-trial": {
+    style: "court",
+    format: "Cartoon",
+    credit: "ElevenLabs AI voices. George plays the judge, Sarah the prosecutor and Callum the defense attorney.",
+    action: "Try the battery self-check",
+    followUp: "Keep the arrow pointing into the positive terminal. Compare +20 mA with −20 mA. How is this different from turning the probe around?",
+    visuals: {
+      2: "The battery is marked + at the top. The arrow points into that terminal. At 5 V and +20 mA, the absorbed power is +100 mW.",
+      4: "The purple probe arrow reverses. The voltage leads stay fixed.",
+      6: "The moving dots still travel toward the top terminal. The purple arrow points the other way.",
+      8: "For the arrow entering the minus terminal, absorbed power is −vi. The calculation is −(5 V)(−20 mA) = +100 mW.",
+      10: "The four signed pairs are (+5 V, +20 mA), (+5 V, −20 mA), (−5 V, +20 mA) and (−5 V, −20 mA). Use vi, −vi, −vi and vi respectively. All give +100 mW.",
+      12: "The probe points into + again. This time the moving dots reverse.",
+    },
+  },
+  "missing-milliamp": {
+    style: "noir",
+    format: "Film noir",
+    credit: "ElevenLabs AI voices. Brian plays the detective and Lily the dispatcher.",
+    action: "Solve the junction case",
+    followUp: "Choose 15 V in the self-check to recreate the case. Then try 9 V. Why does the sign of the device current change even though its arrow stays fixed?",
+    visuals: {
+      3: "The west arrow points into A. The east arrow and the reference arrow for the south branch point out.",
+      8: "The signed node equation is +3 mA − 4 mA − iₓ = 0.",
+      10: "The reference arrow still points south. The actual current of 1 mA flows north, into A.",
+      12: "The reference arrow turns around while the moving dots continue north.",
+    },
+  },
+  "circuit-illusion": {
+    style: "magic",
+    format: "Stop-motion",
+    credit: "ElevenLabs AI voices. Charlie plays the magician and Laura the skeptic.",
+    action: "Swap the supplies",
+    followUp: "Try the 1 kΩ load. Predict the sensor voltage, switch among all three supplies and compare their source currents. Which readings stay the same?",
+    visuals: {
+      1: "A 9 V source feeds a 3 kΩ series resistor. A 6 kΩ resistor and the 2 kΩ sensor connect from P to ground.",
+      3: "A 6 V source and a 2 kΩ series resistor replace the original supply. The sensor still draws 1.5 mA at 3 V.",
+      5: "A 3 mA source in parallel with 2 kΩ gives the same load readings.",
+      7: "Changing the load to 4 kΩ gives 4 V and 1 mA in all three cases.",
+      9: "With the sensor removed, the divider gives 9 V × 6/(3 + 6) = 6 V.",
+      10: "The short is a calculation on the diagram. It puts both ends of the 6 kΩ branch at 0 V.",
+      12: "With a 2 kΩ load the three source currents are 2 mA, 1.5 mA and 3 mA. All three load currents are 1.5 mA.",
+    },
+  },
+  "impossible-elevator": {
+    style: "hotel",
+    format: "3D cartoon",
+    credit: "ElevenLabs AI voices. Will plays the operator and Jessica the rider.",
+    action: "Move the input slider",
+    followUp: "Set the input to −2 V. Compare the dashed prediction with the actual output. What happens to the voltage at the inverting input?",
+    visuals: {
+      2: "An input of +0.50 V requests −2.00 V. The elevator moves down.",
+      4: "An input of −0.75 V takes the car to +3 V.",
+      7: "A solid car stops at −5 V. A ghost car marks the requested −7.20 V below the building.",
+      10: "With 12 kΩ at the input and 48 kΩ in feedback, the inverting input reaches +0.44 V when the input is +1.80 V.",
+      11: "The requested waveform continues above +5 V and below −5 V. The actual trace flattens at each limit.",
+    },
+  },
+  "frozen-switch": {
+    style: "lab",
+    format: "Sci-fi",
+    credit: "ElevenLabs AI voices. Alice plays Nova and Eric plays Sol.",
+    action: "Try the capacitor",
+    followUp: "Compare 2 ms⁻ with 2 ms⁺ on both models. Identify the trace that jumps and the trace that changes slope. Explain why a finite input needs time to change stored energy.",
+    visuals: {
+      2: "The positive and negative signs stay on the plates of a 2 µF capacitor. Cyan arrows show its electric field.",
+      6: "The current steps from +2 mA to −1 mA. Voltage stays at 3 V at the switch. Its slope changes from +1 V/ms to −0.5 V/ms.",
+      8: "A 20 mH coil replaces the plates. Cyan loops depict its magnetic field.",
+      11: "The voltage steps from +1 V to −0.5 V. The current remains at 150 mA at the switch and then falls at 25 mA/ms.",
+      12: "Two columns align the current and voltage plots at 2 ms. The capacitor voltage and inductor current have no break.",
+    },
+  },
+  "impatient-robot": {
+    style: "clay",
+    format: "Claymation",
+    credit: "ElevenLabs AI voices. Liam plays Pip and Matilda the engineer.",
+    action: "Test Pip’s timing",
+    followUp: "Choose 60 ms in the self-check. Predict the voltage to two decimal places. Would you accept that reading with a 10% tolerance? What about 1%?",
+    visuals: {
+      1: "Pip logs 0.00 V at switch-on.",
+      3: "A 5 V step drives a 10 µF capacitor through 2 kΩ. The time constant is 20 ms.",
+      6: "The first point is 3.16 V at 20 ms. The unfilled gap to 5 V is about 36.8% of its original size.",
+      8: "The curve passes through 4.32 V at 40 ms and flattens as it approaches 5 V.",
+      10: "A line marks the 4.95 V minimum for a 1% tolerance during charging.",
+      11: "At 100 ms the meter reads 4.97 V and Pip logs the measurement.",
+    },
+  },
   "sensor-mystery": {
     style: "anime",
     format: "Anime",
@@ -98,6 +227,7 @@ const shorts = {
   },
 };
 const shortTitles = {
+  "circuit-illusion": "Circuit Break · The Great Circuit Illusion",
   nodes: "Node voltage",
   meshes: "Mesh current",
   thevenin: "Source transformations and Thévenin",
@@ -106,8 +236,12 @@ const related = {
   "chapter-1": ["give-each-measurement-a-reference", "first-reading"],
   "chapter-4": ["worked-example--transform-the-source-in-a-bias-supply", "thevenin"],
   "chapter-5": ["worked-example--when-the-virtual-ground-moves", "op-amp"],
-  "chapter-6": ["capacitor-voltage-cannot-jump-instantaneously", "rc-cursors"],
+  "chapter-6": ["worked-example--charge-and-energy-in-a-sample-and-hold-capacitor", "rc-cursors"],
   "chapter-7": ["measure-the-time-constant-on-the-voltage-trace", "rc-cursors"],
+  "lab-2": ["read-first", "missing-milliamp"],
+  "lab-8": ["read-first", "impossible-elevator"],
+  "lab-10": ["read-first", "impatient-robot"],
+  "lab-11": ["read-first", "frozen-switch"],
   "lab-3": ["read-first", "sensor-mystery"],
   "lab-15": ["read-first", "one-volt-dash"],
   "lab-4": ["read-first", "nodes"],
@@ -172,22 +306,28 @@ const target = (lesson, chapters, labs, route, relative) => {
 };
 
 export function videoDirectory(chapters, labs, route, relative, esc) {
-  const order = ["first-reading", "sensor-mystery", "nodes", "meshes", "thevenin", "op-amp", "rc-cursors", "one-volt-dash", "aladdin"];
-  const cards = order.map((id) => {
-    const lesson = videos.find((v) => v.id === id);
+  const animations = videos.filter((v) => v.shortFilm).sort((a, b) => a.number - b.number);
+  const walkthroughs = ["first-reading", "nodes", "meshes", "thevenin", "op-amp", "rc-cursors", "aladdin"]
+    .map((id) => videos.find((v) => v.id === id));
+  const card = (lesson) => {
     return `<a class="video-index-item"${lesson.shortFilm ? ` data-break="${lesson.shortFilm.style}"` : ""} href="${target(lesson, chapters, labs, route, relative)}">
       <span class="video-index-icon" aria-hidden="true">▶</span>
       <span><small>${lesson.label}${lesson.shortFilm ? " · Circuit Break" : ""}</small>${esc(lesson.title)}</span><time datetime="PT${lesson.seconds}S">${lesson.runtime}</time></a>`;
-  });
-  return `<section class="guide-block" id="videos"><h2>Walkthroughs and Circuit Breaks</h2>
-    <p>Use a walkthrough to follow a calculation or lab step. For a quick challenge, try the optional Circuit Break animations in Chapters 3 and 8. Make a prediction during the five-second pause, then test your reasoning on the page.</p>
-    <div class="video-index">${cards.join("")}</div></section>`;
+  };
+  return `<section class="guide-block" id="videos"><h2>Video library</h2>
+    <p>Use the five-second pause to make a prediction. Replay the question or jump to a moment in the transcript, then test your reasoning on the page.</p>
+    <h3>Circuit Break</h3>
+    <p>Each chapter has an optional animated story. Pick a chapter and see if you can solve the problem before the characters do.</p>
+    <div class="video-index">${animations.map(card).join("")}</div>
+    <h3>Worked examples and lab walkthroughs</h3>
+    <div class="video-index">${walkthroughs.map(card).join("")}</div></section>`;
 }
 
 function player(lesson, route, relative, esc) {
   const src = relative(route, "media/videos/" + lesson.slug);
   const key = "video-" + lesson.id;
   const film = lesson.shortFilm;
+  const coil = lesson.id === "frozen-switch" ? lesson.parts[8] : null;
   const paragraphs = lesson.sections
     .map(
       ({ start, text }, i) =>
@@ -206,7 +346,9 @@ function player(lesson, route, relative, esc) {
     </video>
     ${film ? `<p class="lesson-follow"><strong>After watching</strong> ${esc(film.followUp)}</p>\n    ` : ""}<div class="lesson-actions">
       <a href="${src}.mp4#t=${lesson.replay}" data-time="${lesson.replay}">Replay prediction</a>
-      <a class="lesson-try" href="#${lesson.figure}"${lesson.kind === "chapter" ? " hidden" : ""}>${film?.action ?? "Try the figure"}</a>
+      <a class="lesson-try" href="#${lesson.figure}"${lesson.kind === "chapter" ? " hidden" : ""}>${film?.action ?? "Try the figure"}</a>${coil == null ? "" : `
+      <a class="lesson-try" href="#walk-coil" hidden>Try the inductor</a>
+      <a href="${src}.mp4#t=${coil}" data-time="${coil}">Replay the coil</a>`}
       <a href="${src}.mp4" download>Download MP4</a>
     </div>
     <details><summary>Transcript and captions</summary>
@@ -215,16 +357,23 @@ function player(lesson, route, relative, esc) {
   </section>`;
 }
 
-function insert(body, id, fragment) {
-  const found = body.match(new RegExp('<h[234] id="' + id + '">[^]*?</h[234]>(?:\\s*<p>[^]*?</p>)?'));
+function insert(body, id, fragment, beforeParagraph = false) {
+  const found = body.match(new RegExp('(<h[234] id="' + id + '">[^]*?</h[234]>)(?:\\s*<p>[^]*?</p>)?'));
   if (!found) throw new Error("Missing video placement at " + id);
-  const i = found.index + found[0].length;
+  const i = found.index + (beforeParagraph ? found[1] : found[0]).length;
   return body.slice(0, i) + "\n" + fragment + body.slice(i);
 }
 
 export function attachVideos(item, body, chapters, labs, relative, esc) {
   const local = videos.filter((v) => v.kind === item.kind && v.number === item.number);
-  for (const lesson of local) body = insert(body, lesson.heading, player(lesson, item.route, relative, esc));
+  for (const lesson of local) {
+    // Let the viewer predict the floor before the text supplies the clipping result.
+    body = insert(body, lesson.heading, player(lesson, item.route, relative, esc), lesson.id === "impossible-elevator");
+    if (lesson.id === "frozen-switch") {
+      body = insert(body, "inductor-current-cannot-jump-instantaneously",
+        '<p class="video-reference"><a href="#video-frozen-switch">Return to Circuit Break · The Switch That Stopped Time</a> and choose <strong>Replay the coil</strong> to start the second experiment.</p>');
+    }
+  }
   const more = related[item.kind + "-" + item.number];
   if (more) {
     const [id, key] = more;

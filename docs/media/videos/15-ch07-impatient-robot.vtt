@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:02.380 --> 00:00:05.619
+[Pip] School weather station,
+day one. I'm Pip.
+
+00:00:05.660 --> 00:00:07.960
+Fastest sampling robot on the island!
+
+00:00:08.250 --> 00:00:12.310
+[Pip] Sensor on. Reading zero
+volts. Measurement complete!
+
+00:00:12.601 --> 00:00:16.240
+[Engineer] Pip, you sampled
+the instant you switched it on.
+
+00:00:16.281 --> 00:00:18.561
+Give the capacitor time to charge.
+
+00:00:18.851 --> 00:00:23.270
+[Pip] Two kilohms, ten microfarads.
+Resistance times capacitance.
+
+00:00:23.311 --> 00:00:25.898
+One time constant is twenty milliseconds.
+
+00:00:26.188 --> 00:00:30.920
+[Engineer] Right. The capacitor starts
+at zero and heads toward five volts.
+
+00:00:31.211 --> 00:00:34.014
+[Pip] Twenty milliseconds.
+Surely we're done now?
+
+00:00:34.055 --> 00:00:41.855
+Do we have all five volts
+after one time constant?
+
+00:00:42.005 --> 00:00:45.632
+[Engineer] Look again.
+Just three point one six volts.
+
+00:00:45.673 --> 00:00:49.954
+In one time constant, we close about
+sixty three percent of the gap.
+
+00:00:50.245 --> 00:00:53.773
+[Pip] Forty milliseconds.
+Four point three two volts. Done?
+
+00:00:54.063 --> 00:00:58.036
+[Engineer] Each time constant closes
+the same fraction of the remaining gap.
+
+00:00:58.077 --> 00:00:59.677
+The steps get smaller.
+
+00:00:59.967 --> 00:01:03.346
+[Pip] Sixty milliseconds.
+Four point seven five volts.
+
+00:01:03.387 --> 00:01:05.159
+How close is close enough?
+
+00:01:05.449 --> 00:01:08.989
+[Engineer] Let's require a reading
+within one percent of five volts.
+
+00:01:09.030 --> 00:01:12.303
+That's at least four point
+nine five on this rising curve.
+
+00:01:12.594 --> 00:01:16.201
+[Pip] One hundred milliseconds.
+Four point nine seven volts.
+
+00:01:16.242 --> 00:01:18.662
+Five time constants. Now I can log it!
+
+00:01:18.953 --> 00:01:22.178
+[Engineer] Good. Waiting
+longer can cost energy.
+
+00:01:22.219 --> 00:01:25.594
+Pick a delay that meets
+the accuracy you actually need.
+
+00:01:25.885 --> 00:01:30.225
+[Pip] So if I'm allowed ten percent error,
+can I sample at sixty milliseconds?
+
+00:01:30.515 --> 00:01:34.400
+[Engineer] Welcome to engineering, Pip.

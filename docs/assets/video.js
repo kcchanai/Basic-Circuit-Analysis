@@ -61,9 +61,10 @@
       media.addEventListener("webkitendfullscreen", () => fullscreen(false));
       sync();
     }
-    const modelLink = section.querySelector(".lesson-try");
-    modelLink.hidden = !document.getElementById(modelLink.hash.slice(1));
-    modelLink.addEventListener("click", () => media.pause());
+    for (const modelLink of section.querySelectorAll(".lesson-try")) {
+      modelLink.hidden = !document.getElementById(modelLink.hash.slice(1));
+      modelLink.addEventListener("click", () => media.pause());
+    }
     media.addEventListener("play", () => {
       for (const other of lessons) if (other !== section) other.querySelector("video").pause();
     });

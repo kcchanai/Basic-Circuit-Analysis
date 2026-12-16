@@ -19,6 +19,7 @@ def run(browser, base, width, shots):
     page.locator('a[href="study-guide.html#videos"]').click()
     menu = page.locator("#videos")
     expect(menu.locator(".video-index-item")).to_have_count(len(CLIPS))
+    expect(menu.locator(".video-index-item[data-break]")).to_have_count(8)
     urls = menu.locator("a").evaluate_all("els=>els.map(e=>e.href)")
     assert len(set(urls)) == len(CLIPS)
     if shots:
@@ -35,10 +36,17 @@ def run(browser, base, width, shots):
         assert v.evaluate("async v=>{const i=new Image();i.src=v.poster;await i.decode();return i.naturalWidth===960}")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
         assert panel.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
-        assert page.locator(panel.locator(".lesson-try").get_attribute("href")).count()==1
-        if shots and clip["id"] in ("meshes","op-amp","sensor-mystery","one-volt-dash"):
+        activities = panel.locator(".lesson-try")
+        expect(activities).to_have_count(2 if clip["id"]=="frozen-switch" else 1)
+        for activity in activities.all():
+            expect(activity).to_be_visible()
+            assert page.locator(activity.get_attribute("href")).count()==1
+        if panel.get_attribute("data-break"):
+            assert panel.locator(".lesson-scene").count() >= 3
+            expect(panel.locator(".lesson-credit")).to_contain_text("ElevenLabs")
+        if shots:
             panel.screenshot(path=shots/f"{clip['id']}-{width}.png")
-        panel.locator(".lesson-actions a[data-time]").click()
+        panel.locator(".lesson-actions a[data-time]").first.click()
         handle=v.element_handle()
         page.wait_for_function("el=>el.readyState>=2 && !el.paused && el.currentTime>0",arg=handle)
         expect(v).to_have_js_property("videoWidth",1920)
@@ -70,9 +78,15 @@ def run(browser, base, width, shots):
         seek.click()
         page.wait_for_function("v=>!v.seeking && !v.paused && v.readyState>=2",arg=handle)
         assert abs(v.evaluate("v=>v.currentTime")-target)<2.4
-        panel.locator(".lesson-try").click()
-        assert v.evaluate("v=>v.paused")
-        assert page.url.endswith(panel.locator(".lesson-try").get_attribute("href"))
+        for i,activity in enumerate(activities.all()):
+            if i:
+                replay=panel.get_by_text("Replay the coil",exact=True)
+                replay.click()
+                page.wait_for_function("v=>!v.seeking && !v.paused && v.readyState>=2",arg=handle)
+                assert abs(v.evaluate("v=>v.currentTime")-clip["parts"][8])<2.4
+            activity.click()
+            assert v.evaluate("v=>v.paused")
+            assert page.url.endswith(activity.get_attribute("href"))
         print(width,clip['slug'],clip['seconds'],'s, playback, captions, replay, transcript, figure OK',flush=True)
     assert not errors,errors
     page.close()

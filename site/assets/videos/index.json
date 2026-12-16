@@ -135,5 +135,148 @@
       64.41,
       71.73
     ]
+  },
+  {
+    "id": "battery-trial",
+    "slug": "10-ch01-battery-trial",
+    "title": "The Battery on Trial",
+    "seconds": 90,
+    "replay": 31.84,
+    "pause": 37.968,
+    "parts": [
+      2.38,
+      7.619,
+      12.45,
+      19.97,
+      25.648,
+      32.188,
+      43.068,
+      48.761,
+      56.283,
+      63.432,
+      69.382,
+      78.531,
+      82.54
+    ]
+  },
+  {
+    "id": "missing-milliamp",
+    "slug": "11-ch02-missing-milliamp",
+    "title": "The Missing Milliamp",
+    "seconds": 88,
+    "replay": 34.64,
+    "pause": 39.855,
+    "parts": [
+      2.38,
+      8.766,
+      14.2,
+      16.47,
+      23.822,
+      29.066,
+      34.995,
+      44.955,
+      51.906,
+      61.14,
+      69.402,
+      75.749,
+      81.496
+    ]
+  },
+  {
+    "id": "circuit-illusion",
+    "slug": "12-ch04-circuit-illusion",
+    "title": "The Great Circuit Illusion",
+    "seconds": 104,
+    "replay": 39.94,
+    "pause": 46.388,
+    "parts": [
+      2.38,
+      9.885,
+      16.756,
+      23.249,
+      29.042,
+      33.885,
+      40.288,
+      51.488,
+      59.416,
+      61.866,
+      69.268,
+      79.686,
+      86.809,
+      95.281
+    ]
+  },
+  {
+    "id": "impossible-elevator",
+    "slug": "13-ch05-impossible-elevator",
+    "title": "The Impossible Elevator",
+    "seconds": 84,
+    "replay": 30.73,
+    "pause": 38.429,
+    "parts": [
+      2.38,
+      9.09,
+      12.084,
+      17.917,
+      22.567,
+      26.414,
+      31.08,
+      43.529,
+      49.278,
+      55.748,
+      64.431,
+      70.628,
+      76.717
+    ]
+  },
+  {
+    "id": "frozen-switch",
+    "slug": "14-ch06-frozen-switch",
+    "title": "The Switch That Stopped Time",
+    "seconds": 116,
+    "replay": 36.06,
+    "pause": 43.331,
+    "parts": [
+      2.38,
+      9.752,
+      16.962,
+      24.647,
+      32.307,
+      36.411,
+      48.431,
+      55.311,
+      64.209,
+      67.969,
+      76.995,
+      82.435,
+      90.843,
+      100.599,
+      108.315
+    ]
+  },
+  {
+    "id": "impatient-robot",
+    "slug": "15-ch07-impatient-robot",
+    "title": "The Impatient Robot",
+    "seconds": 95,
+    "replay": 30.86,
+    "pause": 36.905,
+    "parts": [
+      2.38,
+      8.251,
+      12.601,
+      18.851,
+      26.188,
+      31.211,
+      42.005,
+      50.245,
+      54.063,
+      59.967,
+      65.449,
+      72.594,
+      78.953,
+      85.885,
+      90.515
+    ]
   }
 ]

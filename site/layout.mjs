@@ -142,7 +142,7 @@ export function home(chapters, labs) {
     <p>${navLink(route, report, "Writing your lab report")}<span>See an example and check what belongs in your PDF.</span></p>
   </aside>
 </div>
-<section class="wrap quick"><div class="section-top"><h2>Explore the models</h2><div class="practice-links"><a href="${relative(route, chapter(8).route)}#self-check">Try the damping self-check →</a><a href="${relative(route, studyRoute)}#videos">Explore all nine videos →</a></div></div>
+<section class="wrap quick"><div class="section-top"><h2>Explore the models</h2><div class="practice-links"><a href="${relative(route, chapter(8).route)}#self-check">Try the damping self-check →</a><a href="${relative(route, studyRoute)}#videos">Explore all 15 videos →</a></div></div>
   <div class="model-index">${[
     ["Reverse the probes","signs"], ["Walk a voltage loop","loop"], ["Load a divider","divider"], ["Walk both meshes","meshes"],
     ["Turn over an op amp","pinout"], ["Look inside a coil","coil"], ["Reverse the current","reversal"], ["Trace stored energy","energy"]
@@ -344,7 +344,7 @@ export function reader(item, body, chapters, labs) {
     `<div class="wrap read-head"><div class="crumb">${navLink(route, book ? chapterIndex : labIndex, book ? "Textbook" : "Weekly labs")}<span aria-hidden="true">/</span><span>${book || weekly ? prefix(item) : section}</span></div>
   <h1 id="${esc(item.headings[0].id)}">${esc(item.title)}</h1>
   <div class="read-meta">${book || weekly ? `<span>${esc(unitOf(item).title)}</span>` : ""}${book ? `<span>Related weeks · ${related.map((l) => l.number).join(", ")}</span>` : ""}${weekly && isShortLab(item.number) ? "<span>One-page report</span>" : ""}</div>
-  <nav class="reader-tools" aria-label="Page resources">${tools.join("")}</nav></div>${lessons.local.length > 1 ? `\n  <nav class="wrap chapter-videos" id="chapter-videos" aria-label="Chapter video walkthroughs"><strong>Videos</strong>${lessons.local.map(v => `<a href="#video-${v.id}">${esc(v.short)} · ${v.runtime}</a>`).join("")}</nav>` : ""}
+  <nav class="reader-tools" aria-label="Page resources">${tools.join("")}</nav></div>${lessons.local.length > 1 ? `\n  <nav class="wrap chapter-videos" id="chapter-videos" aria-label="Chapter videos"><strong>Videos</strong>${lessons.local.map(v => `<a href="#video-${v.id}">${esc(v.short)} · ${v.runtime}</a>`).join("")}</nav>` : ""}
   <div class="wrap reader-layout"><aside class="reader-rail">
   <div class="desktop-contents"><p class="rail-title">On this page</p><nav aria-label="On this page">${tocLinks}</nav></div>
   <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page">${tocLinks}</nav></details>

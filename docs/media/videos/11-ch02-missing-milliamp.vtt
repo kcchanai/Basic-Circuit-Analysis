@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00:02.380 --> 00:00:04.179
+[Detective] It was raining again.
+
+00:00:04.220 --> 00:00:07.979
+At the corner of First and Ohm,
+the numbers didn't add up.
+
+00:00:08.766 --> 00:00:11.412
+[Dispatcher] Detective,
+we've got trouble at junction A.
+
+00:00:11.453 --> 00:00:13.413
+Three milliamps in from the west.
+
+00:00:14.200 --> 00:00:15.683
+[Detective] And the east branch?
+
+00:00:16.470 --> 00:00:18.129
+[Dispatcher] Four milliamps out.
+
+00:00:18.170 --> 00:00:20.689
+The south branch has
+a reference arrow pointing away
+
+00:00:20.730 --> 00:00:23.035
+from the junction. No reading.
+
+00:00:23.822 --> 00:00:28.279
+[Detective] Three in. Four out.
+Somebody owes this town a milliamp.
+
+00:00:29.066 --> 00:00:31.500
+[Dispatcher] Remember,
+the arrow just tells you which
+
+00:00:31.541 --> 00:00:34.208
+direction counts as
+positive for that meter.
+
+00:00:34.995 --> 00:00:37.554
+[Detective] Your call.
+Does the missing current really
+
+00:00:37.595 --> 00:00:44.805
+flow out of the junction, or into it?
+
+00:00:44.955 --> 00:00:47.694
+[Detective] Into it.
+Let's reconstruct the scene.
+
+00:00:47.735 --> 00:00:51.119
+At a node, we count incoming
+currents as positive.
+
+00:00:51.906 --> 00:00:54.057
+[Dispatcher] Three in gives plus three.
+
+00:00:54.098 --> 00:00:56.137
+Four out gives minus four.
+
+00:00:56.178 --> 00:01:00.353
+The arrow for the unknown points
+out, so subtract that current.
+
+00:01:01.140 --> 00:01:04.015
+[Detective] Kirchhoff's current
+law puts the sum at zero.
+
+00:01:04.056 --> 00:01:08.615
+Three minus four minus I sub
+X equals zero, in milliamps.
+
+00:01:09.402 --> 00:01:12.446
+[Dispatcher] So I sub X
+is negative one milliamp.
+
+00:01:12.487 --> 00:01:14.963
+The real current goes against the arrow!
+
+00:01:15.749 --> 00:01:19.168
+[Detective] Four in. Four
+out. No missing milliamp.
+
+00:01:19.209 --> 00:01:20.709
+It came in through the back door.
+
+00:01:21.496 --> 00:01:27.400
+[Dispatcher] Turn just the reference arrow
+around. What would the meter say now?

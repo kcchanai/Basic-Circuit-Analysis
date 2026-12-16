@@ -1498,12 +1498,20 @@ body:has(.figure-viewer[open]) {overflow:hidden;}
 .video-index-item time { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-nums; }
 .video-index-icon { background: #d8eeea; color: var(--teal-dark); text-align: center; line-height: 2.45rem; width:2.45rem; border-radius: 50%; padding-left:.14rem; font-size:.95rem; }
 .video-index small { margin-bottom:.28rem; }
+[data-break="court"] { --short-bg: #fff1df; --short-ink: #8c3026; --short-line: #bb4237; }
+[data-break="noir"] { --short-bg: #e8f2f5; --short-ink: #183e50; --short-line: #23596d; }
+[data-break="magic"] { --short-bg: #fbecf6; --short-ink: #682450; --short-line: #96376d; }
+[data-break="hotel"] { --short-bg: #e8f6ff; --short-ink: #15477b; --short-line: #2777be; }
+[data-break="lab"] { --short-bg: #e7f6fb; --short-ink: #15506a; --short-line: #168daf; }
+[data-break="clay"] { --short-bg: #ecf7e5; --short-ink: #1d542a; --short-line: #478547; }
+#videos h3 { margin-block: 1.8rem .7rem; }
 [data-break="anime"] { --short-bg: #fff4de; --short-ink: #89360e; --short-line: #e8943e; }
 [data-break="pixel"] { --short-bg: #f2efff; --short-ink: #503696; --short-line: #8763df; }
 .video-lesson[data-break] header {
   background: var(--short-bg);
   border-top: .28rem solid var(--short-line);
 }
+.video-lesson[data-break] .lesson-kicker { text-wrap: balance; }
 .video-lesson[data-break] .lesson-kicker,
 .video-index-item[data-break] small { color: var(--short-ink); }
 .video-index-item[data-break] .video-index-icon { color: var(--short-ink); background: var(--short-bg); }

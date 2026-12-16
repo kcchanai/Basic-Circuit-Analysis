@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:02.380 --> 00:00:04.339
+[Nova] Temporal lab online.
+
+00:00:04.380 --> 00:00:09.012
+Today we freeze time at the exact
+instant a switch changes position.
+
+00:00:09.752 --> 00:00:13.351
+[Sol] Two experiments.
+A capacitor, an inductor,
+
+00:00:13.392 --> 00:00:16.222
+and a clock that stops
+at two milliseconds.
+
+00:00:16.962 --> 00:00:19.149
+[Nova] We're between
+the capacitor plates.
+
+00:00:19.190 --> 00:00:23.907
+See the electric field? More separated
+charge means a larger voltage here.
+
+00:00:24.647 --> 00:00:29.186
+[Sol] Start at one volt. Two milliamps
+flow into the positive terminal.
+
+00:00:29.227 --> 00:00:31.567
+The voltage climbs to three volts.
+
+00:00:32.307 --> 00:00:35.671
+[Nova] Freeze! The switch is
+about to reverse the current.
+
+00:00:36.411 --> 00:00:39.730
+[Sol] What will the capacitor
+voltage be immediately afterward?
+
+00:00:39.771 --> 00:00:48.281
+Will it flip, fall to zero,
+or stay at three volts?
+
+00:00:48.431 --> 00:00:50.990
+[Nova] Still three volts.
+Watch the traces.
+
+00:00:51.031 --> 00:00:54.571
+Current jumps, and the slope
+of voltage changes direction.
+
+00:00:55.311 --> 00:00:58.450
+[Sol] Voltage changes with
+the accumulated charge.
+
+00:00:58.491 --> 00:01:03.468
+A finite current needs time to transfer
+that charge. The voltage can't jump.
+
+00:01:04.208 --> 00:01:07.228
+[Nova] Reset the clock.
+Take us inside the coil.
+
+00:01:07.969 --> 00:01:12.011
+[Sol] Here's the magnetic field.
+Current starts at fifty milliamps.
+
+00:01:12.052 --> 00:01:16.255
+With one volt across the coil,
+it climbs to a hundred fifty milliamps.
+
+00:01:16.995 --> 00:01:19.714
+[Nova] Two milliseconds.
+Reverse the voltage.
+
+00:01:19.755 --> 00:01:21.695
+Does the current reverse immediately?
+
+00:01:22.435 --> 00:01:25.278
+[Sol] No. It's still
+a hundred fifty milliamps.
+
+00:01:25.319 --> 00:01:30.103
+Now it slopes downward. A finite voltage
+needs time to change the current.
+
+00:01:30.843 --> 00:01:35.162
+[Nova] Compare both switches.
+Capacitor voltage stays continuous.
+
+00:01:35.203 --> 00:01:39.859
+Inductor current stays continuous.
+Each trace bends at the switch.
+
+00:01:40.599 --> 00:01:43.314
+[Sol] An instantaneous jump
+would require an impulse
+
+00:01:43.355 --> 00:01:47.575
+of current for the capacitor, or an
+impulse of voltage for the inductor.
+
+00:01:48.315 --> 00:01:51.359
+[Nova] Your turn at the controls.
+Freeze each switch.
+
+00:01:51.400 --> 00:01:55.400
+Which trace changes sign first?
