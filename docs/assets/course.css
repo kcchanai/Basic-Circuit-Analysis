@@ -1499,6 +1499,10 @@ body:has(.figure-viewer[open]) {overflow:hidden;}
 .video-index-icon { background: #d8eeea; color: var(--teal-dark); text-align: center; line-height: 2.45rem; width:2.45rem; border-radius: 50%; padding-left:.14rem; font-size:.95rem; }
 .video-index small { margin-bottom:.28rem; }
 #videos h3 { margin-block: 1.8rem .7rem; }
+.lesson-experiment { margin: 1rem 0 1.5rem; border: 1px solid #9ccbc4; border-left: 5px solid var(--teal); border-radius: .65rem; padding: 1rem 1.3rem; background: #f4faf8; scroll-margin-top: 6rem; }
+.prose .lesson-experiment p { margin: .5rem 0; }
+.lesson-experiment summary { color: var(--teal-dark); font-weight: 650; cursor: pointer; }
+[data-break="cel"] { --short-bg: #ffede7; --short-ink: #8f3121; --short-line: #c9573a; }
 [data-break="blender"] { --short-bg: #e6f4ff; --short-ink: #12496c; --short-line: #3585ae; }
 [data-break="anime"] { --short-bg: #fff4de; --short-ink: #89360e; --short-line: #e8943e; }
 [data-break="pixel"] { --short-bg: #f2efff; --short-ink: #503696; --short-line: #8763df; }

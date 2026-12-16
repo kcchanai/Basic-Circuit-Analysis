@@ -3,6 +3,13 @@ import fs from "node:fs";
 // Each lesson has one full player. Other sections link to that same player.
 const source = (file) => new URL("./assets/videos/" + file, import.meta.url);
 const placement = {
+  "puppet-master": [
+    "chapter",
+    2,
+    "dependent-sources-and-their-four-types",
+    "try-puppet-master",
+    "Echo’s diamond sets an output voltage. Can you predict what happens when the sensor changes sign?"
+  ],
   "probe-swap": [
     "chapter",
     1,
@@ -118,6 +125,26 @@ const placement = {
 };
 // Original shorts use a cast, a visual transcript and an optional follow-up.
 const shorts = {
+  "puppet-master": {
+    "style": "cel",
+    "action": "Try the new load",
+    "followUp": "Keep the control at −1 V and double the load resistance. Decide which quantities must stay fixed.",
+    "format": "Cel shading",
+    "credit": "ElevenLabs AI voices. Charlie plays Echo and Sarah plays Rae.",
+    "predictFirst": true,
+    "visuals": {
+      "1": "The plus and minus inside the diamond mark the reference polarity of a voltage source.",
+      "2": "The label 3vₓ links the measured voltage at A to the output at B. The dashed guide is not a wire.",
+      "4": "The diamond sets +6 V across 2 kΩ. The downward reference current is +3 mA.",
+      "5": "The sensor changes to −1 V. The reference marks at A and B stay fixed.",
+      "8": "The reference arrow points down while the actual current of 1.5 mA flows up."
+    },
+    "experiment": [
+      "Change the load",
+      "An ideal source sets the output to three times the control voltage. The control is −1 V and the new load is 4 kΩ. Predict the output and the signed downward load current.",
+      "The source still sets 3 × (−1 V) = −3 V. The current is (−3 V) ÷ (4 kΩ) = −0.75 mA. It flows upward at half its previous magnitude."
+    ]
+  },
   "probe-swap": {
     "style": "blender",
     "action": "Swap the voltage probes",
@@ -378,7 +405,12 @@ function player(lesson, route, relative, esc) {
     <details><summary>Transcript and captions</summary>
       <div class="lesson-text"><p class="lesson-credit">${film?.credit ?? "Narrated with the ElevenLabs Mentor AI voice."} <a href="${src}.vtt" download>Download captions</a></p>${paragraphs}</div>
     </details>
-  </section>`;
+  </section>${film?.experiment ? `
+  <div class="lesson-experiment" id="${lesson.figure}">
+    <strong>${esc(film.experiment[0])}</strong>
+    <p>${esc(film.experiment[1])}</p>
+    <details><summary>Check your prediction</summary><p>${esc(film.experiment[2])}</p></details>
+  </div>` : ""}`;
 }
 
 function insert(body, id, fragment, beforeParagraph = false) {

@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:02.380 --> 00:00:06.459
+[Rae] Curtain up! Echo,
+you're a dependent voltage source.
+
+00:00:06.500 --> 00:00:09.699
+Your stage cue is the voltage
+across the sensor.
+
+00:00:09.989 --> 00:00:12.908
+[Echo] I see a diamond
+with a plus and a minus.
+
+00:00:12.949 --> 00:00:15.731
+I set a voltage. Who pulls my strings?
+
+00:00:16.021 --> 00:00:19.520
+[Rae] Look beside the diamond.
+Three times the sensor voltage.
+
+00:00:19.561 --> 00:00:24.327
+That's the rule. No extra wire carries
+current between the two top nodes.
+
+00:00:24.617 --> 00:00:28.899
+[Echo] Two volts at the sensor.
+Three times two gives me six volts.
+
+00:00:29.189 --> 00:00:31.363
+[Rae] The load is two kilohms.
+
+00:00:31.404 --> 00:00:35.314
+Six volts across it drives three
+milliamps down through the resistor.
+
+00:00:35.604 --> 00:00:38.139
+[Echo] Switch the sensor
+to minus one volt.
+
+00:00:38.180 --> 00:00:47.028
+Leave the reference marks alone.
+What voltage should I produce now?
+
+00:00:47.178 --> 00:00:50.807
+[Rae] Three times negative one.
+That's minus three volts.
+
+00:00:50.848 --> 00:00:54.103
+The top terminal is now
+three volts below the bottom.
+
+00:00:54.393 --> 00:00:56.515
+[Echo] My plus sign stays up there?
+
+00:00:56.805 --> 00:00:58.809
+[Rae] Yes. It's our reference.
+
+00:00:58.850 --> 00:01:00.929
+With the current arrow
+still pointing down,
+
+00:01:00.970 --> 00:01:05.390
+we get minus one point five milliamps.
+Actual current flows up.
+
+00:01:05.680 --> 00:01:10.039
+[Echo] New scene. Same sensor voltage,
+but double the load resistance.
+
+00:01:10.080 --> 00:01:15.400
+Does my output voltage change?
+What about the current?
