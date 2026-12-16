@@ -3,6 +3,13 @@ import fs from "node:fs";
 // Each lesson has one full player. Other sections link to that same player.
 const source = (file) => new URL("./assets/videos/" + file, import.meta.url);
 const placement = {
+  "circuit-disguise": [
+    "chapter",
+    3,
+    "reduce-by-connections",
+    "try-circuit-disguise",
+    "Mina turns one resistor a quarter turn while the wires stay attached. Track the two ends of each resistor to decide what changed."
+  ],
   "puppet-master": [
     "chapter",
     2,
@@ -125,6 +132,26 @@ const placement = {
 };
 // Original shorts use a cast, a visual transcript and an optional follow-up.
 const shorts = {
+  "circuit-disguise": {
+    "style": "miniature",
+    "action": "Check the open branch",
+    "followUp": "Compare a change of position with a change of connection. Trace both ends from A and B before combining resistors.",
+    "format": "Stop-motion miniature",
+    "credit": "ElevenLabs AI voices. Laura plays Mina and George plays Sol.",
+    "predictFirst": true,
+    "visuals": {
+      "1": "A 6 kΩ resistor sits above a green 3 kΩ resistor. Gold leads connect one end of each resistor to A. Blue leads connect both other ends to B.",
+      "2": "The green resistor slides right and turns upright. Neither lead comes loose.",
+      "5": "Two blue markers pick out the ends that still connect to B.",
+      "6": "With A at 6 V and B at zero, 1 mA flows through the 6 kΩ branch and 2 mA through the 3 kΩ branch.",
+      "8": "With the supply removed, the blue lead lifts away from the lower end of the 3 kΩ resistor."
+    },
+    "experiment": [
+      "Lift one lead",
+      "First, both resistors span A and B. Then the supply is removed and the green 3 kΩ resistor is disconnected at one end. What resistance is left between A and B?",
+      "Only the 6 kΩ branch still connects A to B. The open branch carries no current. The resistance rises from 2 kΩ to 6 kΩ. Rotating the resistor alone left the original 2 kΩ unchanged."
+    ]
+  },
   "puppet-master": {
     "style": "cel",
     "action": "Try the new load",

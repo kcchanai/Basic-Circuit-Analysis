@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00:02.380 --> 00:00:06.419
+[Mina] I can disguise this circuit
+without disconnecting a single wire.
+
+00:00:06.460 --> 00:00:08.207
+Watch the green resistor.
+
+00:00:08.497 --> 00:00:11.416
+[Sol] Both resistors run from A to B.
+
+00:00:11.457 --> 00:00:16.404
+Six kilohms on top, three
+kilohms below. A parallel pair.
+
+00:00:16.694 --> 00:00:20.006
+[Mina] I'll slide the green one
+over and turn it a quarter turn.
+
+00:00:20.047 --> 00:00:21.706
+Now they look like a corner.
+
+00:00:21.996 --> 00:00:24.709
+[Sol] What do we have now?
+A series connection,
+
+00:00:24.750 --> 00:00:32.160
+a parallel connection, or neither?
+
+00:00:32.310 --> 00:00:37.105
+[Mina] Trace the gold wires from A.
+They still reach one end of each resistor.
+
+00:00:37.395 --> 00:00:40.894
+[Sol] And the blue wires connect
+both remaining ends to B.
+
+00:00:40.935 --> 00:00:43.635
+Same two nodes. Still parallel!
+
+00:00:43.925 --> 00:00:45.869
+[Mina] Put six volts across the pair.
+
+00:00:45.910 --> 00:00:50.973
+The six kilohm path carries one milliamp.
+The three kilohm path carries two.
+
+00:00:51.263 --> 00:00:53.502
+[Sol] Together, three milliamps.
+
+00:00:53.543 --> 00:00:57.243
+Six volts divided by three
+milliamps gives two kilohms.
+
+00:00:57.533 --> 00:01:02.169
+[Mina] One last trick. I actually
+disconnect one end of the green resistor.
+
+00:01:02.210 --> 00:01:07.400
+What resistance will you
+measure between A and B now?

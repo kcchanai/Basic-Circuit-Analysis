@@ -320,5 +320,24 @@
       56.805,
       65.68
     ]
+  },
+  {
+    "id": "circuit-disguise",
+    "slug": "18-ch03-circuit-disguise",
+    "title": "The Circuit in Disguise",
+    "seconds": 68,
+    "replay": 21.65,
+    "pause": 27.21,
+    "parts": [
+      2.38,
+      8.497,
+      16.694,
+      21.996,
+      32.31,
+      37.395,
+      43.925,
+      51.263,
+      57.533
+    ]
   }
 ]
