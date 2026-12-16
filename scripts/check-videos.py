@@ -39,6 +39,11 @@ def run(browser, base, width, shots, only=None):
         panel = page.locator(label)
         expect(panel).to_be_visible()
         v = panel.locator("video")
+        cc = panel.locator(".lesson-toggle")
+        captions = panel.locator(".lesson-captions")
+        expect(cc).to_have_attribute("aria-pressed", "false")
+        expect(captions).to_be_hidden()
+        assert v.evaluate("v=>!v.querySelector('track').default && v.textTracks[0].mode==='disabled'")
         assert v.get_attribute("preload") == "none"
         assert v.evaluate("v=>v.paused && !v.autoplay && v.controls && v.playsInline")
         assert v.evaluate("async v=>{const i=new Image();i.src=v.poster;await i.decode();return i.naturalWidth===960}")
@@ -61,11 +66,21 @@ def run(browser, base, width, shots, only=None):
         assert abs(v.evaluate("v=>v.duration")-clip["seconds"]) < .16
         assert abs(v.evaluate("v=>v.currentTime") - clip["replay"]) < 2.4
         v.evaluate("(v,t)=>{v.pause();v.currentTime=t+2.5}",clip["pause"])
+        page.wait_for_function("v=>!v.seeking && v.readyState>=2",arg=handle)
+        expect(cc).to_have_attribute("aria-pressed", "false")
+        expect(captions).to_be_hidden()
+        assert v.evaluate("v=>v.textTracks[0].mode==='disabled'")
+        if clip["id"]=="nodes":
+            v.evaluate("v=>v.requestFullscreen()")
+            page.wait_for_function("v=>document.fullscreenElement===v",arg=handle)
+            assert v.evaluate("v=>v.textTracks[0].mode==='disabled'")
+            page.evaluate("document.exitFullscreen()")
+            expect(captions).to_be_hidden()
+        cc.click()
+        expect(cc).to_have_attribute("aria-pressed", "true")
         page.wait_for_function("v=> !v.seeking && v.readyState>=2 && v.textTracks[0]?.activeCues?.length",arg=handle)
         cue=v.evaluate("v=>v.textTracks[0].activeCues[0].text")
         assert "?" in cue, cue
-        cc = panel.locator(".lesson-toggle")
-        captions = panel.locator(".lesson-captions")
         expect(captions).to_be_visible()
         assert captions.bounding_box()["y"] >= v.bounding_box()["y"] + v.bounding_box()["height"] - 1
         expect(captions).to_contain_text("?")
@@ -73,6 +88,8 @@ def run(browser, base, width, shots, only=None):
             panel.screenshot(path=shots/f"paused-{width}.png")
         cc.click()
         expect(captions).to_be_hidden()
+        expect(cc).to_have_attribute("aria-pressed", "false")
+        assert v.evaluate("v=>v.textTracks[0].mode==='disabled'")
         cc.click()
         expect(captions).to_be_visible()
         if clip["id"]=="nodes":
@@ -95,7 +112,7 @@ def run(browser, base, width, shots, only=None):
             activity.click()
             assert v.evaluate("v=>v.paused")
             assert page.url.endswith(activity.get_attribute("href"))
-        print(width,clip['slug'],clip['seconds'],'s, playback, captions, replay, transcript, figure OK',flush=True)
+        print(width,clip['slug'],clip['seconds'],'s, playback, captions off by default, CC toggle, replay, transcript, figure OK',flush=True)
     assert not errors,errors
     page.close()
 

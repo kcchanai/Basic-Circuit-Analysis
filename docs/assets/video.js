@@ -16,11 +16,10 @@
       label.className = "lesson-toggle";
       label.setAttribute("aria-label", "English captions");
       label.title = "Show or hide English captions";
-      label.setAttribute("aria-pressed", "true");
       section.querySelector(".lesson-actions").prepend(label);
       media.after(strip);
       let started = false;
-      let captions = true;
+      let captions = false;
       let full = false;
       function paint() {
         strip.hidden = !started || !captions || full || track.mode !== "hidden" || media.ended;

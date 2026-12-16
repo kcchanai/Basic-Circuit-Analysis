@@ -558,7 +558,7 @@ function player(lesson, route, relative, esc) {
       <p>${esc(lesson.prompt)}</p></header>
     <video width="1920" height="1080" controls playsinline preload="none" poster="${src}.jpg"
       aria-labelledby="${key}-title" src="${src}.mp4">
-      <track kind="captions" srclang="en" label="English" default src="data:text/vtt;base64,${lesson.track}">
+      <track kind="captions" srclang="en" label="English" src="data:text/vtt;base64,${lesson.track}">
       <a href="${src}.mp4">Open the MP4</a>
     </video>
     ${film ? `<p class="lesson-follow"><strong>After watching</strong> ${esc(film.followUp)}</p>\n    ` : ""}<div class="lesson-actions">
