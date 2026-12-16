@@ -379,5 +379,25 @@
       65.57,
       73.04
     ]
+  },
+  {
+    "id": "energy-deposit",
+    "slug": "21-ch06-energy-deposit",
+    "title": "Energy on Deposit",
+    "seconds": 87,
+    "replay": 32.11,
+    "pause": 40.937,
+    "parts": [
+      2.38,
+      8.9,
+      15.885,
+      24.505,
+      32.463,
+      46.037,
+      53.701,
+      62.434,
+      69.127,
+      77.298
+    ]
   }
 ]

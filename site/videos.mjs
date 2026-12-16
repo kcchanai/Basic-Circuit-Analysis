@@ -3,6 +3,13 @@ import fs from "node:fs";
 // Each lesson has one full player. Other sections link to that same player.
 const source = (file) => new URL("./assets/videos/" + file, import.meta.url);
 const placement = {
+  "energy-deposit": [
+    "chapter",
+    6,
+    "inductors-and-magnetic-field-energy",
+    "try-energy-deposit",
+    "Can two very different fields store exactly the same energy? Compare a charged capacitor with a current-carrying coil."
+  ],
   "sensor-rescue": [
     "chapter",
     5,
@@ -146,6 +153,27 @@ const placement = {
 };
 // Original shorts use a cast, a visual transcript and an optional follow-up.
 const shorts = {
+  "energy-deposit": {
+    "style": "blender",
+    "action": "Halve the coil current",
+    "followUp": "Keep the 20 mH inductor and let the current decrease through a circuit that allows it to keep flowing. Separate the energy left in the field from the energy the coil delivers.",
+    "format": "Blender 3D",
+    "credit": "ElevenLabs AI voices. Bella plays Val and Charlie plays Max.",
+    "predictFirst": true,
+    "visuals": {
+      "1": "Cyan arrows point from the positive upper plate toward the negative lower plate. These arrows show electric field direction.",
+      "2": "At 10 V the 2 µF capacitor stores 100 µJ.",
+      "3": "Gold curves depict closed magnetic field lines passing through the coil and returning outside it.",
+      "5": "The values convert to 0.020 H and 0.100 A.",
+      "6": "Both displays show 100 µJ.",
+      "8": "Four blocks of 100 µJ each replace the original single block when the voltage reaches 20 V."
+    },
+    "experiment": [
+      "Track the energy leaving the coil",
+      "An ideal 20 mH coil stores 100 µJ at 100 mA. Its current falls to 50 mA. How much energy remains, and how much has the coil returned to the circuit?",
+      "Halving current leaves (½)² = ¼ of the original energy. The coil retains 25 µJ and delivers 100 µJ − 25 µJ = 75 µJ to the rest of the circuit."
+    ]
+  },
   "sensor-rescue": {
     "style": "cel",
     "action": "Change the recorder",
