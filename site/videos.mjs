@@ -112,15 +112,15 @@ const placement = {
 // Original shorts use a cast, a visual transcript and an optional follow-up.
 const shorts = {
   "battery-trial": {
-    style: "court",
-    format: "Cartoon",
+    style: "anime",
+    format: "Anime",
     credit: "ElevenLabs AI voices. George plays the judge, Sarah the prosecutor and Callum the defense attorney.",
     action: "Try the battery self-check",
     followUp: "Keep the arrow pointing into the positive terminal. Compare +20 mA with −20 mA. How is this different from turning the probe around?",
     visuals: {
       2: "The battery is marked + at the top. The arrow points into that terminal. At 5 V and +20 mA, the absorbed power is +100 mW.",
-      4: "The purple probe arrow reverses. The voltage leads stay fixed.",
-      6: "The moving dots still travel toward the top terminal. The purple arrow points the other way.",
+      3: "The gold reference arrow reverses as the attorney turns the probe. The voltage leads stay fixed.",
+      6: "The dots on the green arrow show actual current entering the top terminal. The gold reference arrow points up, in the opposite direction.",
       8: "For the arrow entering the minus terminal, absorbed power is −vi. The calculation is −(5 V)(−20 mA) = +100 mW.",
       10: "The four signed pairs are (+5 V, +20 mA), (+5 V, −20 mA), (−5 V, +20 mA) and (−5 V, −20 mA). Use vi, −vi, −vi and vi respectively. All give +100 mW.",
       12: "The probe points into + again. This time the moving dots reverse.",
@@ -140,14 +140,14 @@ const shorts = {
     },
   },
   "circuit-illusion": {
-    style: "magic",
-    format: "Stop-motion",
+    style: "pixel",
+    format: "Pixel art",
     credit: "ElevenLabs AI voices. Charlie plays the magician and Laura the skeptic.",
     action: "Swap the supplies",
     followUp: "Try the 1 kΩ load. Predict the sensor voltage, switch among all three supplies and compare their source currents. Which readings stay the same?",
     visuals: {
       1: "A 9 V source feeds a 3 kΩ series resistor. A 6 kΩ resistor and the 2 kΩ sensor connect from P to ground.",
-      3: "A 6 V source and a 2 kΩ series resistor replace the original supply. The sensor still draws 1.5 mA at 3 V.",
+      3: "The curtain lifts to reveal a 6 V source and a 2 kΩ series resistor. The gold sensor stays connected. The sensor still draws 1.5 mA at 3 V.",
       5: "A 3 mA source in parallel with 2 kΩ gives the same load readings.",
       7: "Changing the load to 4 kΩ gives 4 V and 1 mA in all three cases.",
       9: "With the sensor removed, the divider gives 9 V × 6/(3 + 6) = 6 V.",
