@@ -1498,8 +1498,6 @@ body:has(.figure-viewer[open]) {overflow:hidden;}
 .video-index-item time { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-nums; }
 .video-index-icon { background: #d8eeea; color: var(--teal-dark); text-align: center; line-height: 2.45rem; width:2.45rem; border-radius: 50%; padding-left:.14rem; font-size:.95rem; }
 .video-index small { margin-bottom:.28rem; }
-[data-break="lab"] { --short-bg: #e7f6fb; --short-ink: #15506a; --short-line: #168daf; }
-[data-break="clay"] { --short-bg: #ecf7e5; --short-ink: #1d542a; --short-line: #478547; }
 #videos h3 { margin-block: 1.8rem .7rem; }
 [data-break="anime"] { --short-bg: #fff4de; --short-ink: #89360e; --short-line: #e8943e; }
 [data-break="pixel"] { --short-bg: #f2efff; --short-ink: #503696; --short-line: #8763df; }
