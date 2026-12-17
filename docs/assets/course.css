@@ -1504,6 +1504,7 @@ body:has(.figure-viewer[open]) {overflow:hidden;}
 .lesson-experiment summary { color: var(--teal-dark); font-weight: 650; cursor: pointer; }
 [data-break="cel"] { --short-bg: #ffede7; --short-ink: #8f3121; --short-line: #c9573a; }
 [data-break="miniature"] { --short-bg: #e2f5ea; --short-ink: #13513d; --short-line: #328b70; }
+[data-break="motion-comic"] { --short-bg: #def8f4; --short-ink: #0e343b; --short-line: #13776e; }
 [data-break="blueprint"] { --short-bg: #e7f0ff; --short-ink: #213f76; --short-line: #4577aa; }
 [data-break="blender"] { --short-bg: #e6f4ff; --short-ink: #12496c; --short-line: #3585ae; }
 [data-break="anime"] { --short-bg: #fff4de; --short-ink: #89360e; --short-line: #e8943e; }
