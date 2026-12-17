@@ -189,6 +189,7 @@ const placement = {
 // Original shorts use a cast, a visual transcript and an optional follow-up.
 const shorts = {
   "damping-dial": {
+    order: -1,
     "style": "miniature",
     "action": "Turn both dials down",
     "followUp": "Reset both circuits to critical damping, then turn each resistance down to half its critical value. Compare the two damping coefficients.",
@@ -423,6 +424,7 @@ const shorts = {
     ]
   },
   "probe-swap": {
+    order: -1,
     "style": "blender",
     "action": "Swap the voltage probes",
     "followUp": "First answer Kit’s sensor question. In the model, keep the current arrow fixed and move the positive probe from A to B. Which sign changes?",
@@ -580,7 +582,12 @@ const related = {
 };
 const clock = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 
+const playlist = "https://www.youtube.com/playlist?list=PLOwHQTrtBDe4";
+const youtubeIds = new Set();
 export const videos = JSON.parse(fs.readFileSync(source("index.json"), "utf8")).map((row) => {
+  if (!/^[A-Za-z0-9_-]{11}$/.test(row.youtube ?? "") || youtubeIds.has(row.youtube))
+    throw new Error("Missing, invalid or duplicate YouTube ID for " + row.slug);
+  youtubeIds.add(row.youtube);
   const [kind, number, heading, figure, prompt] = placement[row.id];
   const label = (kind === "chapter" ? "Chapter " : "Week ") + number;
   const vtt = fs.readFileSync(source(row.slug + ".vtt"), "utf8").replaceAll("\r", "");
@@ -626,7 +633,7 @@ export const videos = JSON.parse(fs.readFileSync(source("index.json"), "utf8")).
     sections,
     short: shortTitles[row.id] ?? row.title,
     runtime: clock(row.seconds),
-    track: Buffer.from(vtt).toString("base64"),
+    cues,
   };
 });
 
@@ -648,7 +655,8 @@ export function videoDirectory(chapters, labs, route, relative, esc) {
   return `<section class="guide-block" id="videos"><h2>Video library</h2>
     <p>Use the five-second pause to make a prediction. Replay the question or jump to a moment in the transcript, then test your reasoning on the page.</p>
     <h3>Circuit Break</h3>
-    <p>Choose an optional animated story, make a prediction during the pause, then try the follow-up in the chapter.</p>
+    <p>Choose a story to watch with its practice activity, or <a href="${playlist}" target="_blank" rel="noopener">watch the Circuit Break playlist on YouTube</a>. Videos need an internet connection. You can read the transcripts and try the activities without streaming.</p>
+    <p>To keep the circuit labels visible, turn off CC inside the YouTube player and select <strong>CC below</strong> on the textbook page. In full screen, use YouTube’s own caption control.</p>
     <div class="video-index">${animations.map(card).join("")}</div>
     <h3>Worked examples and lab walkthroughs</h3>
     <div class="video-index">${walkthroughs.map(card).join("")}</div></section>`;
@@ -693,31 +701,35 @@ function recorderComparison(next) {
 function player(lesson, route, relative, esc, chapters, labs) {
   const src = relative(route, "media/videos/" + lesson.slug);
   const key = "video-" + lesson.id;
+  const watch = "https://www.youtube.com/watch?v=" + lesson.youtube;
+  const at = time => watch + "&amp;t=" + Math.floor(time) + "s";
   const film = lesson.shortFilm;
   const coil = lesson.id === "frozen-switch" ? lesson.parts[8] : null;
   const paragraphs = lesson.sections
     .map(
       ({ start, text }, i) =>
-        `<p><a class="lesson-seek" href="${src}.mp4#t=${start}" data-time="${Math.max(0, start - 0.08).toFixed(2)}" aria-label="Play section ${i + 1} at ${clock(start)}">${clock(start)}</a> ${esc(text)}${film?.visuals[i] ? ` <em class="lesson-scene">${esc(film.visuals[i])}</em>` : ""}</p>`,
+        `<p><a class="lesson-seek" href="${at(start)}" target="_blank" rel="noopener" data-time="${Math.max(0, start - 0.08).toFixed(2)}" aria-label="Play section ${i + 1} at ${clock(start)}">${clock(start)}</a> ${esc(text)}${film?.visuals[i] ? ` <em class="lesson-scene">${esc(film.visuals[i])}</em>` : ""}</p>`,
     )
     .join("");
-  // A data track works both on GitHub Pages and when a student opens the saved site with file://.
+  // Timestamp links also work when JavaScript is off or a chapter opens via file://.
   return `<section id="${key}" class="video-lesson"${film ? ` data-break="${film.style}"` : ""} aria-labelledby="${key}-title">
     <header><div class="lesson-kicker">${film ? `Circuit Break <span>·</span> ${film.format}` : "Video walkthrough"} <span>·</span> ${lesson.runtime}</div>
       <strong id="${key}-title">${esc(lesson.title)}</strong>
       <p>${esc(lesson.prompt)}</p></header>
-    <video width="1920" height="1080" controls playsinline preload="none" poster="${src}.jpg"
-      aria-labelledby="${key}-title" src="${src}.mp4">
-      <track kind="captions" srclang="en" label="English" src="data:text/vtt;base64,${lesson.track}">
-      <a href="${src}.mp4">Open the MP4</a>
-    </video>
+    <div class="lesson-player" data-youtube="${lesson.youtube}" data-cues="${esc(JSON.stringify(lesson.cues))}">
+      <a class="lesson-poster" href="${watch}" target="_blank" rel="noopener" data-time="0" aria-label="Play ${esc(lesson.title)} using YouTube">
+        <img src="${src}.jpg" width="960" height="540" loading="lazy" alt="">
+        <span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2L18 10 5 18Z" fill="currentColor"/></svg>Play video</span>
+      </a>
+    </div>
+    <p class="lesson-status" role="status" hidden></p>
     ${film ? `<p class="lesson-follow"><strong>After watching</strong> ${esc(film.followUp)}</p>\n    ` : ""}<div class="lesson-actions">
-      <a href="${src}.mp4#t=${lesson.replay}" data-time="${lesson.replay}">${esc(film?.replays?.[0] ?? "Replay prediction")}</a>${lesson.secondReplay ? `
-      <a href="${src}.mp4#t=${lesson.secondReplay}" data-time="${lesson.secondReplay}">${esc(film.replays[1])}</a>` : ""}
+      <a href="${at(lesson.replay)}" target="_blank" rel="noopener" data-time="${lesson.replay}">${esc(film?.replays?.[0] ?? "Replay prediction")}</a>${lesson.secondReplay ? `
+      <a href="${at(lesson.secondReplay)}" target="_blank" rel="noopener" data-time="${lesson.secondReplay}">${esc(film.replays[1])}</a>` : ""}
       <a class="lesson-try" href="#${lesson.figure}"${lesson.kind === "chapter" ? " hidden" : ""}>${film?.action ?? "Try the figure"}</a>${coil == null ? "" : `
       <a class="lesson-try" href="#walk-coil" hidden>Try the inductor</a>
-      <a href="${src}.mp4#t=${coil}" data-time="${coil}">Replay the coil</a>`}
-      <a href="${src}.mp4" download>Download MP4</a>
+      <a href="${at(coil)}" target="_blank" rel="noopener" data-time="${coil}">Replay the coil</a>`}
+      <a class="lesson-watch" href="${watch}" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a>
     </div>
     <details><summary>Transcript and captions</summary>
       <div class="lesson-text"><p class="lesson-credit">${film?.credit ?? "Narrated with the ElevenLabs Mentor AI voice."} <a href="${src}.vtt" download>Download captions</a></p>${paragraphs}</div>

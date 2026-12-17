@@ -1,13 +1,75 @@
-"""Exercise the captioned lessons in the built site with Python Playwright and Chrome."""
+"""Check the textbook controls without generating repeated YouTube views.
+Pass --oembed to check public embed availability and channel ownership too.
+"""
 import argparse
 import json
+from contextlib import contextmanager
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urljoin
+from threading import Thread
+from urllib.parse import quote, urljoin, urlparse, parse_qs
+from urllib.request import urlopen
 
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 CLIPS = json.loads((ROOT / 'site/assets/videos/index.json').read_text('utf8'))
+PLAYLIST = 'https://www.youtube.com/playlist?list=PLOwHQTrtBDe4'
+
+
+@contextmanager
+def serve(base):
+    if base:
+        yield base.rstrip('/') + '/'
+        return
+
+    class Handler(SimpleHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+    handler = partial(Handler, directory=str(ROOT / 'docs'))
+    with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
+        Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            yield f'http://127.0.0.1:{server.server_port}/'
+        finally:
+            server.shutdown()
+
+
+def check_metadata(clip):
+    video = clip['youtube']
+    watch = 'https://www.youtube.com/watch?v=' + video
+    with urlopen('https://www.youtube.com/oembed?url=' + quote(watch, safe='') + '&format=json', timeout=20) as r:
+        result = json.load(r)
+    assert result['author_url'].lower() == 'https://www.youtube.com/@aaronhanai1941', result['author_url']
+    assert video in result['html'] and 'ece 211' in result['title'].lower(), result['title']
+
+
+# A deterministic playback clock exercises every jump and our own captions.
+# Neither the remote player nor the API loads in this test.
+TEST_API = """
+window.YT = {
+  PlayerState: { PLAYING: 1, ENDED: 0 },
+  Player: function (frame, { events }) {
+    const start = Number(new URL(frame.src).searchParams.get('start'));
+    const update = data => events.onStateChange({ target: this, data });
+    this.time = start;
+    this.state = 1;
+    this.getCurrentTime = () => this.time;
+    this.getPlayerState = () => this.state;
+    this.playVideo = () => update(this.state = 1);
+    this.pauseVideo = () => update(this.state = 2);
+    this.seekTo = t => { this.time = t; };
+    this.destroy = () => frame.remove();
+    this.fail = () => events.onError({ target: this, data: 101 });
+    window.lessonClock = this;
+    events.onReady({target: this});
+    update(1);
+  }
+};
+window.onYouTubeIframeAPIReady();
+"""
 
 
 def run(browser, base, width, shots, only=None):
@@ -15,26 +77,33 @@ def run(browser, base, width, shots, only=None):
     page.set_default_timeout(13000)
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
+    page.route("https://www.youtube.com/iframe_api",
+               lambda r: r.fulfill(content_type="application/javascript", body=TEST_API))
+    page.route("https://www.youtube-nocookie.com/embed/**",
+               lambda r: r.fulfill(content_type="text/html", body="<p>Test player</p>"))
     page.goto(urljoin(base, "index.html"))
     page.locator('a[href="study-guide.html#videos"]').click()
     menu = page.locator("#videos")
+    expect(menu.locator(f'a[href="{PLAYLIST}"]')).to_have_count(1)
     expect(menu.locator(".video-index-item")).to_have_count(len(CLIPS))
     stories = [c for c in CLIPS if c["id"] not in {"first-reading", "nodes", "meshes", "thevenin", "op-amp", "rc-cursors", "aladdin"}]
     expect(menu.locator(".video-index-item[data-break]")).to_have_count(len(stories))
     # Check the library against the chapter's actual list of published stories.
+    viewing_order = {}
     for chapter in range(1, 9):
         cards = menu.locator(f'a.video-index-item[data-break][href*="textbook/{chapter:02d}-"]')
         expected = [c for c in stories if f"-ch{chapter:02d}-" in c["slug"]]
         assert len(expected) >= 2
         expect(cards).to_have_count(len(expected))
         assert len(set(cards.evaluate_all("cards=>cards.map(c=>c.dataset.break)"))) == len(expected)
+        viewing_order[chapter] = cards.evaluate_all("cards=>cards.map(c=>c.hash)")
         if chapter == 3:
             ids = cards.evaluate_all("cards=>cards.map(c=>c.hash)")
             assert ids[:4] == ["#video-circuit-disguise", "#video-which-branch", "#video-sensor-mystery", "#video-choose-the-recorder"]
         if chapter == 4:
             ids = cards.evaluate_all("cards=>cards.map(c=>c.hash)")
             assert ids[:3] == ["#video-how-many-node-equations", "#video-moving-ground", "#video-circuit-illusion"]
-    urls = menu.locator("a").evaluate_all("els=>els.map(e=>e.href)")
+    urls = menu.locator(".video-index-item").evaluate_all("els=>els.map(e=>e.href)")
     assert len(set(urls)) == len(CLIPS)
     if shots:
         menu.screenshot(path=shots/f"library-{width}.png")
@@ -43,18 +112,30 @@ def run(browser, base, width, shots, only=None):
             continue
         label = "#video-" + clip["id"]
         url, = [u for u in urls if u.endswith(label)]
+        # A second fragment in the same chapter would retain the previous lesson's API.
+        page.goto("about:blank")
         page.goto(url)
+        if clip in stories:
+            chapter = int(clip["slug"].split("-")[1][2:])
+            assert page.locator(".video-lesson[data-break]").evaluate_all(
+                'els=>els.map(e=>"#"+e.id)') == viewing_order[chapter]
         panel = page.locator(label)
         expect(panel).to_be_visible()
-        v = panel.locator("video")
+        box = panel.locator(".lesson-player")
         cc = panel.locator(".lesson-toggle")
         captions = panel.locator(".lesson-captions")
+        video = clip["youtube"]
+        assert box.get_attribute("data-youtube") == video
+        assert page.locator(".lesson-player iframe, video, a[href*='.mp4']").count() == 0
+        assert page.locator("script[src*='youtube.com']").count() == 0
+        watch = "https://www.youtube.com/watch?v=" + video
+        expect(panel.locator(".lesson-watch")).to_have_attribute("href", watch)
+        expect(panel.locator(".lesson-poster")).to_have_attribute("href", watch)
         expect(cc).to_have_attribute("aria-pressed", "false")
         expect(captions).to_be_hidden()
-        assert v.evaluate("v=>!v.querySelector('track').default && v.textTracks[0].mode==='disabled'")
-        assert v.get_attribute("preload") == "none"
-        assert v.evaluate("v=>v.paused && !v.autoplay && v.controls && v.playsInline")
-        assert v.evaluate("async v=>{const i=new Image();i.src=v.poster;await i.decode();return i.naturalWidth===960}")
+        img = panel.locator("img")
+        img.scroll_into_view_if_needed()
+        assert img.evaluate("async i=>{await i.decode();return i.naturalWidth===960}")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
         assert panel.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
         activities = panel.locator(".lesson-try")
@@ -67,44 +148,32 @@ def run(browser, base, width, shots, only=None):
             expect(panel.locator(".lesson-credit")).to_contain_text("ElevenLabs")
         if shots:
             panel.screenshot(path=shots/f"{clip['id']}-{width}.png")
+        for anchor in panel.locator("a[data-time]").all():
+            assert anchor.get_attribute("href").startswith(watch)
+            params = parse_qs(urlparse(anchor.get_attribute("href")).query)
+            assert abs(float(params.get("t", ["0s"])[0][:-1]) - float(anchor.get_attribute("data-time"))) <= 1
         panel.locator(".lesson-actions a[data-time]").first.click()
-        handle=v.element_handle()
-        page.wait_for_function("el=>el.readyState>=2 && !el.paused && el.currentTime>0",arg=handle)
-        expect(v).to_have_js_property("videoWidth",1920)
-        assert abs(v.evaluate("v=>v.duration")-clip["seconds"]) < .16
-        assert abs(v.evaluate("v=>v.currentTime") - clip["replay"]) < 2.4
-        v.evaluate("(v,t)=>{v.pause();v.currentTime=t+2.5}",clip["pause"])
-        page.wait_for_function("v=>!v.seeking && v.readyState>=2",arg=handle)
-        expect(cc).to_have_attribute("aria-pressed", "false")
+        page.wait_for_function("!!window.lessonClock")
+        frame = box.locator("iframe")
+        src = urlparse(frame.get_attribute("src"))
+        assert src.netloc == "www.youtube-nocookie.com" and src.path == "/embed/" + video
+        assert int(parse_qs(src.query)["start"][0]) == int(clip["replay"])
+        assert frame.get_attribute("referrerpolicy") == "strict-origin-when-cross-origin"
+        rect = frame.bounding_box()
+        assert min(rect["height"], rect["width"]) >= 200
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+        page.evaluate("t => lessonClock.seekTo(t)",clip["pause"]+2.5)
         expect(captions).to_be_hidden()
-        assert v.evaluate("v=>v.textTracks[0].mode==='disabled'")
-        if clip["id"]=="nodes":
-            v.evaluate("v=>v.requestFullscreen()")
-            page.wait_for_function("v=>document.fullscreenElement===v",arg=handle)
-            assert v.evaluate("v=>v.textTracks[0].mode==='disabled'")
-            page.evaluate("document.exitFullscreen()")
-            expect(captions).to_be_hidden()
         cc.click()
         expect(cc).to_have_attribute("aria-pressed", "true")
-        page.wait_for_function("v=> !v.seeking && v.readyState>=2 && v.textTracks[0]?.activeCues?.length",arg=handle)
-        cue=v.evaluate("v=>v.textTracks[0].activeCues[0].text")
-        assert "?" in cue, cue
         expect(captions).to_be_visible()
-        assert captions.bounding_box()["y"] >= v.bounding_box()["y"] + v.bounding_box()["height"] - 1
         expect(captions).to_contain_text("?")
-        if shots and clip["id"]=="nodes":
-            panel.screenshot(path=shots/f"paused-{width}.png")
+        assert captions.bounding_box()["y"] >= rect["y"] + rect["height"] - 1
         cc.click()
         expect(captions).to_be_hidden()
-        expect(cc).to_have_attribute("aria-pressed", "false")
-        assert v.evaluate("v=>v.textTracks[0].mode==='disabled'")
+        expect(cc).to_have_attribute("aria-pressed","false")
         cc.click()
         expect(captions).to_be_visible()
-        if clip["id"]=="nodes":
-            v.evaluate("v=>v.requestFullscreen()")
-            page.wait_for_function("v=>v.textTracks[0].mode==='showing'",arg=handle)
-            page.evaluate("document.exitFullscreen()")
-            expect(captions).to_be_visible()
         if "secondPause" in clip:
             replay, question, answer = {
                 "choose-the-recorder": ("Replay the battery challenge", "Will our recorder still pass?", "5.71 V"),
@@ -112,10 +181,8 @@ def run(browser, base, width, shots, only=None):
                 "how-many-node-equations": ("Replay the sign at B", "What sign does it get at B?", "+i₃ − i₄ − i₅ = 0"),
             }[clip["id"]]
             panel.get_by_text(replay, exact=True).click()
-            page.wait_for_function("v=>!v.seeking && !v.paused && v.readyState>=2",arg=handle)
-            assert abs(v.evaluate("v=>v.currentTime")-clip["secondReplay"])<1.8
-            v.evaluate("(v,t)=>{v.pause();v.currentTime=t+2.5}",clip["secondPause"])
-            page.wait_for_function("v=>!v.seeking && v.readyState>=2",arg=handle)
+            assert abs(page.evaluate("lessonClock.time")-clip["secondReplay"])<.01
+            page.evaluate("t=>lessonClock.seekTo(t)",clip["secondPause"]+2.5)
             expect(captions).to_contain_text(question)
             follow_up = page.locator("#try-" + clip["id"])
             expect(follow_up.locator("details")).not_to_have_attribute("open","")
@@ -153,31 +220,40 @@ def run(browser, base, width, shots, only=None):
         seek=panel.locator(".lesson-seek").last
         target=float(seek.get_attribute("data-time"))
         seek.click()
-        page.wait_for_function("v=>!v.seeking && !v.paused && v.readyState>=2",arg=handle)
-        assert abs(v.evaluate("v=>v.currentTime")-target)<2.4
+        assert panel.locator(".lesson-watch").get_attribute("href") == f"{watch}&t={int(target)}s"
+        assert abs(page.evaluate("lessonClock.time") - target) < .01
         for i,activity in enumerate(activities.all()):
             if i:
-                replay=panel.get_by_text("Replay the coil",exact=True)
-                replay.click()
-                page.wait_for_function("v=>!v.seeking && !v.paused && v.readyState>=2",arg=handle)
-                assert abs(v.evaluate("v=>v.currentTime")-clip["parts"][8])<2.4
+                panel.get_by_text("Replay the coil",exact=True).click()
+                assert abs(page.evaluate("lessonClock.time")-clip["parts"][8]) < .01
             activity.click()
-            assert v.evaluate("v=>v.paused")
+            assert page.evaluate("lessonClock.state") == 2
             assert page.url.endswith(activity.get_attribute("href"))
-        print(width,clip['slug'],clip['seconds'],'s, playback, captions off by default, CC toggle, replay, transcript, figure OK',flush=True)
+        page.evaluate('lessonClock.fail()')
+        expect(panel.locator(".lesson-status")).to_be_visible()
+        expect(panel.locator(".lesson-poster")).to_be_visible()
+        expect(panel.locator(".lesson-watch")).to_be_visible()
+        print(width,clip['slug'],'poster, YouTube URL, simulated player, CC, replay, transcript, activity and fallback OK',flush=True)
     assert not errors,errors
     page.close()
 
 
 if __name__ == "__main__":
     args=argparse.ArgumentParser()
-    args.add_argument("--base",default=(ROOT/'docs').as_uri()+'/')
+    args.add_argument("--base",help="Deployed URL. Defaults to serving docs on loopback.")
     args.add_argument("--shots",type=Path)
     args.add_argument("--widths",nargs="+",type=int,default=[1280,375])
     args.add_argument("--only", nargs="+", choices=[c["id"] for c in CLIPS])
+    args.add_argument("--oembed",action="store_true",help="Verify public YouTube metadata.")
     opt=args.parse_args()
-    with sync_playwright() as pw:
+    assert not list((ROOT/'docs').rglob('*.mp4'))
+    if opt.oembed:
+        for clip in CLIPS:
+            if not opt.only or clip["id"] in opt.only:
+                check_metadata(clip)
+        print('Checked public YouTube metadata and owner.',flush=True)
+    with serve(opt.base) as base, sync_playwright() as pw:
         br=pw.chromium.launch(channel="chrome",args=["--enable-unsafe-swiftshader"])
         for width in opt.widths:
-            run(br,opt.base,width,opt.shots,opt.only)
+            run(br,base,width,opt.shots,opt.only)
         br.close()

@@ -397,7 +397,7 @@ put(formerReview, `<!doctype html><html lang="en"><meta charset="utf-8"><title>W
 
 if (plotFiles.size !== Object.keys(plots).length) throw new Error("Unlinked plot in manifest.");
 for (const { slug, id } of videos) {
-  for (const ext of ["mp4", "jpg", "vtt"]) {
+  for (const ext of ["jpg", "vtt"]) {
     const name = slug + "." + ext;
     copy(path.join(root, "site/assets/videos", name), "media/videos/" + name);
   }

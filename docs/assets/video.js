@@ -1,82 +1,178 @@
-// Video controls, caption tracks and downloads also work without this enhancement.
+// Keep the page and its worked examples independent of the video host.
 (() => {
-  const lessons = [...document.querySelectorAll(".video-lesson")];
-  for (const section of lessons) {
-    const media = section.querySelector("video");
-    // Keep the diagram unobstructed at reading width. Switch to native text
-    // tracks when the browser puts the video alone in full screen.
-    const track = media.textTracks[0];
-    if (track) {
-      const strip = document.createElement("div");
-      strip.className = "lesson-captions";
+  let api;
+  let active;
+  function youtubeAPI() {
+    if (window.YT?.Player) return Promise.resolve(window.YT);
+    if (!api) {
+      api = new Promise((resolve, reject) => {
+        const previous = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          resolve(window.YT);
+          previous?.();
+        };
+        const script = document.createElement("script");
+        script.src = "https://www.youtube.com/iframe_api";
+        script.onerror = () => {
+          api = null;
+          reject(new Error("YouTube API unavailable"));
+        };
+        document.head.append(script);
+      });
+    }
+    return api;
+  }
+
+  for (const section of document.querySelectorAll(".video-lesson")) {
+    const box = section.querySelector(".lesson-player");
+    const status = section.querySelector(".lesson-status");
+    const links = section.querySelectorAll("a[data-time]");
+    const watch = section.querySelector(".lesson-watch");
+    const watchURL = watch.href;
+    const poster = box.querySelector(".lesson-poster");
+    const cues = JSON.parse(box.dataset.cues);
+    let frame, player, timer, timeout;
+    let captions = false;
+    let lastTime = 0;
+
+    // Keep the authored captions outside the picture so a bottom label stays visible.
+    const strip = document.createElement("div");
+    strip.className = "lesson-captions";
+    strip.hidden = true;
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.textContent = "CC below";
+    toggle.className = "lesson-toggle";
+    toggle.setAttribute("aria-label", "English captions below the video");
+    toggle.setAttribute("aria-pressed", "false");
+    toggle.title = "Show or hide English captions below the video";
+    function paint() {
+      const time = player?.getCurrentTime?.();
+      const cue = captions && Number.isFinite(time) && player.getPlayerState() !== 0
+        ? cues.find(c => c.start <= time && time < c.end) : null;
+      strip.hidden = !cue;
+      if (strip.textContent !== (cue?.text ?? "")) strip.textContent = cue?.text ?? "";
+    }
+    function updateCaptions() {
+      clearInterval(timer);
+      paint();
+      if (captions && player) timer = setInterval(paint, 120);
+    }
+    toggle.onclick = () => {
+      captions = !captions;
+      toggle.setAttribute("aria-pressed", String(captions));
+      updateCaptions();
+    };
+    function notice(message) {
+      status.textContent = message;
+      status.hidden = !message;
+    }
+    function reset() {
+      clearTimeout(timeout);
+      clearInterval(timer);
+      player?.destroy?.();
+      player = frame = null;
+      box.replaceChildren(poster);
       strip.hidden = true;
-      const label = document.createElement("button");
-      label.type = "button";
-      label.textContent = "CC";
-      label.className = "lesson-toggle";
-      label.setAttribute("aria-label", "English captions");
-      label.title = "Show or hide English captions";
-      section.querySelector(".lesson-actions").prepend(label);
-      media.after(strip);
-      let started = false;
-      let captions = false;
-      let full = false;
-      function paint() {
-        strip.hidden = !started || !captions || full || track.mode !== "hidden" || media.ended;
-        strip.textContent = Array.from(track.activeCues || [], (cue) => cue.text).join(" ");
-      }
-      function sync() {
-        const next = captions ? (full ? "showing" : "hidden") : "disabled";
-        if (track.mode !== next) track.mode = next;
-        label.setAttribute("aria-pressed", String(captions));
-        paint();
-      }
-      function fullscreen(on) {
-        if (on === full) return;
-        full = on;
-        sync();
-      }
-      label.onclick = () => {
-        captions = !captions;
-        sync();
-      };
-      media.addEventListener("play", () => {
-        started = true;
-        sync();
-      });
-      media.addEventListener("ended", paint);
-      media.addEventListener("loadedmetadata", sync);
-      track.addEventListener("cuechange", paint);
-      media.textTracks.addEventListener("change", () => {
-        // Honor a viewer changing captions via the native controls.
-        if (started && track.mode !== "hidden") {
-          captions = track.mode === "showing";
-          label.setAttribute("aria-pressed", String(captions));
+      if (active === pause) active = null;
+    }
+    function pause() {
+      clearTimeout(timeout);
+      if (player) player.pauseVideo();
+      else if (frame) reset();
+      clearInterval(timer);
+      if (active === pause) active = null;
+    }
+    function activate() {
+      if (active && active !== pause) active();
+      active = pause;
+    }
+    function failed() {
+      reset();
+      notice("The player could not load. Use the YouTube link below to open this moment, or read the transcript.");
+    }
+    function checkStart() {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        if (frame && ![0, 1, 2].includes(player?.getPlayerState?.())) {
+          notice("Still waiting? The YouTube link below opens this moment directly. The transcript is also available.");
         }
-        paint();
+      }, 8000);
+    }
+    function load(time) {
+      const iframe = document.createElement("iframe");
+      const params = new URLSearchParams({
+        enablejsapi: "1", origin: location.origin, playsinline: "1",
+        autoplay: "1", rel: "0", start: String(Math.floor(time))
       });
-      document.addEventListener("fullscreenchange", () => fullscreen(document.fullscreenElement === media));
-      media.addEventListener("webkitbeginfullscreen", () => fullscreen(true));
-      media.addEventListener("webkitendfullscreen", () => fullscreen(false));
-      sync();
+      iframe.title = section.querySelector("header strong").textContent + " · YouTube";
+      iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen; web-share";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + box.dataset.youtube + "?" + params;
+      frame = iframe;
+      box.replaceChildren(iframe);
+
+      youtubeAPI().then(YT => {
+        if (frame !== iframe) return;
+        new YT.Player(iframe, { events: {
+          onReady(event) {
+            if (frame !== iframe) return;
+            player = event.target;
+            if (lastTime !== time) player.seekTo(lastTime, true);
+            updateCaptions();
+          },
+          onStateChange(event) {
+            if (frame !== iframe || !player) return;
+            if (event.data === YT.PlayerState.PLAYING) {
+              clearTimeout(timeout);
+              activate();
+              notice("");
+              updateCaptions();
+            } else if (event.data === YT.PlayerState.BUFFERING) {
+              checkStart();
+            } else if (event.data === YT.PlayerState.ENDED) {
+              clearInterval(timer);
+              strip.hidden = true;
+            } else paint();
+          },
+          onError() { if (frame === iframe) failed(); },
+          onAutoplayBlocked() {
+            if (frame === iframe) notice("Press play in the YouTube player to continue.");
+          }
+        } });
+      }).catch(() => {
+        if (frame === iframe) notice("For replay and captions, use Watch on YouTube or the transcript.");
+      });
     }
-    for (const modelLink of section.querySelectorAll(".lesson-try")) {
-      modelLink.hidden = !document.getElementById(modelLink.hash.slice(1));
-      modelLink.addEventListener("click", () => media.pause());
+
+    for (const link of section.querySelectorAll(".lesson-try")) {
+      link.hidden = !document.getElementById(link.hash.slice(1));
+      link.addEventListener("click", pause);
     }
-    media.addEventListener("play", () => {
-      for (const other of lessons) if (other !== section) other.querySelector("video").pause();
-    });
-    for (const jump of section.querySelectorAll("a[data-time]")) {
-      jump.addEventListener("click", (e) => {
-        if (e.ctrlKey || e.shiftKey || e.altKey || e.metaKey || e.button !== 0) return;
-        e.preventDefault();
-        media.currentTime = Number(jump.dataset.time);
-        media.focus({ preventScroll: true });
-        media.scrollIntoView({ block: "center" });
-        media.play().catch(() => {
-          // Native playback and the direct media link remain available.
-        });
+    // YouTube requires an HTTP(S) referrer. Keep the original watch links on file://.
+    if (!/^https?:$/.test(location.protocol)) continue;
+    section.querySelector(".lesson-actions").prepend(toggle);
+    box.after(strip);
+    for (const link of links) {
+      link.addEventListener("click", event => {
+        if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey || event.button !== 0) return;
+        if (box.clientWidth < 200) return;
+        event.preventDefault();
+        activate();
+        notice("");
+        lastTime = Number(link.dataset.time);
+        const seconds = Math.floor(lastTime);
+        const stamp = Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+        watch.href = seconds ? watchURL + "&t=" + seconds + "s" : watchURL;
+        watch.textContent = seconds ? "Watch on YouTube at " + stamp + " ↗" : "Watch on YouTube ↗";
+        checkStart();
+        if (player) {
+          player.seekTo(lastTime, true);
+          if (player.getPlayerState() !== 1) player.playVideo();
+        } else if (!frame) load(lastTime);
+        frame?.focus({ preventScroll: true });
+        box.scrollIntoView({ block: "center" });
       });
     }
   }

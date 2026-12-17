@@ -1,6 +1,7 @@
 [
   {
     "id": "nodes",
+    "youtube": "EyHagOJxEM8",
     "slug": "01-ch04-node-voltage",
     "title": "From a diagram to two node equations",
     "seconds": 180,
@@ -15,6 +16,7 @@
   },
   {
     "id": "meshes",
+    "youtube": "8Qtp63oSUds",
     "slug": "02-ch04-mesh-current",
     "title": "Why the shared resistor changes sign",
     "seconds": 150,
@@ -29,6 +31,7 @@
   },
   {
     "id": "thevenin",
+    "youtube": "5-nL-TlPTMw",
     "slug": "03-ch04-thevenin",
     "title": "Source transformations and the Thévenin equivalent",
     "seconds": 210,
@@ -43,6 +46,7 @@
   },
   {
     "id": "first-reading",
+    "youtube": "os79b6SCzKM",
     "slug": "04-lab01-first-reading",
     "title": "Your first LTspice reading",
     "seconds": 90,
@@ -58,6 +62,7 @@
   },
   {
     "id": "rc-cursors",
+    "youtube": "ouTzgudpmhk",
     "slug": "05-lab10-rc-cursors",
     "title": "Two cursors and a new clock",
     "seconds": 120,
@@ -71,6 +76,7 @@
   },
   {
     "id": "op-amp",
+    "youtube": "HRFXKyTNL1A",
     "slug": "06-lab08-op-amp-limits",
     "title": "When the gain formula fails",
     "seconds": 120,
@@ -84,6 +90,7 @@
   },
   {
     "id": "aladdin",
+    "youtube": "-lJN_z_wW0Y",
     "slug": "07-lab16-aladdin",
     "title": "A design decision for a client",
     "seconds": 90,
@@ -97,6 +104,7 @@
   },
   {
     "id": "sensor-mystery",
+    "youtube": "VcDviQhib4E",
     "slug": "08-ch03-disappearing-voltage",
     "title": "The Case of the Disappearing Voltage",
     "seconds": 90,
@@ -118,6 +126,7 @@
   },
   {
     "id": "one-volt-dash",
+    "youtube": "GqLOEcxUv5Q",
     "slug": "09-ch08-one-volt-dash",
     "title": "The Three Faces of Damping",
     "seconds": 80,
@@ -138,6 +147,7 @@
   },
   {
     "id": "battery-trial",
+    "youtube": "bNB8f-jYGiA",
     "slug": "10-ch01-battery-trial",
     "title": "The Battery on Trial",
     "seconds": 90,
@@ -161,6 +171,7 @@
   },
   {
     "id": "missing-milliamp",
+    "youtube": "9gWVEpAwzLU",
     "slug": "11-ch02-missing-milliamp",
     "title": "The Missing Milliamp",
     "seconds": 88,
@@ -184,6 +195,7 @@
   },
   {
     "id": "circuit-illusion",
+    "youtube": "4Q7wgKK896c",
     "slug": "12-ch04-circuit-illusion",
     "title": "The Great Circuit Illusion",
     "seconds": 104,
@@ -208,6 +220,7 @@
   },
   {
     "id": "impossible-elevator",
+    "youtube": "m6NN6liYaXo",
     "slug": "13-ch05-impossible-elevator",
     "title": "The Impossible Elevator",
     "seconds": 84,
@@ -231,6 +244,7 @@
   },
   {
     "id": "frozen-switch",
+    "youtube": "MnUDp4mHJ7I",
     "slug": "14-ch06-frozen-switch",
     "title": "The Switch That Stopped Time",
     "seconds": 116,
@@ -256,6 +270,7 @@
   },
   {
     "id": "impatient-robot",
+    "youtube": "re_orcNWJcM",
     "slug": "15-ch07-impatient-robot",
     "title": "The Impatient Robot",
     "seconds": 95,
@@ -281,6 +296,7 @@
   },
   {
     "id": "probe-swap",
+    "youtube": "iUZxYtLV2ZU",
     "slug": "16-ch01-probe-swap",
     "title": "The Probe Swap",
     "seconds": 82,
@@ -303,6 +319,7 @@
   },
   {
     "id": "puppet-master",
+    "youtube": "eYtlW2OBc_A",
     "slug": "17-ch02-puppet-master",
     "title": "The Puppet Master",
     "seconds": 76,
@@ -323,6 +340,7 @@
   },
   {
     "id": "circuit-disguise",
+    "youtube": "J6_TYfMoRsw",
     "slug": "18-ch03-circuit-disguise",
     "title": "The Circuit in Disguise",
     "seconds": 68,
@@ -342,6 +360,7 @@
   },
   {
     "id": "moving-ground",
+    "youtube": "1eTpKrHuQFI",
     "slug": "19-ch04-moving-ground",
     "title": "Moving Ground",
     "seconds": 82,
@@ -362,6 +381,7 @@
   },
   {
     "id": "sensor-rescue",
+    "youtube": "eo381K6AUU8",
     "slug": "20-ch05-sensor-rescue",
     "title": "The Sensor Rescue",
     "seconds": 85,
@@ -382,6 +402,7 @@
   },
   {
     "id": "energy-deposit",
+    "youtube": "kqPxwdDLJAg",
     "slug": "21-ch06-energy-deposit",
     "title": "Energy on Deposit",
     "seconds": 87,
@@ -402,6 +423,7 @@
   },
   {
     "id": "memory-machine",
+    "youtube": "8yl7SBP5CxI",
     "slug": "22-ch07-memory-machine",
     "title": "The Memory Machine",
     "seconds": 89,
@@ -422,6 +444,7 @@
   },
   {
     "id": "damping-dial",
+    "youtube": "9H7ucq9WFYg",
     "slug": "23-ch08-damping-dial",
     "title": "The Damping Dial",
     "seconds": 88,
@@ -442,6 +465,7 @@
   },
   {
     "id": "which-branch",
+    "youtube": "zefUPRMEGno",
     "slug": "24-ch03-which-branch",
     "title": "Which Branch Gets More?",
     "seconds": 98,
@@ -466,6 +490,7 @@
   },
   {
     "id": "choose-the-recorder",
+    "youtube": "WC3cw1Jbbus",
     "slug": "25-ch03-choose-the-recorder",
     "title": "Choose the Recorder",
     "seconds": 107,
@@ -489,6 +514,7 @@
   },
   {
     "id": "how-many-node-equations",
+    "youtube": "Q8OrGsi1jFA",
     "slug": "26-ch04-how-many-node-equations",
     "title": "How Many Node Equations?",
     "seconds": 116,

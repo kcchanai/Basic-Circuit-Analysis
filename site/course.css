@@ -1411,7 +1411,7 @@ body:has(.figure-viewer[open]) {overflow:hidden;}
 }
 @media print { .figure-bar, .figure-viewer {display:none!important;} }
 
-/* Short lessons use the browser's native media controls and English caption track. */
+/* Course videos use a click-to-play poster with an optional caption strip. */
 .chapter-videos, .lesson-actions {
   display: flex;
   align-items: center;
@@ -1441,8 +1441,35 @@ body:has(.figure-viewer[open]) {overflow:hidden;}
 .lesson-kicker span { margin-inline: .3rem; }
 .video-lesson header strong { display: block; font-size: 1.28rem; line-height: 1.32; margin-top: .22rem; }
 .prose .video-lesson header p { margin: .36rem 0 0; color: #34505c; }
-.video-lesson video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: #0d2c3b; }
-.video-lesson video::cue { background-color: rgba(4,24,31,.94); color: #fff; }
+.lesson-player { position: relative; width: 100%; aspect-ratio: 16/9; background: #092936; }
+.lesson-player:has(iframe) { min-height: 200px; }
+.lesson-player iframe, .lesson-poster, .lesson-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  margin: 0;
+}
+.lesson-poster { position: relative; }
+.lesson-poster img { object-fit: contain; }
+.lesson-poster span {
+  position: absolute;
+  inset: auto auto 4% 3%;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  background: rgba(3, 41, 44, .94);
+  color: white;
+  border: 1px solid #fff;
+  box-shadow: 0 2px 13px #0004;
+  border-radius: 2rem;
+  padding: .72rem 1.12rem;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.lesson-poster:is(:hover, :focus-visible) span { background: var(--teal-dark); outline: 3px solid white; }
+.lesson-poster:focus-visible { outline-offset: -4px; }
+.prose .lesson-status { margin: 0; padding: .85rem 1.2rem; background: #fff4d7; color: #563719; }
 .lesson-captions:not([hidden]) {
   display: grid;
   place-items: center;
@@ -1465,7 +1492,7 @@ body:has(.figure-viewer[open]) {overflow:hidden;}
 }
 .lesson-toggle[aria-pressed="true"] { background: var(--teal-dark); color: white; }
 .lesson-actions { padding: .86rem 1.26rem; }
-.lesson-actions a[download] { margin-inline-start: auto; }
+.lesson-actions .lesson-watch { margin-inline-start: auto; }
 .video-lesson details { border-top: 1px solid #d9e7e5; }
 .video-lesson summary { cursor: pointer; font-size: .96rem; font-weight: 640; padding: .78rem 1.26rem; color: var(--teal-dark); }
 .video-lesson summary::marker { color: var(--teal); }
@@ -1545,8 +1572,9 @@ body:has(.figure-viewer[open]) {overflow:hidden;}
   .prose .video-lesson .lesson-follow { padding-inline: .85rem; }
 }
 @media(max-width:38rem) {
+  .lesson-poster span { padding: .4rem .7rem; font-size: .8rem; }
   .lesson-captions:not([hidden]) { min-height: 5.4em; white-space: normal; }
-  .lesson-actions a[download] { margin-inline-start:0; }
+  .lesson-actions .lesson-watch { margin-inline-start:0; }
   .lesson-actions { gap: .6rem 1rem; font-size: .88rem; }
   .video-lesson header, .lesson-actions, .video-lesson summary, .lesson-text { padding-inline: .85rem; }
   .video-index-item { padding: .85rem; gap: .8rem; }
