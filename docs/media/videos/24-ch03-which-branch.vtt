@@ -1,0 +1,98 @@
+WEBVTT
+
+00:00:01.295 --> 00:00:03.520
+[Lea] My console's missing one reading.
+
+00:00:03.705 --> 00:00:06.020
+How much current flows
+through this resistor?
+
+00:00:06.305 --> 00:00:09.430
+At node A, there are
+two ways back to zero.
+
+00:00:09.505 --> 00:00:11.850
+Straight down, I see one resistor.
+
+00:00:11.895 --> 00:00:13.960
+To the right, I count three.
+
+00:00:14.065 --> 00:00:22.130
+Which branch gets more current?
+Or is it a tie?
+
+00:00:22.265 --> 00:00:23.850
+Let's start at the far end.
+
+00:00:23.915 --> 00:00:27.710
+Both six kilohm resistors
+connect node B to zero.
+
+00:00:27.835 --> 00:00:31.660
+In parallel, they act like
+a single three kilohm resistor.
+
+00:00:32.360 --> 00:00:35.055
+Now add the three kilohms leading to B.
+
+00:00:35.455 --> 00:00:38.530
+That's six kilohms,
+just like the direct route!
+
+00:00:39.055 --> 00:00:41.250
+Same voltage across both routes.
+
+00:00:41.295 --> 00:00:43.830
+Same resistance.
+So it's a tie!
+
+00:00:44.745 --> 00:00:48.670
+Those two equal routes in parallel
+give us three kilohms.
+
+00:00:49.335 --> 00:00:51.500
+Add the two kilohms on the way in.
+
+00:00:52.205 --> 00:00:56.660
+Fifteen volts divided by five kilohms
+gives us three milliamps.
+
+00:00:57.615 --> 00:00:59.190
+Now put the branches back.
+
+00:00:59.235 --> 00:01:01.130
+Half goes straight down at A.
+
+00:01:01.175 --> 00:01:04.640
+The other half, one and a half milliamps,
+reaches B.
+
+00:01:05.665 --> 00:01:12.280
+Is that our missing reading?
+
+00:01:12.435 --> 00:01:15.550
+Look closely.
+The current splits again at B.
+
+00:01:15.595 --> 00:01:18.510
+Two identical resistors
+share it equally.
+
+00:01:19.195 --> 00:01:22.850
+Our marked resistor gets
+zero point seven five milliamps.
+
+00:01:23.845 --> 00:01:26.420
+That's a quarter of the current
+that left the source.
+
+00:01:28.035 --> 00:01:31.190
+Your turn.
+I'll drop the supply to ten volts.
+
+00:01:31.235 --> 00:01:33.320
+Are the branches at A still tied?
+
+00:01:33.365 --> 00:01:37.820
+What should my console read now?
+

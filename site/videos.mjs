@@ -38,6 +38,13 @@ const placement = {
     "try-moving-ground",
     "Kai moves the ground symbol from C to B. Watch the ruler and decide which measurements change."
   ],
+  "which-branch": [
+    "chapter",
+    3,
+    "work-backward-from-an-equivalent-resistance-to-an-interior-branch",
+    "try-which-branch",
+    "Lea’s console is missing one current reading. Which route draws more current at A? Then predict how much reaches the marked resistor at B."
+  ],
   "circuit-disguise": [
     "chapter",
     3,
@@ -271,7 +278,36 @@ const shorts = {
       "Subtract 4 V from every original reading. B is at −3 V and C is at −4 V. The drop from B to C is (−3 V) − (−4 V) = 1 V. Dividing by 1 kΩ gives 1 mA from B to C."
     ]
   },
+  "which-branch": {
+    style: "cyberpunk",
+    order: 2,
+    format: "Cyberpunk console",
+    credit: "ElevenLabs AI voice. Bella plays Lea.",
+    action: "Try the 10 V case",
+    followUp: "Explain where the current splits a second time. Which resistors share that current?",
+    predictFirst: true,
+    visuals: {
+      0: "Brackets mark one 6 kΩ resistor on the far right. Its current arrow points down from B into the positive terminal.",
+      1: "A 15 V source feeds A through 2 kΩ. The direct route goes through 6 kΩ to node 0. The other passes through 3 kΩ to B, then offers two 6 kΩ paths to 0.",
+      2: "Five bars count down while you choose the direct route, the route via B, or a tie.",
+      3: "The original stays on the right. On the left, the two 6 kΩ resistors between B and 0 combine into 3 kΩ.",
+      4: "Now the two 3 kΩ resistors on the route through B carry the same current. Their series resistance is 6 kΩ.",
+      5: "Each route connects A to 0, so each has the same voltage drop. Each has 6 kΩ of resistance.",
+      6: "The routes in parallel give 3 kΩ. Including the 2 kΩ feed gives 5 kΩ. The source supplies 15 V ÷ 5 kΩ = 3.00 mA.",
+      7: "At A, (+3.00 − 1.50 − 1.50) mA = 0. Only the current going to the right reaches B.",
+      8: "A second countdown asks for the current through just the marked resistor.",
+      9: "The bar showing the current into B divides equally. At B, (+1.50 − 0.750 − 0.750) mA = 0.",
+      10: "The marked resistor carries 0.750 mA downward, a quarter of the source current.",
+      11: "The supply changes to 10 V. All resistors and connections stay the same. The marked reading disappears."
+    },
+    experiment: [
+      "Change only the supply",
+      "At 10 V, do the two routes leaving A still share current equally? Predict the downward current through the marked resistor before you check.",
+      "Yes. Both routes still span A and 0 and each still has 6 kΩ of resistance. In parallel they give 3 kΩ. Add the 2 kΩ feed to get 5 kΩ. The source supplies 10 V ÷ 5 kΩ = 2.00 mA. Half reaches B, where the two equal resistors each carry 0.500 mA downward. Check at B with (+1.00 − 0.500 − 0.500) mA = 0."
+    ]
+  },
   "circuit-disguise": {
+    order: 1,
     "style": "motion-comic",
     "action": "Check the open branch",
     "followUp": "Compare a change of position with a change of connection. Trace both ends from A and B before combining resistors.",
@@ -419,6 +455,7 @@ const shorts = {
     },
   },
   "sensor-mystery": {
+    order: 3,
     style: "anime",
     format: "Anime",
     credit: "ElevenLabs AI voices include Jessica as Malia and Will as Niko.",
@@ -489,7 +526,8 @@ export const videos = JSON.parse(fs.readFileSync(source("index.json"), "utf8")).
     });
   if (
     cues.at(-1)?.end < row.seconds - 3 ||
-    !cues.some((q) => q.start <= row.pause && q.end >= row.pause + 4.8)
+    ![row.pause, row.secondPause].filter(Number.isFinite).every((pause) =>
+      cues.some((q) => q.start <= pause && q.end >= pause + 4.8))
   )
     throw new Error("Check the prediction and final cue in " + row.slug);
   const sections = row.parts.map((start, i) => {
@@ -526,7 +564,7 @@ const target = (lesson, chapters, labs, route, relative) => {
 };
 
 export function videoDirectory(chapters, labs, route, relative, esc) {
-  const animations = videos.filter((v) => v.shortFilm).sort((a, b) => a.number - b.number);
+  const animations = videos.filter((v) => v.shortFilm).sort((a, b) => a.number - b.number || byLessonOrder(a, b));
   const walkthroughs = ["first-reading", "nodes", "meshes", "thevenin", "op-amp", "rc-cursors", "aladdin"]
     .map((id) => videos.find((v) => v.id === id));
   const card = (lesson) => {
@@ -537,7 +575,7 @@ export function videoDirectory(chapters, labs, route, relative, esc) {
   return `<section class="guide-block" id="videos"><h2>Video library</h2>
     <p>Use the five-second pause to make a prediction. Replay the question or jump to a moment in the transcript, then test your reasoning on the page.</p>
     <h3>Circuit Break</h3>
-    <p>Each chapter has two optional animated stories. Pick one, make a prediction during the pause, then try the follow-up in the chapter.</p>
+    <p>Choose an optional animated story, make a prediction during the pause, then try the follow-up in the chapter.</p>
     <div class="video-index">${animations.map(card).join("")}</div>
     <h3>Worked examples and lab walkthroughs</h3>
     <div class="video-index">${walkthroughs.map(card).join("")}</div></section>`;
@@ -565,7 +603,8 @@ function player(lesson, route, relative, esc) {
       <a href="${src}.mp4">Open the MP4</a>
     </video>
     ${film ? `<p class="lesson-follow"><strong>After watching</strong> ${esc(film.followUp)}</p>\n    ` : ""}<div class="lesson-actions">
-      <a href="${src}.mp4#t=${lesson.replay}" data-time="${lesson.replay}">Replay prediction</a>
+      <a href="${src}.mp4#t=${lesson.replay}" data-time="${lesson.replay}">${lesson.secondReplay ? "Replay prediction at A" : "Replay prediction"}</a>${lesson.secondReplay ? `
+      <a href="${src}.mp4#t=${lesson.secondReplay}" data-time="${lesson.secondReplay}">Replay prediction at B</a>` : ""}
       <a class="lesson-try" href="#${lesson.figure}"${lesson.kind === "chapter" ? " hidden" : ""}>${film?.action ?? "Try the figure"}</a>${coil == null ? "" : `
       <a class="lesson-try" href="#walk-coil" hidden>Try the inductor</a>
       <a href="${src}.mp4#t=${coil}" data-time="${coil}">Replay the coil</a>`}
@@ -589,8 +628,12 @@ function insert(body, id, fragment, beforeParagraph = false) {
   return body.slice(0, i) + "\n" + fragment + body.slice(i);
 }
 
+function byLessonOrder(a, b) {
+  return (a.shortFilm?.order ?? 0) - (b.shortFilm?.order ?? 0);
+}
+
 export function attachVideos(item, body, chapters, labs, relative, esc) {
-  const local = videos.filter((v) => v.kind === item.kind && v.number === item.number);
+  const local = videos.filter((v) => v.kind === item.kind && v.number === item.number).sort(byLessonOrder);
   for (const lesson of local) {
     // Place a prediction before any paragraph that reveals its answer.
     body = insert(body, lesson.heading, player(lesson, item.route, relative, esc), lesson.id === "impossible-elevator" || Boolean(lesson.shortFilm?.predictFirst));

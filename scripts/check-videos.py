@@ -21,11 +21,16 @@ def run(browser, base, width, shots, only=None):
     expect(menu.locator(".video-index-item")).to_have_count(len(CLIPS))
     stories = [c for c in CLIPS if c["id"] not in {"first-reading", "nodes", "meshes", "thevenin", "op-amp", "rc-cursors", "aladdin"}]
     expect(menu.locator(".video-index-item[data-break]")).to_have_count(len(stories))
-    # The two stories in a chapter use distinct visual treatments.
+    # Check the library against the chapter's actual list of published stories.
     for chapter in range(1, 9):
         cards = menu.locator(f'a.video-index-item[data-break][href*="textbook/{chapter:02d}-"]')
-        expect(cards).to_have_count(2)
-        assert len(set(cards.evaluate_all("cards=>cards.map(c=>c.dataset.break)")))==2
+        expected = [c for c in stories if f"-ch{chapter:02d}-" in c["slug"]]
+        assert len(expected) >= 2
+        expect(cards).to_have_count(len(expected))
+        assert len(set(cards.evaluate_all("cards=>cards.map(c=>c.dataset.break)"))) == len(expected)
+        if chapter == 3:
+            ids = cards.evaluate_all("cards=>cards.map(c=>c.hash)")
+            assert ids[:3] == ["#video-circuit-disguise", "#video-which-branch", "#video-sensor-mystery"]
     urls = menu.locator("a").evaluate_all("els=>els.map(e=>e.href)")
     assert len(set(urls)) == len(CLIPS)
     if shots:
@@ -97,6 +102,17 @@ def run(browser, base, width, shots, only=None):
             page.wait_for_function("v=>v.textTracks[0].mode==='showing'",arg=handle)
             page.evaluate("document.exitFullscreen()")
             expect(captions).to_be_visible()
+        if "secondPause" in clip:
+            panel.get_by_text("Replay prediction at B", exact=True).click()
+            page.wait_for_function("v=>!v.seeking && !v.paused && v.readyState>=2",arg=handle)
+            assert abs(v.evaluate("v=>v.currentTime")-clip["secondReplay"])<1.8
+            v.evaluate("(v,t)=>{v.pause();v.currentTime=t+2.5}",clip["secondPause"])
+            page.wait_for_function("v=>!v.seeking && v.readyState>=2",arg=handle)
+            expect(captions).to_contain_text("Is that our missing reading?")
+            follow_up = page.locator("#try-which-branch")
+            expect(follow_up.locator("details")).not_to_have_attribute("open","")
+            follow_up.locator("summary").click()
+            expect(follow_up.locator("details p")).to_contain_text("0.500 mA")
         panel.locator("summary").click()
         seek=panel.locator(".lesson-seek").last
         target=float(seek.get_attribute("data-time"))
