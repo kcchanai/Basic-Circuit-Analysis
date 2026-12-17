@@ -16,6 +16,8 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 CLIPS = json.loads((ROOT / 'site/assets/videos/index.json').read_text('utf8'))
 PLAYLIST = 'https://www.youtube.com/playlist?list=PLOwHQTrtBDe4'
+WALKTHROUGH_PLAYLIST = 'https://www.youtube.com/playlist?list=PLAyEfXC6FcNk'
+WALKTHROUGHS = ['first-reading', 'nodes', 'meshes', 'thevenin', 'op-amp', 'rc-cursors', 'aladdin']
 
 
 @contextmanager
@@ -85,8 +87,11 @@ def run(browser, base, width, shots, only=None):
     page.locator('a[href="study-guide.html#videos"]').click()
     menu = page.locator("#videos")
     expect(menu.locator(f'a[href="{PLAYLIST}"]')).to_have_count(1)
+    expect(menu.locator(f'a[href="{WALKTHROUGH_PLAYLIST}"]')).to_have_count(1)
+    assert menu.locator('a.video-index-item:not([data-break])').evaluate_all(
+        'cards=>cards.map(card=>card.hash)') == ['#video-' + key for key in WALKTHROUGHS]
     expect(menu.locator(".video-index-item")).to_have_count(len(CLIPS))
-    stories = [c for c in CLIPS if c["id"] not in {"first-reading", "nodes", "meshes", "thevenin", "op-amp", "rc-cursors", "aladdin"}]
+    stories = [c for c in CLIPS if c["id"] not in WALKTHROUGHS]
     expect(menu.locator(".video-index-item[data-break]")).to_have_count(len(stories))
     # Check the library against the chapter's actual list of published stories.
     viewing_order = {}
@@ -157,6 +162,8 @@ def run(browser, base, width, shots, only=None):
         frame = box.locator("iframe")
         src = urlparse(frame.get_attribute("src"))
         assert src.netloc == "www.youtube-nocookie.com" and src.path == "/embed/" + video
+        # YouTube honors each viewer's CC choice unless the embed forces captions on.
+        assert "cc_load_policy" not in parse_qs(src.query)
         assert int(parse_qs(src.query)["start"][0]) == int(clip["replay"])
         assert frame.get_attribute("referrerpolicy") == "strict-origin-when-cross-origin"
         rect = frame.bounding_box()

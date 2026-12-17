@@ -583,6 +583,7 @@ const related = {
 const clock = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 
 const playlist = "https://www.youtube.com/playlist?list=PLOwHQTrtBDe4";
+const walkthroughPlaylist = "https://www.youtube.com/playlist?list=PLAyEfXC6FcNk";
 const youtubeIds = new Set();
 export const videos = JSON.parse(fs.readFileSync(source("index.json"), "utf8")).map((row) => {
   if (!/^[A-Za-z0-9_-]{11}$/.test(row.youtube ?? "") || youtubeIds.has(row.youtube))
@@ -654,11 +655,13 @@ export function videoDirectory(chapters, labs, route, relative, esc) {
   };
   return `<section class="guide-block" id="videos"><h2>Video library</h2>
     <p>Use the five-second pause to make a prediction. Replay the question or jump to a moment in the transcript, then test your reasoning on the page.</p>
+    <p>Videos need an internet connection. You can read the transcripts and try the activities without streaming.</p>
+    <p>Captions below the video are off by default. If YouTube captions cover a circuit label, turn off <strong>CC</strong> inside the player and select <strong>CC below</strong> to read them under the diagram. In full screen, use YouTube’s own caption control.</p>
     <h3>Circuit Break</h3>
-    <p>Choose a story to watch with its practice activity, or <a href="${playlist}" target="_blank" rel="noopener">watch the Circuit Break playlist on YouTube</a>. Videos need an internet connection. You can read the transcripts and try the activities without streaming.</p>
-    <p>To keep the circuit labels visible, turn off CC inside the YouTube player and select <strong>CC below</strong> on the textbook page. In full screen, use YouTube’s own caption control.</p>
+    <p>Choose a story to watch with its practice activity, or <a href="${playlist}" target="_blank" rel="noopener">watch the Circuit Break playlist on YouTube</a>.</p>
     <div class="video-index">${animations.map(card).join("")}</div>
     <h3>Worked examples and lab walkthroughs</h3>
+    <p>Choose a lesson to follow along in the textbook, or <a href="${walkthroughPlaylist}" target="_blank" rel="noopener">watch all seven walkthroughs on YouTube</a> in course order.</p>
     <div class="video-index">${walkthroughs.map(card).join("")}</div></section>`;
 }
 
