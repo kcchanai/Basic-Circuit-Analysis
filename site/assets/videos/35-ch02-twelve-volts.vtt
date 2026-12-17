@@ -1,0 +1,110 @@
+WEBVTT
+
+00:00:02.476 --> 00:00:04.821
+[Kit] I'm Kit.
+Here at the weather station,
+
+00:00:04.866 --> 00:00:07.650
+I read twelve volts across the supply.
+
+00:00:07.776 --> 00:00:10.281
+Move my red probe to the sensor and...
+
+00:00:10.326 --> 00:00:11.481
+Ten volts?
+
+00:00:11.526 --> 00:00:13.290
+Where did the other two go?
+
+00:00:13.636 --> 00:00:16.101
+The lead has twenty ohms of resistance.
+
+00:00:16.146 --> 00:00:17.771
+The sensor has a hundred.
+
+00:00:17.816 --> 00:00:19.880
+The return wire is ideal.
+
+00:00:20.126 --> 00:00:22.631
+Let's choose clockwise
+for the current arrow.
+
+00:00:22.676 --> 00:00:25.280
+I'll also walk clockwise
+around the loop.
+
+00:00:25.711 --> 00:00:28.056
+Kirchhoff's voltage law
+says the signed drops
+
+00:00:28.101 --> 00:00:30.375
+around a loop add up to zero.
+
+00:00:30.676 --> 00:00:35.131
+From zero to S,
+I cross the supply from minus to plus.
+
+00:00:35.176 --> 00:00:43.100
+Should I count that drop
+as positive or negative?
+
+00:00:43.281 --> 00:00:44.236
+It's a rise.
+
+00:00:44.281 --> 00:00:47.305
+The signed drop is
+negative twelve volts.
+
+00:00:47.575 --> 00:00:50.580
+Mark plus where our arrow
+enters each resistor.
+
+00:00:50.625 --> 00:00:54.569
+From S to X,
+the drop is twenty times the current.
+
+00:00:54.725 --> 00:00:58.829
+From X back to zero,
+it's a hundred times that same current.
+
+00:00:59.125 --> 00:01:01.360
+Two signs at X? Both fit.
+
+00:01:01.405 --> 00:01:04.359
+X is below S, but above zero.
+
+00:01:04.805 --> 00:01:07.360
+Add the drops and set the sum to zero.
+
+00:01:07.405 --> 00:01:09.600
+Divide twelve by one hundred twenty.
+
+00:01:09.645 --> 00:01:12.309
+That's a tenth of an amp, clockwise.
+
+00:01:12.715 --> 00:01:19.933
+How many volts drop along the lead?
+
+00:01:20.094 --> 00:01:22.019
+Twenty ohms times a tenth of an amp
+
+00:01:22.064 --> 00:01:23.439
+gives two volts.
+
+00:01:23.484 --> 00:01:25.488
+The sensor gets the other ten.
+
+00:01:26.124 --> 00:01:29.499
+Negative twelve plus
+two plus ten is zero.
+
+00:01:29.544 --> 00:01:31.578
+Every volt accounted for.
+
+00:01:32.154 --> 00:01:35.409
+Now try a longer lead with
+fifty ohms of resistance.
+
+00:01:35.454 --> 00:01:41.760
+What will I read across
+that same sensor?

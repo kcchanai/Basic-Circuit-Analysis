@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:02.476 --> 00:00:05.501
+[Mina] Four drawings. One resistor.
+
+00:00:05.546 --> 00:00:08.981
+Did I just make it supply
+power by flipping an arrow?
+
+00:00:09.026 --> 00:00:11.731
+[Sol] Let's check. Three kilohms.
+
+00:00:11.776 --> 00:00:14.761
+Six volts at A, zero at B.
+
+00:00:14.806 --> 00:00:17.360
+Which way does the current really flow?
+
+00:00:17.536 --> 00:00:21.701
+[Mina] From A to B. Six divided
+by three gives two milliamps.
+
+00:00:21.746 --> 00:00:25.240
+I'll point my arrow
+that way and put plus at A.
+
+00:00:25.486 --> 00:00:29.381
+[Sol] The arrow enters plus.
+That's the passive sign convention.
+
+00:00:29.426 --> 00:00:32.550
+Voltage equals resistance times current.
+
+00:00:32.876 --> 00:00:35.671
+[Mina] Six volts times two milliamps.
+
+00:00:35.716 --> 00:00:37.780
+Twelve milliwatts absorbed.
+
+00:00:38.156 --> 00:00:41.421
+[Sol] Now flip just the arrow.
+Keep plus at A.
+
+00:00:41.466 --> 00:00:48.933
+What signed current
+goes with that arrow?
+
+00:00:49.064 --> 00:00:50.669
+[Mina] Negative two milliamps!
+
+00:00:50.714 --> 00:00:52.749
+The actual current still goes right.
+
+00:00:52.794 --> 00:00:54.748
+My arrow points left.
+
+00:00:54.799 --> 00:00:57.424
+[Sol] Follow your arrow.
+It enters minus.
+
+00:00:57.469 --> 00:01:00.483
+Put a minus sign in
+front of both formulas.
+
+00:01:00.859 --> 00:01:03.524
+[Mina] Oh! Minus six times negative two.
+
+00:01:03.569 --> 00:01:06.113
+That's still twelve milliwatts absorbed.
+
+00:01:06.424 --> 00:01:08.249
+[Sol] Keep the arrow pointing left.
+
+00:01:08.294 --> 00:01:10.778
+What if you move the plus to B?
+
+00:01:11.444 --> 00:01:15.019
+[Mina] Now both readings are negative,
+but the arrow enters plus.
+
+00:01:15.064 --> 00:01:18.148
+Multiply them directly.
+Positive twelve again.
+
+00:01:18.599 --> 00:01:21.534
+[Sol] Last drawing.
+Turn the arrow back to the right.
+
+00:01:21.579 --> 00:01:25.683
+It enters minus,
+so both formulas need that minus sign.
+
+00:01:26.194 --> 00:01:28.709
+[Mina] Four ways to label it.
+Same heating.
+
+00:01:28.754 --> 00:01:31.448
+Squaring the current wipes out its sign.
+
+00:01:34.429 --> 00:01:36.044
+[Sol] Now change the circuit.
+
+00:01:36.089 --> 00:01:38.764
+If the actual current
+falls to one milliamp,
+
+00:01:38.809 --> 00:01:45.760
+how much power does
+that same resistor absorb?

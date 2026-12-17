@@ -1469,18 +1469,24 @@ body:has(.figure-viewer[open]) {overflow:hidden;}
 }
 .lesson-poster:is(:hover, :focus-visible) span { background: var(--teal-dark); outline: 3px solid white; }
 .lesson-poster:focus-visible { outline-offset: -4px; }
-/* Kit's poster has a clear gap between the supply dial and the permanent return. */
-#video-same-load .lesson-poster span {
-  inset: 41% auto auto 58%;
+/* Use a clear area of each illustration, away from the title and component labels. */
+#video-same-load { --play-x: 58%; --play-y: 41%; }
+#video-twelve-volts { --play-x: 67%; --play-y: 39%; }
+#video-thousand-times { --play-x: 92%; --play-y: 86%; }
+#video-radio-message { --play-x: 91%; --play-y: 16%; }
+#video-four-drawings { --play-x: 8%; --play-y: 86%; }
+#video-reading-the-diamond { --play-x: 92%; --play-y: 84%; }
+:is(#video-same-load, #video-twelve-volts, #video-thousand-times, #video-radio-message, #video-four-drawings, #video-reading-the-diamond) .lesson-poster span {
+  inset: var(--play-y) auto auto var(--play-x);
   transform: translate(-50%, -50%);
-  width: clamp(2.5rem, 14%, 3.8rem);
+  width: clamp(2.4rem, 12%, 3.8rem);
   aspect-ratio: 1;
   justify-content: center;
   font-size: 0;
   gap: 0;
   padding: 0;
 }
-#video-same-load .lesson-poster svg { width: 46%; height: 46%; }
+:is(#video-same-load, #video-twelve-volts, #video-thousand-times, #video-radio-message, #video-four-drawings, #video-reading-the-diamond) .lesson-poster svg { width: 46%; height: 46%; }
 .prose .lesson-status { margin: 0; padding: .85rem 1.2rem; background: #fff4d7; color: #563719; }
 .lesson-captions:not([hidden]) {
   display: grid;
@@ -1557,6 +1563,7 @@ body:has(.figure-viewer[open]) {overflow:hidden;}
 .recorder-presets button:hover { background: #dcefea; }
 .recorder-comparison output { display: block; padding: .6rem .9rem; background: white; border-left: 4px solid var(--teal); margin: 1rem 0; font-variant-numeric: tabular-nums; }
 .recorder-comparison output.low { border-color: #b04f19; }
+[data-break="retro-vector"] { --short-bg: #e8f5df; --short-ink: #20481e; --short-line: #46812f; }
 [data-break="cel"] { --short-bg: #ffede7; --short-ink: #8f3121; --short-line: #c9573a; }
 [data-break="miniature"] { --short-bg: #e2f5ea; --short-ink: #13513d; --short-line: #328b70; }
 [data-break="motion-comic"] { --short-bg: #def8f4; --short-ink: #0e343b; --short-line: #13776e; }

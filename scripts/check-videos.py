@@ -107,6 +107,11 @@ def run(browser, base, width, shots, only=None):
         else:
             assert len(set(styles)) == len(expected)
         viewing_order[chapter] = cards.evaluate_all("cards=>cards.map(c=>c.hash)")
+        if chapter == 1:
+            assert viewing_order[chapter] == ["#video-probe-swap", "#video-thousand-times", "#video-battery-trial", "#video-radio-message"]
+        if chapter == 2:
+            assert viewing_order[chapter] == ["#video-four-drawings", "#video-missing-milliamp", "#video-twelve-volts", "#video-puppet-master", "#video-reading-the-diamond"]
+            assert styles == ["motion-comic", "pixel", "blender", "cyberpunk", "anime"]
         if chapter == 3:
             ids = cards.evaluate_all("cards=>cards.map(c=>c.hash)")
             assert ids[:4] == ["#video-circuit-disguise", "#video-which-branch", "#video-sensor-mystery", "#video-choose-the-recorder"]
@@ -200,8 +205,21 @@ def run(browser, base, width, shots, only=None):
                 expect(exercise.locator(f'a[href="#{dest}"]')).to_have_count(1)
                 expect(page.locator("#" + dest)).to_have_count(1)
             assert exercise.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+        check_answer = {
+            "radio-message": "220 μC",
+            "four-drawings": "3 mW",
+            "reading-the-diamond": "current-controlled voltage source (CCVS)",
+        }.get(clip["id"])
+        if check_answer:
+            exercise = page.locator("#try-" + clip["id"])
+            expect(exercise.locator("details > p")).to_be_hidden()
+            exercise.locator("summary").click()
+            expect(exercise.locator("details > p")).to_contain_text(check_answer)
+            assert exercise.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
         if "secondPause" in clip:
             replay, question, answer = {
+                "thousand-times": ("Replay the conversion factor", "Which unit goes on the bottom?", "0.0025 A"),
+                "twelve-volts": ("Replay the lead drop", "How many volts drop along the lead?", "Kit reads +8.0 V"),
                 "choose-the-recorder": ("Replay the battery challenge", "Will our recorder still pass?", "5.71 V"),
                 "which-branch": ("Replay prediction at B", "Is that our missing reading?", "0.500 mA"),
                 "load-see": ("Replay the simulated short", "How much flows through the wire?", "falls from 5 V to 4 V"),

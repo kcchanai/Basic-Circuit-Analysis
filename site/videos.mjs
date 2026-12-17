@@ -3,6 +3,41 @@ import fs from "node:fs";
 // Each lesson has one full player. Other sections link to that same player.
 const source = (file) => new URL("./assets/videos/" + file, import.meta.url);
 const placement = {
+  "thousand-times": [
+    "chapter",
+    1,
+    "si-units-prefixes-and-conversions",
+    "try-thousand-times",
+    "Kai entered 18 in a column labeled A. Mika wrote 18 mA. Which entry agrees with the meter photo?"
+  ],
+  "radio-message": [
+    "chapter",
+    1,
+    "worked-measurement--a-radio-sends-a-short-message",
+    "try-radio-message",
+    "Scout’s radio sends a rain alert in six milliseconds. Which part of the current pulse moves the most charge?"
+  ],
+  "four-drawings": [
+    "chapter",
+    2,
+    "four-reference-choices-for-one-resistor",
+    "try-four-drawings",
+    "Mina flips a current arrow on a drawing. Can that change how much heat the resistor produces?"
+  ],
+  "twelve-volts": [
+    "chapter",
+    2,
+    "worked-example--voltage-lost-in-a-cable",
+    "try-twelve-volts",
+    "Kit reads 12 V across the supply but only 10 V across the sensor. Where should you look for the missing 2 V?"
+  ],
+  "reading-the-diamond": [
+    "chapter",
+    2,
+    "voltage-controlled-voltage-source-vcvs",
+    "try-reading-the-diamond",
+    "Malia finds a diamond with an arrow inside. What can she tell about the source before Niko uncovers the label?"
+  ],
   "damping-dial": [
     "chapter",
     8,
@@ -216,6 +251,124 @@ const placement = {
 };
 // Original shorts use a cast, a visual transcript and an optional follow-up.
 const shorts = {
+  "thousand-times": {
+    "order": -0.5,
+    "style": "motion-comic",
+    "format": "Motion comic",
+    "action": "Convert the sleep current",
+    "followUp": "Write a conversion factor that cancels mA. Check whether your result in amperes should be larger or smaller than the original number.",
+    "credit": "ElevenLabs AI voices. Laura plays Mika and Roger plays Kai.",
+    "predictFirst": true,
+    "replays": [
+      "Replay the meter reading",
+      "Replay the conversion factor"
+    ],
+    "visuals": {
+      "1": "Kai’s entry reads 18 A. Mika’s notebook shows 18 mA.",
+      "3": "The meter photo reads 0.018 A. The two entries are shown beside it.",
+      "6": "A blank fraction follows 18 mA. The denominator is highlighted.",
+      "8": "The two mA labels cancel, leaving 18 divided by 1,000 in amperes.",
+      "10": "A 4 V supply makes the difference visible in the power calculation."
+    },
+    "experiment": [
+      "Finish the logger report",
+      "The logger draws 2.5 mA while asleep. What number belongs in the A column? What power does it absorb from the same 4 V supply?",
+      "Enter 0.0025 A. Multiply 2.5 mA by 1 A / 1,000 mA so the mA units cancel. The absorbed power is (4 V)(0.0025 A) = 0.010 W, or 10 mW. As a check, sleep mode should use less power than the 72 mW awake state."
+    ]
+  },
+  "radio-message": {
+    "order": 1,
+    "style": "retro-vector",
+    "format": "Retro vector",
+    "action": "Extend the radio pulse",
+    "followUp": "Sketch the pulse and shade just the area that one extra millisecond would add. What stays the same about the two ramps?",
+    "credit": "ElevenLabs AI voice. Harry plays Scout.",
+    "predictFirst": true,
+    "visuals": {
+      "2": "Current rises from 0 to 40 mA in 2 ms, stays at 40 mA for 3 ms and falls to zero in 1 ms.",
+      "4": "Two triangles flank a rectangle under the current trace.",
+      "7": "The middle interval adds 120 μC to the 40 μC from the first ramp.",
+      "8": "Current is falling but remains positive. The accumulated charge continues to rise.",
+      "11": "At a constant 3.3 V, 180 μC of charge corresponds to 594 μJ of energy."
+    },
+    "experiment": [
+      "Extend the transmission",
+      "Keep both ramps unchanged and hold 40 mA for one extra millisecond. How much extra charge moves? What is the new total?",
+      "Only the rectangle grows. The extra area is (40 mA)(1 ms) = 40 μC. Add it to 180 μC to get 220 μC. The supply delivers an extra (3.3 V)(40 μC) = 132 μJ."
+    ]
+  },
+  "four-drawings": {
+    "order": -1,
+    "style": "motion-comic",
+    "format": "Motion comic",
+    "action": "Change the actual current",
+    "followUp": "Separate the reference arrow from the actual current. Explain to a classmate why a negative current reading can still mean positive absorbed power.",
+    "credit": "ElevenLabs AI voices. Laura plays Mina and George plays Sol.",
+    "predictFirst": true,
+    "visuals": {
+      "1": "A 3 kΩ resistor connects A at 6 V to B at 0 V. Its actual current flows from A to B.",
+      "3": "The first arrow enters the terminal marked +. The two equations are v = Ri and p = vi.",
+      "6": "With + still at A, the reference arrow points left. The signed current is −2 mA.",
+      "8": "The arrow enters the negative terminal, so p = −vi = −(6 V)(−2 mA) = +12 mW.",
+      "10": "With both references reversed, the current arrow enters + again. Both v and i are negative.",
+      "12": "All four drawings give the same 12 mW of heating."
+    },
+    "experiment": [
+      "Change the circuit this time",
+      "Keep the 3 kΩ resistor. Change the supply so the actual current falls from 2 mA to 1 mA. Predict the new power and compare it with the original 12 mW.",
+      "The voltage drop is (1 mA)(3 kΩ) = 3 V. The resistor absorbs (3 V)(1 mA) = 3 mW. Halving the current gives one quarter of the power because p = i²R. Reversing a reference arrow alone would leave the power unchanged."
+    ]
+  },
+  "twelve-volts": {
+    "order": 1,
+    "style": "blender",
+    "format": "Blender 3D",
+    "action": "Try the longer lead",
+    "followUp": "Draw the clockwise current arrow. Separately choose a clockwise walk. Starting at 0, mark each voltage rise or drop before writing the loop equation.",
+    "credit": "ElevenLabs AI voice. Roger plays Kit.",
+    "predictFirst": true,
+    "replays": [
+      "Replay the supply sign",
+      "Replay the lead drop"
+    ],
+    "visuals": {
+      "1": "The black probe stays at 0 while the red probe moves from S to X. The reading changes from +12.0 V to +10.0 V.",
+      "3": "A clockwise arrow defines the reference current. A separate marker traces the loop in the same direction.",
+      "5": "The walk starts at node 0 and crosses the supply from − to + to reach S.",
+      "7": "The 20 Ω lead is marked + at S and − at X. The 100 Ω sensor has + at X and − at the return.",
+      "9": "The voltage levels are 12 V at S, 10 V at X and 0 V at the reference node.",
+      "10": "Using amperes and ohms, −12 + 20i + 100i = 0. The clockwise current is +0.100 A.",
+      "13": "In volts, the signed drops give −12 + 2 + 10 = 0.",
+      "14": "Kit replaces the 20 Ω lead with a 50 Ω lead. The probes stay at X and 0."
+    },
+    "experiment": [
+      "Predict Kit’s new reading",
+      "Keep the 12 V supply, 100 Ω sensor and ideal return. The longer lead has 50 Ω of resistance. What does Kit read with red at X and black at 0?",
+      "With current in amperes and resistance in ohms, KVL gives −12 + 50i + 100i = 0. The current is 12 V / 150 Ω = 0.080 A. The sensor drops (100 Ω)(0.080 A) = 8.0 V, so Kit reads +8.0 V. The lead now drops 4.0 V. Check the signed sum in volts, −12 + 4 + 8 = 0."
+    ]
+  },
+  "reading-the-diamond": {
+    "order": 3,
+    "style": "anime",
+    "format": "Anime",
+    "action": "Identify the fourth source",
+    "followUp": "Name the output from the marks inside the symbol. Next identify the controlling quantity from the label. Say the control first when naming the source.",
+    "credit": "ElevenLabs AI voices. Jessica plays Malia and Will plays Niko.",
+    "predictFirst": true,
+    "visuals": {
+      "1": "The diamond’s label is covered. An arrow is visible inside the symbol.",
+      "5": "A diamond denotes dependence. An arrow specifies current output, while + and − specify voltage output.",
+      "7": "The label relates the output current to a voltage measured across the sensor.",
+      "9": "A two-by-two chart separates the control variable from the output type.",
+      "11": "Both the circle and the diamond contain arrows. Only the diamond depends on another circuit variable.",
+      "13": "The last diamond contains + and −. Its label is five times a branch current."
+    },
+    "experiment": [
+      "Sort Niko’s last symbol",
+      "A diamond contains + and − and has the label 5iₓ. Which of the four dependent sources is it? If you replace only the polarity marks with an arrow, what changes?",
+      "The control iₓ is a current. The + and − specify a voltage output, so this is a current-controlled voltage source (CCVS). An arrow changes the output to current. With the same controlling current, that makes it a current-controlled current source (CCCS)."
+    ]
+  },
   "damping-dial": {
     order: -1,
     "style": "miniature",
@@ -555,10 +708,11 @@ const shorts = {
     ]
   },
   "puppet-master": {
-    "style": "cel",
+    order: 2,
+    "style": "cyberpunk",
     "action": "Try the new load",
     "followUp": "Keep the control at −1 V and double the load resistance. Decide which quantities must stay fixed.",
-    "format": "Cel shading",
+    "format": "Cyberpunk console",
     "credit": "ElevenLabs AI voices. Charlie plays Echo and Sarah plays Rae.",
     "predictFirst": true,
     "visuals": {

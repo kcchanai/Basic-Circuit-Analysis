@@ -147,7 +147,7 @@
   },
   {
     "id": "battery-trial",
-    "youtube": "bNB8f-jYGiA",
+    "youtube": "OmTAkC_r8x8",
     "slug": "10-ch01-battery-trial",
     "title": "The Battery on Trial",
     "seconds": 90,
@@ -220,7 +220,7 @@
   },
   {
     "id": "impossible-elevator",
-    "youtube": "m6NN6liYaXo",
+    "youtube": "MR4TxbkHaMc",
     "slug": "13-ch05-impossible-elevator",
     "title": "The Impossible Elevator",
     "seconds": 84,
@@ -270,7 +270,7 @@
   },
   {
     "id": "impatient-robot",
-    "youtube": "re_orcNWJcM",
+    "youtube": "MZc31EAcI3s",
     "slug": "15-ch07-impatient-robot",
     "title": "The Impatient Robot",
     "seconds": 95,
@@ -319,7 +319,7 @@
   },
   {
     "id": "puppet-master",
-    "youtube": "eYtlW2OBc_A",
+    "youtube": "qndl3BsX-oE",
     "slug": "17-ch02-puppet-master",
     "title": "The Puppet Master",
     "seconds": 76,
@@ -340,7 +340,7 @@
   },
   {
     "id": "circuit-disguise",
-    "youtube": "J6_TYfMoRsw",
+    "youtube": "2Zthz27aaX4",
     "slug": "18-ch03-circuit-disguise",
     "title": "The Circuit in Disguise",
     "seconds": 68,
@@ -360,7 +360,7 @@
   },
   {
     "id": "moving-ground",
-    "youtube": "Pv5qNmmsmbY",
+    "youtube": "9nLEaf4Qf3Q",
     "slug": "19-ch04-moving-ground",
     "title": "Moving Ground",
     "seconds": 82,
@@ -490,7 +490,7 @@
   },
   {
     "id": "choose-the-recorder",
-    "youtube": "WC3cw1Jbbus",
+    "youtube": "Q5Ox3ec4wZc",
     "slug": "25-ch03-choose-the-recorder",
     "title": "Choose the Recorder",
     "seconds": 107,
@@ -539,7 +539,7 @@
   },
   {
     "id": "two-arrows",
-    "youtube": "Q9KIDh20uqs",
+    "youtube": "zuERGjyjeVw",
     "slug": "27-ch04-two-arrows",
     "title": "Two Arrows, One Resistor",
     "seconds": 93,
@@ -562,7 +562,7 @@
   },
   {
     "id": "source-between-unknowns",
-    "youtube": "Y5O3et0tAEc",
+    "youtube": "6o2Pz9p3emw",
     "slug": "28-ch04-source-between-unknowns",
     "title": "A Source Between Unknowns",
     "seconds": 109,
@@ -640,6 +640,134 @@
       88.708,
       96.278,
       105.988
+    ]
+  },
+  {
+    "id": "thousand-times",
+    "youtube": "p1SfAxe1pC4",
+    "slug": "31-ch01-thousand-times",
+    "title": "A Thousand Times Too Large",
+    "seconds": 87,
+    "replay": 16.07,
+    "pause": 21.933333,
+    "secondReplay": 38.608,
+    "secondPause": 43.733333,
+    "parts": [
+      2.476,
+      6.696,
+      11.996,
+      16.466,
+      27.114,
+      32.914,
+      38.954,
+      48.924,
+      54.004,
+      60.924,
+      65.824,
+      72.114,
+      77.574
+    ]
+  },
+  {
+    "id": "radio-message",
+    "youtube": "3MVitQUaM-U",
+    "slug": "32-ch01-radio-message",
+    "title": "A Short Radio Message",
+    "seconds": 85,
+    "replay": 18.42,
+    "pause": 24,
+    "parts": [
+      2.536,
+      8.826,
+      13.076,
+      18.796,
+      29.211,
+      32.931,
+      37.631,
+      43.721,
+      50.551,
+      56.581,
+      63.861,
+      69.511,
+      75.691
+    ]
+  },
+  {
+    "id": "four-drawings",
+    "youtube": "TFYGPj4wtUU",
+    "slug": "34-ch02-four-drawings",
+    "title": "Four Drawings of One Resistor",
+    "seconds": 106,
+    "replay": 37.74,
+    "pause": 43.933333,
+    "parts": [
+      2.476,
+      9.026,
+      17.536,
+      25.486,
+      32.876,
+      38.156,
+      49.064,
+      54.799,
+      60.859,
+      66.424,
+      71.444,
+      78.599,
+      86.194,
+      94.429
+    ]
+  },
+  {
+    "id": "twelve-volts",
+    "youtube": "-qwULuNZjK8",
+    "slug": "35-ch02-twelve-volts",
+    "title": "Where Did the 12 Volts Go?",
+    "seconds": 102,
+    "replay": 30.3,
+    "pause": 38.1,
+    "secondReplay": 72.329,
+    "secondPause": 74.933333,
+    "parts": [
+      2.476,
+      7.776,
+      13.636,
+      20.126,
+      25.711,
+      30.676,
+      43.281,
+      47.575,
+      54.725,
+      59.125,
+      64.805,
+      72.715,
+      80.094,
+      86.124,
+      92.154
+    ]
+  },
+  {
+    "id": "reading-the-diamond",
+    "youtube": "_3lRi36EQk8",
+    "slug": "33-ch02-reading-the-diamond",
+    "title": "Reading the Diamond",
+    "seconds": 90,
+    "replay": 15.44,
+    "pause": 20.466667,
+    "parts": [
+      2.476,
+      7.086,
+      11.726,
+      15.806,
+      25.568,
+      29.248,
+      35.038,
+      39.978,
+      46.238,
+      51.038,
+      59.328,
+      65.758,
+      70.598,
+      77.508
     ]
   }
 ]

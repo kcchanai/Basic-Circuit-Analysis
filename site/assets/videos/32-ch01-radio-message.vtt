@@ -1,0 +1,95 @@
+WEBVTT
+
+00:00:02.536 --> 00:00:05.981
+[Scout] Scout here! Our weather
+station just sent a rain alert.
+
+00:00:06.026 --> 00:00:08.780
+The radio was on for six milliseconds.
+
+00:00:08.826 --> 00:00:10.791
+[Scout] How much charge did that take?
+
+00:00:10.836 --> 00:00:12.970
+Let's slow down the current trace.
+
+00:00:13.076 --> 00:00:14.901
+[Scout] Two milliseconds to ramp up.
+
+00:00:14.946 --> 00:00:18.670
+Three at forty milliamps.
+One to ramp back down.
+
+00:00:18.796 --> 00:00:21.191
+[Scout] Which interval
+transfers the most charge?
+
+00:00:21.236 --> 00:00:29.000
+The rise, the flat stretch, or the fall?
+
+00:00:29.211 --> 00:00:32.825
+[Scout] The flat stretch! Look
+at the area under the current trace.
+
+00:00:32.931 --> 00:00:34.776
+[Scout] One milliamp for one millisecond
+
+00:00:34.821 --> 00:00:37.115
+transfers one microcoulomb.
+
+00:00:37.631 --> 00:00:39.526
+[Scout] The first ramp is a triangle.
+
+00:00:39.571 --> 00:00:43.115
+Half of two times forty
+gives forty microcoulombs.
+
+00:00:43.721 --> 00:00:45.296
+[Scout] The middle is a rectangle.
+
+00:00:45.341 --> 00:00:47.826
+Three times forty adds
+a hundred and twenty.
+
+00:00:47.871 --> 00:00:49.905
+We're up to a hundred and sixty.
+
+00:00:50.551 --> 00:00:51.886
+[Scout] Watch the last ramp.
+
+00:00:51.931 --> 00:00:54.186
+The current falls,
+but it's still positive.
+
+00:00:54.231 --> 00:00:56.355
+So the charge keeps climbing.
+
+00:00:56.581 --> 00:00:59.236
+[Scout] Half of one times
+forty adds twenty more.
+
+00:00:59.281 --> 00:01:02.805
+Total charge?
+A hundred and eighty microcoulombs.
+
+00:01:03.861 --> 00:01:06.606
+[Scout] The supply holds steady
+at three point three volts.
+
+00:01:06.651 --> 00:01:09.315
+That's three point three
+joules per coulomb.
+
+00:01:09.511 --> 00:01:10.976
+[Scout] Multiply by the charge.
+
+00:01:11.021 --> 00:01:14.745
+The radio absorbs five hundred
+and ninety four microjoules.
+
+00:01:15.691 --> 00:01:19.016
+[Scout] Your turn. Give the flat
+stretch one extra millisecond.
+
+00:01:19.061 --> 00:01:24.760
+How much extra charge does that take?

@@ -1,0 +1,98 @@
+WEBVTT
+
+00:00:02.476 --> 00:00:04.951
+[Malia] Found the source! A diamond.
+
+00:00:04.996 --> 00:00:07.041
+So it sets a voltage, right?
+
+00:00:07.086 --> 00:00:08.841
+[Niko] Let's cover the label.
+
+00:00:08.886 --> 00:00:11.650
+Look inside the diamond. See that arrow?
+
+00:00:11.726 --> 00:00:15.720
+[Malia] It points up.
+But do we know what controls it yet?
+
+00:00:15.806 --> 00:00:17.451
+[Niko] One clue at a time.
+
+00:00:17.496 --> 00:00:25.467
+What does this source set,
+voltage or current?
+
+00:00:25.568 --> 00:00:29.202
+[Malia] Current! The arrow tells
+me its reference direction.
+
+00:00:29.248 --> 00:00:32.503
+[Niko] Exactly.
+A diamond means dependent.
+
+00:00:32.548 --> 00:00:34.993
+The symbol inside tells you the output.
+
+00:00:35.038 --> 00:00:37.923
+[Malia] So plus and minus
+would mean voltage.
+
+00:00:37.968 --> 00:00:39.882
+What does the label tell me?
+
+00:00:39.978 --> 00:00:43.643
+[Niko] Here's the label. Three times
+the voltage across this sensor.
+
+00:00:43.688 --> 00:00:45.992
+The voltage controls the current.
+
+00:00:46.238 --> 00:00:48.123
+[Malia] A voltage
+controlled current source!
+
+00:00:48.168 --> 00:00:50.732
+Control first, output second.
+
+00:00:51.038 --> 00:00:54.203
+[Niko] Let's sort all four.
+Start with voltage control.
+
+00:00:54.248 --> 00:00:56.723
+Plus and minus give a voltage output.
+
+00:00:56.768 --> 00:00:59.172
+An arrow gives a current output.
+
+00:00:59.328 --> 00:01:01.383
+[Malia] Now use current as the control.
+
+00:01:01.428 --> 00:01:04.442
+The same two symbols still
+tell us what comes out.
+
+00:01:05.758 --> 00:01:08.033
+[Niko] Compare that diamond
+with this circle.
+
+00:01:08.078 --> 00:01:10.542
+Both have arrows. What's different?
+
+00:01:10.598 --> 00:01:12.843
+[Malia] The circle sets its own current.
+
+00:01:12.888 --> 00:01:16.932
+The diamond follows a voltage or
+a current somewhere in the circuit.
+
+00:01:17.508 --> 00:01:21.033
+[Niko] Last one.
+A diamond has plus and minus inside.
+
+00:01:21.078 --> 00:01:23.793
+Its label says five
+times a branch current.
+
+00:01:23.838 --> 00:01:29.760
+Which box does it belong in?
