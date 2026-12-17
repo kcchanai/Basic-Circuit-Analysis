@@ -31,6 +31,13 @@ const placement = {
     "try-sensor-rescue",
     "Scout’s recorder cuts a sensor reading in half. Can an amplifier with a voltage gain of one restore it?"
   ],
+  "how-many-node-equations": [
+    "chapter",
+    4,
+    "choose-the-unknowns-that-match-the-circuit",
+    "try-how-many-node-equations",
+    "Lea counts four nodes. Does she need four equations to find the voltage at B? Trace the bottom wire first, then follow the arrow between A and B."
+  ],
   "moving-ground": [
     "chapter",
     4,
@@ -265,7 +272,36 @@ const shorts = {
       "The ideal follower still drives 6 V. At 6 kΩ the current drops to 6 V ÷ 6 kΩ = 1 mA. The divider still supplies no current to the amplifier input."
     ]
   },
+  "how-many-node-equations": {
+    order: -1,
+    style: "cyberpunk",
+    format: "Cyberpunk console",
+    credit: "ElevenLabs AI voice. Bella plays Lea.",
+    replays: ["Replay the count", "Replay the sign at B"],
+    action: "Add a branch at B",
+    followUp: "Why does the same current appear with opposite signs at A and B even though the arrow stays fixed?",
+    visuals: {
+      0: "A 12 V source connects node 0 to S. A 2 kΩ resistor connects S to A, a 4 kΩ resistor connects A to 0, and two 2 kΩ resistors connect A to B and B to 0.",
+      1: "Three dots light up on one continuous wire. All three points belong to the reference node.",
+      2: "The negative terminal is at 0 V. The positive terminal at S is at +12 V.",
+      3: "With all four resistors still drawn, choose one, two, three or four unknown voltages.",
+      4: "A and B remain unknown. Three branches meet at A. Only two meet at B, but keeping B lets us solve for its voltage directly.",
+      5: "The arrows point from S to A for i₁, A to 0 for i₂, A to B for i₃ and B to 0 for i₄.",
+      6: "At A, one arrow points in and two point out. The equation is +i₁ − i₂ − i₃ = 0.",
+      7: "The shared arrow still points from A to B. Decide what sign to use for i₃ at B.",
+      8: "At B, +i₃ − i₄ = 0. The arrowhead of i₃ points into B.",
+      9: "Use V(A) and V(B) for the node voltages. With volts and kilohms, the terms give milliamps. At A, +(12 − V(A))/2 − V(A)/4 − (V(A) − V(B))/2 = 0. At B, +(V(A) − V(B))/2 − V(B)/2 = 0. Both rows use the voltage drop from A to B.",
+      10: "At A, (+3 − 1.5 − 1.5) mA = 0. At B, (+1.5 − 1.5) mA = 0.",
+      11: "A second 2 kΩ branch connects B to node 0. Its current arrow i₅ points down."
+    },
+    experiment: [
+      "One more resistor at B",
+      "Connect a second 2 kΩ resistor from B to node 0. Its current i₅ points down. How many node voltages are unknown now? Complete the current balance at B.",
+      "There are still two unknown voltages. The added resistor joins existing nodes. B now has three branches, so it is an essential node. One current enters and two leave. At B, +i₃ − i₄ − i₅ = 0."
+    ]
+  },
   "moving-ground": {
+    order: 1,
     "style": "blueprint",
     "action": "Make A the reference",
     "followUp": "Keep every connection intact. Change only the node used as zero, then check a different branch.",
@@ -431,6 +467,7 @@ const shorts = {
     },
   },
   "circuit-illusion": {
+    order: 2,
     style: "pixel",
     format: "Pixel art",
     credit: "ElevenLabs AI voices. Charlie plays the magician and Laura the skeptic.",
@@ -617,6 +654,24 @@ export function videoDirectory(chapters, labs, route, relative, esc) {
     <div class="video-index">${walkthroughs.map(card).join("")}</div></section>`;
 }
 
+function nodeBalance() {
+  return `<fieldset class="node-balance" hidden>
+    <legend>What goes in the blank? &nbsp; +i₃ − i₄ ____ = 0</legend>
+    <label><input type="radio" name="branch-at-b" value="in"> +i₅</label>
+    <label><input type="radio" name="branch-at-b" value="out"> −i₅</label>
+    <label><input type="radio" name="branch-at-b" value="none"> No new term</label>
+    <output aria-live="polite"></output>
+  </fieldset>`;
+}
+
+function nodeSolution() {
+  return `<p>Each downward resistor has the same voltage drop V<sub>B</sub>. In volts and kilohms, the new equation at B is</p>
+    <p><strong>(V<sub>A</sub> − V<sub>B</sub>)/2 − V<sub>B</sub>/2 − V<sub>B</sub>/2 = 0.</strong></p>
+    <p>Multiply by 2 to get V<sub>A</sub> − 3V<sub>B</sub> = 0. The equation at A keeps its original form. Multiplying it by 4 gives 24 − 5V<sub>A</sub> + 2V<sub>B</sub> = 0.</p>
+    <p>Substitute V<sub>A</sub> = 3V<sub>B</sub> into that equation. Now 24 − 13V<sub>B</sub> = 0, so V<sub>B</sub> = 24/13 V ≈ 1.85 V and V<sub>A</sub> = 72/13 V ≈ 5.54 V. Both voltages fell when we added the load.</p>
+    <p><a href="#video-nodes">Work through the original circuit step by step</a> to see where the equation at A comes from.</p>`;
+}
+
 function recorderComparison(next) {
   return `<div class="recorder-comparison" hidden>
     <fieldset><legend>Resistance of each divider resistor</legend>
@@ -671,7 +726,7 @@ function player(lesson, route, relative, esc, chapters, labs) {
   <div class="lesson-experiment" id="${lesson.figure}">
     <strong>${esc(film.experiment[0])}</strong>
     <p>${esc(film.experiment[1])}</p>
-    <details><summary>Check your prediction</summary><p>${esc(film.experiment[2])}</p>${lesson.id === "choose-the-recorder" ? recorderComparison(target(videos.find(v => v.id === "sensor-rescue"), chapters, labs, route, relative)) : ""}</details>
+    ${lesson.id === "how-many-node-equations" ? nodeBalance() : ""}<details><summary>Check your prediction</summary><p>${esc(film.experiment[2])}</p>${lesson.id === "how-many-node-equations" ? nodeSolution() : lesson.id === "choose-the-recorder" ? recorderComparison(target(videos.find(v => v.id === "sensor-rescue"), chapters, labs, route, relative)) : ""}</details>
   </div>` : ""}`;
 }
 

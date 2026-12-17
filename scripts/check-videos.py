@@ -31,6 +31,9 @@ def run(browser, base, width, shots, only=None):
         if chapter == 3:
             ids = cards.evaluate_all("cards=>cards.map(c=>c.hash)")
             assert ids[:4] == ["#video-circuit-disguise", "#video-which-branch", "#video-sensor-mystery", "#video-choose-the-recorder"]
+        if chapter == 4:
+            ids = cards.evaluate_all("cards=>cards.map(c=>c.hash)")
+            assert ids[:3] == ["#video-how-many-node-equations", "#video-moving-ground", "#video-circuit-illusion"]
     urls = menu.locator("a").evaluate_all("els=>els.map(e=>e.href)")
     assert len(set(urls)) == len(CLIPS)
     if shots:
@@ -103,18 +106,33 @@ def run(browser, base, width, shots, only=None):
             page.evaluate("document.exitFullscreen()")
             expect(captions).to_be_visible()
         if "secondPause" in clip:
-            is_recorder = clip["id"] == "choose-the-recorder"
-            panel.get_by_text("Replay the battery challenge" if is_recorder else "Replay prediction at B", exact=True).click()
+            replay, question, answer = {
+                "choose-the-recorder": ("Replay the battery challenge", "Will our recorder still pass?", "5.71 V"),
+                "which-branch": ("Replay prediction at B", "Is that our missing reading?", "0.500 mA"),
+                "how-many-node-equations": ("Replay the sign at B", "What sign does it get at B?", "+i₃ − i₄ − i₅ = 0"),
+            }[clip["id"]]
+            panel.get_by_text(replay, exact=True).click()
             page.wait_for_function("v=>!v.seeking && !v.paused && v.readyState>=2",arg=handle)
             assert abs(v.evaluate("v=>v.currentTime")-clip["secondReplay"])<1.8
             v.evaluate("(v,t)=>{v.pause();v.currentTime=t+2.5}",clip["secondPause"])
             page.wait_for_function("v=>!v.seeking && v.readyState>=2",arg=handle)
-            expect(captions).to_contain_text("Will our recorder still pass?" if is_recorder else "Is that our missing reading?")
+            expect(captions).to_contain_text(question)
             follow_up = page.locator("#try-" + clip["id"])
             expect(follow_up.locator("details")).not_to_have_attribute("open","")
+            if clip["id"] == "how-many-node-equations":
+                balance = follow_up.locator(".node-balance")
+                for value, feedback in [("in","entering"),("none","all three"),("out","Correct")]:
+                    balance.locator(f'input[value="{value}"]').check()
+                    expect(balance.locator("output")).to_contain_text(feedback)
+                expect(follow_up.locator("details")).not_to_have_attribute("open","")
             follow_up.locator("summary").click()
-            expect(follow_up.locator("details > p")).to_contain_text("5.71 V" if is_recorder else "0.500 mA")
-            if is_recorder:
+            expect(follow_up.locator("details > p").first).to_contain_text(answer)
+            if clip["id"] == "how-many-node-equations":
+                expect(follow_up.locator("details")).to_contain_text("24/13 V")
+                expect(follow_up.locator("details")).to_contain_text("72/13 V")
+                expect(follow_up.locator("a")).to_have_attribute("href", "#video-nodes")
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            if clip["id"] == "choose-the-recorder":
                 widget = follow_up.locator(".recorder-comparison")
                 meter = widget.locator("output")
                 expect(meter).to_contain_text("5.714 V · Pass")

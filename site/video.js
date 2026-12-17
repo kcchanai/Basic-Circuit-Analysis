@@ -80,6 +80,18 @@
       });
     }
   }
+  const balance = document.querySelector(".node-balance");
+  if (balance) {
+    const feedback = {
+      in: "A plus sign counts an entering current. Which way does the new arrow point at B?",
+      out: "Correct. The new current leaves B, so subtract i₅ in the equation at B.",
+      none: "Trace each branch touching B. Have you counted all three currents?",
+    };
+    balance.addEventListener("change", (event) => {
+      balance.querySelector("output").textContent = feedback[event.target.value];
+    });
+    balance.hidden = false;
+  }
   const recorder = document.querySelector(".recorder-comparison");
   if (recorder) {
     const load = recorder.querySelector("#recorder-load");
