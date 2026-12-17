@@ -38,6 +38,13 @@ const placement = {
     "try-moving-ground",
     "Kai moves the ground symbol from C to B. Watch the ruler and decide which measurements change."
   ],
+  "choose-the-recorder": [
+    "chapter",
+    3,
+    "how-large-must-the-load-resistance-be",
+    "try-choose-the-recorder",
+    "Help Noa choose a recorder for a school weather station in Hawaiʻi. Which input will keep at least 95% of the original voltage? Will the same recorder work with a lower-power divider?"
+  ],
   "which-branch": [
     "chapter",
     3,
@@ -278,11 +285,40 @@ const shorts = {
       "Subtract 4 V from every original reading. B is at −3 V and C is at −4 V. The drop from B to C is (−3 V) − (−4 V) = 1 V. Dividing by 1 kΩ gives 1 mA from B to C."
     ]
   },
+  "choose-the-recorder": {
+    style: "cel",
+    order: 4,
+    format: "Cel shading",
+    credit: "ElevenLabs AI voice. Sarah plays Noa.",
+    replays: ["Replay the recorder choice", "Replay the battery challenge"],
+    action: "Try a 120 kΩ input",
+    followUp: "Both dividers produce 6.00 V with the recorder unplugged. Explain why the same recorder gives different readings when connected.",
+    predictFirst: true,
+    visuals: {
+      0: "Noa holds a model of a recorder above her hand on the school rooftop. The display shows a question mark.",
+      1: "Two 6 kΩ resistors span a 12 V supply. The open voltage from midpoint X to node 0 is 6.00 V.",
+      2: "One of twenty segments represents the allowed 5% loss. Subtracting 0.30 V from 6.00 V gives a 5.70 V minimum.",
+      3: "A has a 47 kΩ input. B has a 68 kΩ input. Five bars count down the first prediction.",
+      4: "Both the lower resistor and the recorder input connect X to 0. For a given voltage, a higher input resistance draws less current.",
+      5: "With recorder A the parallel pair is about 5.321 kΩ. The pointer stops at 5.64 V, below 5.70 V.",
+      6: "With B the parallel pair is about 5.514 kΩ. The reading of 5.75 V clears the minimum.",
+      7: "Both divider resistors change to 12 kΩ. The idle current drops from 1.00 to 0.50 mA. The second countdown asks whether B will still work.",
+      8: "The open voltage is still 6.00 V. The 68 kΩ input makes the lower pair 10.20 kΩ and the midpoint falls to 5.51 V.",
+      9: "Noa chooses the two 6 kΩ resistors with recorder B for tonight.",
+      10: "The question mark returns for a 120 kΩ recorder and two 12 kΩ divider resistors."
+    },
+    experiment: [
+      "Can we save power?",
+      "Keep both 12 kΩ resistors. Predict whether a 120 kΩ input will keep the reading at or above 5.70 V.",
+      "Yes. The lower pair is 12 × 120 ÷ (12 + 120) ≈ 10.91 kΩ. Voltage division gives about 12 V × 10.91 ÷ (12 + 10.91) ≈ 5.71 V. The divider still draws only 0.50 mA with the recorder unplugged."
+    ]
+  },
   "which-branch": {
     style: "cyberpunk",
     order: 2,
     format: "Cyberpunk console",
     credit: "ElevenLabs AI voice. Bella plays Lea.",
+    replays: ["Replay prediction at A", "Replay prediction at B"],
     action: "Try the 10 V case",
     followUp: "Explain where the current splits a second time. Which resistors share that current?",
     predictFirst: true,
@@ -581,7 +617,25 @@ export function videoDirectory(chapters, labs, route, relative, esc) {
     <div class="video-index">${walkthroughs.map(card).join("")}</div></section>`;
 }
 
-function player(lesson, route, relative, esc) {
+function recorderComparison(next) {
+  return `<div class="recorder-comparison" hidden>
+    <fieldset><legend>Resistance of each divider resistor</legend>
+      <label><input type="radio" name="recorder-divider" value="6"> 6 kΩ</label>
+      <label><input type="radio" name="recorder-divider" value="12" checked> 12 kΩ</label>
+    </fieldset>
+    <label for="recorder-load">Recorder input · <strong id="recorder-ohms">120 kΩ</strong></label>
+    <input id="recorder-load" type="range" min="1" max="160" step="1" value="120">
+    <div class="recorder-presets">
+      <button type="button" data-load="47">47 kΩ</button>
+      <button type="button" data-load="68">68 kΩ</button>
+      <button type="button" data-load="120">120 kΩ</button>
+    </div>
+    <output for="recorder-load" aria-live="polite"></output>
+    <p>Try to find the smallest input that passes with each divider. In Chapter 5, <a href="${next}">The Sensor Rescue</a> shows how a voltage follower can help when the recorder draws too much current.</p>
+  </div>`;
+}
+
+function player(lesson, route, relative, esc, chapters, labs) {
   const src = relative(route, "media/videos/" + lesson.slug);
   const key = "video-" + lesson.id;
   const film = lesson.shortFilm;
@@ -603,8 +657,8 @@ function player(lesson, route, relative, esc) {
       <a href="${src}.mp4">Open the MP4</a>
     </video>
     ${film ? `<p class="lesson-follow"><strong>After watching</strong> ${esc(film.followUp)}</p>\n    ` : ""}<div class="lesson-actions">
-      <a href="${src}.mp4#t=${lesson.replay}" data-time="${lesson.replay}">${lesson.secondReplay ? "Replay prediction at A" : "Replay prediction"}</a>${lesson.secondReplay ? `
-      <a href="${src}.mp4#t=${lesson.secondReplay}" data-time="${lesson.secondReplay}">Replay prediction at B</a>` : ""}
+      <a href="${src}.mp4#t=${lesson.replay}" data-time="${lesson.replay}">${esc(film?.replays?.[0] ?? "Replay prediction")}</a>${lesson.secondReplay ? `
+      <a href="${src}.mp4#t=${lesson.secondReplay}" data-time="${lesson.secondReplay}">${esc(film.replays[1])}</a>` : ""}
       <a class="lesson-try" href="#${lesson.figure}"${lesson.kind === "chapter" ? " hidden" : ""}>${film?.action ?? "Try the figure"}</a>${coil == null ? "" : `
       <a class="lesson-try" href="#walk-coil" hidden>Try the inductor</a>
       <a href="${src}.mp4#t=${coil}" data-time="${coil}">Replay the coil</a>`}
@@ -617,7 +671,7 @@ function player(lesson, route, relative, esc) {
   <div class="lesson-experiment" id="${lesson.figure}">
     <strong>${esc(film.experiment[0])}</strong>
     <p>${esc(film.experiment[1])}</p>
-    <details><summary>Check your prediction</summary><p>${esc(film.experiment[2])}</p></details>
+    <details><summary>Check your prediction</summary><p>${esc(film.experiment[2])}</p>${lesson.id === "choose-the-recorder" ? recorderComparison(target(videos.find(v => v.id === "sensor-rescue"), chapters, labs, route, relative)) : ""}</details>
   </div>` : ""}`;
 }
 
@@ -636,7 +690,7 @@ export function attachVideos(item, body, chapters, labs, relative, esc) {
   const local = videos.filter((v) => v.kind === item.kind && v.number === item.number).sort(byLessonOrder);
   for (const lesson of local) {
     // Place a prediction before any paragraph that reveals its answer.
-    body = insert(body, lesson.heading, player(lesson, item.route, relative, esc), lesson.id === "impossible-elevator" || Boolean(lesson.shortFilm?.predictFirst));
+    body = insert(body, lesson.heading, player(lesson, item.route, relative, esc, chapters, labs), lesson.id === "impossible-elevator" || Boolean(lesson.shortFilm?.predictFirst));
     if (lesson.id === "frozen-switch") {
       body = insert(body, "inductor-current-cannot-jump-instantaneously",
         '<p class="video-reference"><a href="#video-frozen-switch">Return to Circuit Break · The Switch That Stopped Time</a> and choose <strong>Replay the coil</strong> to start the second experiment.</p>');

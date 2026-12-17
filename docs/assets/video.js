@@ -80,6 +80,32 @@
       });
     }
   }
+  const recorder = document.querySelector(".recorder-comparison");
+  if (recorder) {
+    const load = recorder.querySelector("#recorder-load");
+    const reading = recorder.querySelector("output");
+    function compare() {
+      const r = Number(recorder.querySelector("input:checked").value);
+      const input = Number(load.value);
+      const lower = (r * input) / (r + input);
+      const volts = 12 * lower / (r + lower);
+      // Compare the exact 95% condition before rounding the displayed voltage.
+      const pass = 2 * input >= 19 * r;
+      recorder.querySelector("#recorder-ohms").textContent = input + " kΩ";
+      load.setAttribute("aria-valuetext", input + " kilohms");
+      reading.classList.toggle("low", !pass);
+      reading.textContent = `${volts.toFixed(3)} V · ${pass ? "Pass" : "Below 5.70 V"}. Idle current ${(6 / r).toFixed(2)} mA. Lower pair ${lower.toFixed(3)} kΩ.`;
+    }
+    recorder.addEventListener("input", compare);
+    for (const button of recorder.querySelectorAll("[data-load]")) {
+      button.onclick = () => {
+        load.value = button.dataset.load;
+        compare();
+      };
+    }
+    compare();
+    recorder.hidden = false;
+  }
   if (location.hash.startsWith("#video-"))
     requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
 })();

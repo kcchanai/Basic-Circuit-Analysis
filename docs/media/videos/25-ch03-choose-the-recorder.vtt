@@ -1,0 +1,105 @@
+WEBVTT
+
+00:00:01.728 --> 00:00:05.145
+[Noa] I'm picking a data recorder
+for our school's weather station.
+
+00:00:05.188 --> 00:00:06.325
+Here's the catch.
+
+00:00:06.368 --> 00:00:09.820
+Plugging it in changes the voltage
+I want to measure.
+
+00:00:10.418 --> 00:00:14.085
+Two six kilohm resistors
+split twelve volts in half.
+
+00:00:14.128 --> 00:00:17.800
+With the recorder unplugged,
+the midpoint is at six volts.
+
+00:00:18.158 --> 00:00:20.275
+We can lose at most five percent.
+
+00:00:20.318 --> 00:00:22.285
+That's three tenths of a volt.
+
+00:00:22.328 --> 00:00:26.350
+So the reading must stay at or above
+five point seven volts.
+
+00:00:27.418 --> 00:00:31.075
+One recorder has an input resistance
+of forty-seven kilohms.
+
+00:00:31.118 --> 00:00:33.010
+The other has sixty-eight.
+
+00:00:33.328 --> 00:00:40.473
+Which would you choose, and why?
+
+00:00:40.538 --> 00:00:41.925
+Follow the leads.
+
+00:00:41.968 --> 00:00:45.220
+The recorder sits in parallel
+with the lower resistor.
+
+00:00:45.578 --> 00:00:48.440
+A higher input resistance
+draws less current,
+
+00:00:48.480 --> 00:00:50.730
+so it pulls the voltage down less.
+
+00:00:51.628 --> 00:00:53.010
+Let's test both.
+
+00:00:53.448 --> 00:00:54.990
+With forty-seven kilohms,
+
+00:00:55.030 --> 00:00:58.680
+the lower pair acts like
+five point three two kilohms.
+
+00:01:00.078 --> 00:01:03.310
+Voltage division gives
+five point six four volts.
+
+00:01:03.368 --> 00:01:05.240
+Just below our limit!
+
+00:01:06.338 --> 00:01:08.050
+Swap in the sixty-eight.
+
+00:01:08.928 --> 00:01:11.445
+Now we get five point seven five volts.
+
+00:01:11.488 --> 00:01:12.840
+That passes!
+
+00:01:14.388 --> 00:01:18.930
+What if we double both divider resistors
+to cut the idle current in half?
+
+00:01:19.518 --> 00:01:26.483
+Will our recorder still pass?
+
+00:01:26.568 --> 00:01:29.210
+Unplugged, we still get six volts.
+
+00:01:29.658 --> 00:01:33.930
+Plug it back in, and the reading drops
+to five point five one volts.
+
+00:01:34.788 --> 00:01:37.540
+So tonight, I'll keep
+the original divider.
+
+00:01:38.758 --> 00:01:39.765
+Your turn.
+
+00:01:39.808 --> 00:01:46.880
+Could a hundred and twenty kilohm recorder
+make the low power design work?

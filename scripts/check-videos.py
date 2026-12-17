@@ -30,7 +30,7 @@ def run(browser, base, width, shots, only=None):
         assert len(set(cards.evaluate_all("cards=>cards.map(c=>c.dataset.break)"))) == len(expected)
         if chapter == 3:
             ids = cards.evaluate_all("cards=>cards.map(c=>c.hash)")
-            assert ids[:3] == ["#video-circuit-disguise", "#video-which-branch", "#video-sensor-mystery"]
+            assert ids[:4] == ["#video-circuit-disguise", "#video-which-branch", "#video-sensor-mystery", "#video-choose-the-recorder"]
     urls = menu.locator("a").evaluate_all("els=>els.map(e=>e.href)")
     assert len(set(urls)) == len(CLIPS)
     if shots:
@@ -103,16 +103,34 @@ def run(browser, base, width, shots, only=None):
             page.evaluate("document.exitFullscreen()")
             expect(captions).to_be_visible()
         if "secondPause" in clip:
-            panel.get_by_text("Replay prediction at B", exact=True).click()
+            is_recorder = clip["id"] == "choose-the-recorder"
+            panel.get_by_text("Replay the battery challenge" if is_recorder else "Replay prediction at B", exact=True).click()
             page.wait_for_function("v=>!v.seeking && !v.paused && v.readyState>=2",arg=handle)
             assert abs(v.evaluate("v=>v.currentTime")-clip["secondReplay"])<1.8
             v.evaluate("(v,t)=>{v.pause();v.currentTime=t+2.5}",clip["secondPause"])
             page.wait_for_function("v=>!v.seeking && v.readyState>=2",arg=handle)
-            expect(captions).to_contain_text("Is that our missing reading?")
-            follow_up = page.locator("#try-which-branch")
+            expect(captions).to_contain_text("Will our recorder still pass?" if is_recorder else "Is that our missing reading?")
+            follow_up = page.locator("#try-" + clip["id"])
             expect(follow_up.locator("details")).not_to_have_attribute("open","")
             follow_up.locator("summary").click()
-            expect(follow_up.locator("details p")).to_contain_text("0.500 mA")
+            expect(follow_up.locator("details > p")).to_contain_text("5.71 V" if is_recorder else "0.500 mA")
+            if is_recorder:
+                widget = follow_up.locator(".recorder-comparison")
+                meter = widget.locator("output")
+                expect(meter).to_contain_text("5.714 V · Pass")
+                for resistance, limit in [(12,114),(6,57)]:
+                    widget.locator(f'input[type="radio"][value="{resistance}"]').check()
+                    for ohms in [47, 68, 120]:
+                        widget.locator(f'button[data-load="{ohms}"]').click()
+                        expect(meter).to_contain_text(f"{6*ohms/(ohms+resistance/2):.3f} V")
+                    slider = widget.locator("#recorder-load")
+                    slider.fill(str(limit))
+                    expect(meter).to_contain_text("5.700 V · Pass")
+                    slider.press("ArrowLeft")
+                    expect(meter).to_contain_text("Below 5.70 V")
+                assert widget.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                assert widget.locator("a").get_attribute("href").endswith("#video-sensor-rescue")
         panel.locator("summary").click()
         seek=panel.locator(".lesson-seek").last
         target=float(seek.get_attribute("data-time"))
