@@ -38,6 +38,13 @@ const placement = {
     "try-how-many-node-equations",
     "Lea counts four nodes. Does she need four equations to find the voltage at B? Trace the bottom wire first, then follow the arrow between A and B."
   ],
+  "two-arrows": [
+    "chapter",
+    4,
+    "worked-example--find-the-current-in-the-shared-resistor",
+    "try-two-arrows",
+    "Mina and Sol trace two clockwise meshes. Do their contributions add or subtract where the meshes share a resistor?"
+  ],
   "moving-ground": [
     "chapter",
     4,
@@ -299,6 +306,31 @@ const shorts = {
       "One more resistor at B",
       "Connect a second 2 kΩ resistor from B to node 0. Its current i₅ points down. How many node voltages are unknown now? Complete the current balance at B.",
       "There are still two unknown voltages. The added resistor joins existing nodes. B now has three branches, so it is an essential node. One current enters and two leave. At B, +i₃ − i₄ − i₅ = 0."
+    ]
+  },
+  "two-arrows": {
+    "order": 0,
+    "style": "motion-comic",
+    "format": "Motion comic",
+    "credit": "ElevenLabs AI voices. Laura plays Mina and George plays Sol.",
+    "action": "Flip only the probe arrow",
+    "followUp": "Reverse the positive direction of the measurement. Leave every connection and both mesh arrows alone.",
+    "predictFirst": true,
+    "visuals": {
+      "0": "Two clockwise arrows appear above a lab bench. Mina has added the currents and her meter disagrees.",
+      "2": "A 4 kΩ resistor joins A to ground. A red arrow points from A down to ground.",
+      "4": "Teal arrows trace the left loop clockwise. Its path runs down the middle branch.",
+      "5": "Amber arrows trace the right loop clockwise. Its path runs up the same middle branch.",
+      "6": "Mina and Sol walk past each other in opposite directions down the center of a court.",
+      "7": "The left mesh current is 3.0 mA and the right mesh current is 1.5 mA. The meter reading is hidden for five seconds.",
+      "8": "The meter displays +1.5 mA with a downward arrow. The subtraction appears beneath the circuit.",
+      "10": "A is 6 V above ground. The 6 V drop divided by 4 kΩ gives 1.5 mA from A to ground.",
+      "11": "The red probe arrow pivots upward. The circuit stays fixed and the meter display becomes a question mark."
+    },
+    "experiment": [
+      "What happens if you reverse the probe?",
+      "Now take the upward direction as positive. What does the meter read? Did any current change direction?",
+      "The upward reading is 1.5 mA − 3.0 mA = −1.5 mA. Node A remains 6 V above ground. The current still flows downward through the 4 kΩ resistor."
     ]
   },
   "moving-ground": {
@@ -667,6 +699,15 @@ export function videoDirectory(chapters, labs, route, relative, esc) {
     <div class="video-index">${walkthroughs.map(card).join("")}</div></section>`;
 }
 
+function probeReading() {
+  return '<fieldset class="node-balance probe-reading" hidden>' +
+    '<legend>Choose the positive direction of the probe</legend>' +
+    '<label><input type="radio" name="probe-sign" value="down"> ↓ A to ground</label>' +
+    '<label><input type="radio" name="probe-sign" value="up" checked> ↑ Ground to A</label>' +
+    '<output aria-live="polite"></output></fieldset>' +
+    '<p><a href="#video-meshes">Trace the two mesh currents</a> or <a href="#video-how-many-node-equations">check the same circuit using node voltages</a>.</p>';
+}
+
 function nodeBalance() {
   return `<fieldset class="node-balance" hidden>
     <legend>What goes in the blank? &nbsp; +i₃ − i₄ ____ = 0</legend>
@@ -743,7 +784,7 @@ function player(lesson, route, relative, esc, chapters, labs) {
   <div class="lesson-experiment" id="${lesson.figure}">
     <strong>${esc(film.experiment[0])}</strong>
     <p>${esc(film.experiment[1])}</p>
-    ${lesson.id === "how-many-node-equations" ? nodeBalance() : ""}<details><summary>Check your prediction</summary><p>${esc(film.experiment[2])}</p>${lesson.id === "how-many-node-equations" ? nodeSolution() : lesson.id === "choose-the-recorder" ? recorderComparison(target(videos.find(v => v.id === "sensor-rescue"), chapters, labs, route, relative)) : ""}</details>
+    ${lesson.id === "how-many-node-equations" ? nodeBalance() : ""}<details><summary>Check your prediction</summary><p>${esc(film.experiment[2])}</p>${lesson.id === "how-many-node-equations" ? nodeSolution() : lesson.id === "two-arrows" ? probeReading() : lesson.id === "choose-the-recorder" ? recorderComparison(target(videos.find(v => v.id === "sensor-rescue"), chapters, labs, route, relative)) : ""}</details>
   </div>` : ""}`;
 }
 

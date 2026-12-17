@@ -1,0 +1,95 @@
+WEBVTT
+
+00:00:02.546 --> 00:00:06.651
+[Mina] Two clockwise arrows.
+One shared resistor.
+
+00:00:06.696 --> 00:00:10.240
+I added the currents,
+but my meter says I'm wrong.
+
+00:00:10.331 --> 00:00:12.475
+[Sol] Show me where you put the probe.
+
+00:00:12.694 --> 00:00:14.509
+[Mina] Right here, in the middle branch.
+
+00:00:14.554 --> 00:00:18.028
+I'm calling down positive,
+from node A to ground.
+
+00:00:18.489 --> 00:00:21.694
+[Sol] Keep that arrow still.
+Cover the right loop.
+
+00:00:21.739 --> 00:00:24.593
+Now walk clockwise around the left one.
+
+00:00:24.956 --> 00:00:27.331
+[Mina] Up through the source,
+across the top,
+
+00:00:27.376 --> 00:00:29.800
+and down through our resistor.
+
+00:00:30.290 --> 00:00:32.695
+[Sol] My turn. Cover the left loop.
+
+00:00:32.740 --> 00:00:35.195
+I go clockwise around the right one.
+
+00:00:35.240 --> 00:00:37.745
+Across the top, down the far side,
+
+00:00:37.790 --> 00:00:41.414
+back along the bottom,
+and up through that same resistor.
+
+00:00:41.745 --> 00:00:43.710
+[Mina] Oh! We both turned clockwise,
+
+00:00:43.755 --> 00:00:45.919
+but we passed each other in the middle.
+
+00:00:46.546 --> 00:00:49.661
+[Sol] Our mesh equations gave
+us 3 milliamps on the left
+
+00:00:49.706 --> 00:00:52.261
+and 1.5 milliamps on the right.
+
+00:00:52.306 --> 00:01:00.333
+With down positive,
+what should the probe read?
+
+00:01:00.513 --> 00:01:02.714
+[Mina] Positive 1.5 milliamps.
+
+00:01:02.759 --> 00:01:05.413
+Three down, minus one point five up.
+
+00:01:06.049 --> 00:01:09.724
+[Sol] Exactly. The two mesh
+currents help us do the math.
+
+00:01:09.769 --> 00:01:12.703
+The probe measures just
+one branch current.
+
+00:01:12.939 --> 00:01:16.134
+[Mina] Let's check.
+Node A is 6 volts above ground.
+
+00:01:16.179 --> 00:01:21.673
+Six volts divided by 4 kilohms
+gives 1.5 milliamps. Down.
+
+00:01:22.104 --> 00:01:24.989
+[Sol] Your turn.
+Flip only the probe arrow.
+
+00:01:25.034 --> 00:01:27.159
+What number does the meter show now?
+
+00:01:27.204 --> 00:01:32.760
+Did any current actually reverse?

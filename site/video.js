@@ -176,7 +176,19 @@
       });
     }
   }
-  const balance = document.querySelector(".node-balance");
+  const probe = document.querySelector(".probe-reading");
+  if (probe) {
+    const showReading = () => {
+      const down = probe.querySelector("input:checked").value === "down";
+      probe.querySelector("output").textContent = down
+        ? "↓ Down positive. 3.0 − 1.5 = +1.5 mA. Current flows from A to ground."
+        : "↑ Up positive. 1.5 − 3.0 = −1.5 mA. Current still flows from A to ground.";
+    };
+    probe.addEventListener("change", showReading);
+    showReading();
+    probe.hidden = false;
+  }
+  const balance = document.querySelector("#try-how-many-node-equations .node-balance");
   if (balance) {
     const feedback = {
       in: "A plus sign counts an entering current. Which way does the new arrow point at B?",

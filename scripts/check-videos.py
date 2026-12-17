@@ -107,7 +107,7 @@ def run(browser, base, width, shots, only=None):
             assert ids[:4] == ["#video-circuit-disguise", "#video-which-branch", "#video-sensor-mystery", "#video-choose-the-recorder"]
         if chapter == 4:
             ids = cards.evaluate_all("cards=>cards.map(c=>c.hash)")
-            assert ids[:3] == ["#video-how-many-node-equations", "#video-moving-ground", "#video-circuit-illusion"]
+            assert ids[:4] == ["#video-how-many-node-equations", "#video-two-arrows", "#video-moving-ground", "#video-circuit-illusion"]
     urls = menu.locator(".video-index-item").evaluate_all("els=>els.map(e=>e.href)")
     assert len(set(urls)) == len(CLIPS)
     if shots:
@@ -181,6 +181,20 @@ def run(browser, base, width, shots, only=None):
         expect(cc).to_have_attribute("aria-pressed","false")
         cc.click()
         expect(captions).to_be_visible()
+        if clip["id"] == "two-arrows":
+            expect(captions).to_contain_text("what should the probe read?")
+            exercise = page.locator("#try-two-arrows")
+            expect(exercise.locator("output")).to_be_hidden()
+            exercise.locator("summary").click()
+            meter = exercise.locator(".probe-reading")
+            for direction, value in [("up", "−1.5 mA"), ("down", "+1.5 mA"), ("up", "−1.5 mA")]:
+                meter.locator(f'input[value="{direction}"]').check()
+                expect(meter.locator("output")).to_contain_text(value)
+                expect(meter.locator("output")).to_contain_text("from A to ground")
+            for dest in ["video-meshes", "video-how-many-node-equations"]:
+                expect(exercise.locator(f'a[href="#{dest}"]')).to_have_count(1)
+                expect(page.locator("#" + dest)).to_have_count(1)
+            assert exercise.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
         if "secondPause" in clip:
             replay, question, answer = {
                 "choose-the-recorder": ("Replay the battery challenge", "Will our recorder still pass?", "5.71 V"),
