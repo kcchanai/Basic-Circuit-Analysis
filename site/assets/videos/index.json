@@ -587,5 +587,31 @@
       96.291,
       100.941
     ]
+  },
+  {
+    "id": "same-load",
+    "youtube": "KvOmr5QS7-M",
+    "slug": "29-ch04-same-load",
+    "title": "Same Load, Different Source",
+    "seconds": 100,
+    "replay": 21.02,
+    "pause": 26.233333,
+    "secondReplay": 53.388,
+    "secondPause": 60.166667,
+    "parts": [
+      2.556,
+      9.218,
+      16.026,
+      21.386,
+      31.374,
+      39.574,
+      46.684,
+      53.754,
+      65.318,
+      72.098,
+      79.498,
+      85.568,
+      91.208
+    ]
   }
 ]

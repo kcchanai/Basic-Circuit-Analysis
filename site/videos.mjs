@@ -45,6 +45,13 @@ const placement = {
     "try-two-arrows",
     "Mina and Sol trace two clockwise meshes. Do their contributions add or subtract where the meshes share a resistor?"
   ],
+  "same-load": [
+    "chapter",
+    4,
+    "source-transformations",
+    "try-same-load",
+    "Kit wants to swap a power supply without changing a sensor reading. Keep your eye on the two probes. Which parts can move together?"
+  ],
   "source-between-unknowns": [
     "chapter",
     4,
@@ -339,6 +346,35 @@ const shorts = {
       "Now take the upward direction as positive. What does the meter read? Did any current change direction?",
       "The upward reading is 1.5 mA − 3.0 mA = −1.5 mA. Node A remains 6 V above ground. The current still flows downward through the 4 kΩ resistor."
     ]
+  },
+  "same-load": {
+    style: "blender",
+    format: "Blender 3D",
+    order: 1.75,
+    credit: "ElevenLabs AI voice. Roger plays Kit.",
+    replays: ["Replay the source pair", "Replay the parallel branches"],
+    action: "Try a 1 kΩ sensor",
+    followUp: "Predict the new reading. Keep the red probe at P and the black probe at 0.",
+    visuals: {
+      0: "Kit, a yellow digital voltmeter, reads +4.00 V. A drum and removable resistors sit on the trainer.",
+      1: "The red lead touches P and the black lead touches 0. A removable green 4 kΩ sensor connects between those terminals.",
+      2: "A blue 6 kΩ resistor runs from P to 0 inside the supply.",
+      3: "A 9 V source has its positive end at S. A horizontal 3 kΩ resistor leads from S to P. Kit highlights the two choices.",
+      4: "A dashed line encloses just the 9 V source and the 3 kΩ resistor. Current travels up through the source and right through the resistor.",
+      5: "The source drum turns over. The 3 kΩ resistor rotates from horizontal to vertical.",
+      6: "The current source points up from 0 to P. The 3 kΩ resistor now spans the same terminals as the source.",
+      7: "P lights up across the top and 0 across the bottom. The green sensor remains in its own socket.",
+      8: "The 3 kΩ and 6 kΩ supply branches combine into 2 kΩ. The external sensor is still 4 kΩ.",
+      9: "The drum turns again. The positive side of the 6 V source feeds P through a horizontal 2 kΩ resistor.",
+      10: "Arrows trace a single clockwise loop through the supply and the sensor.",
+      11: "Kit reads +4.00 V with the original 4 kΩ sensor still connected.",
+      12: "The sensor rotates to show 1 kΩ. A question mark replaces the reading."
+    },
+    experiment: [
+      "What will Kit read with a 1 kΩ sensor?",
+      "Leave the 6 V source and its 2 kΩ series resistor in place. Predict both the current through the new sensor and its voltage drop.",
+      "Kit reads +2 V. The loop carries 6 V ÷ (2 kΩ + 1 kΩ) = 2 mA. The 1 kΩ sensor drops 2 V and the internal 2 kΩ drops 4 V. Walking clockwise, the signed drops in volts give −6 + 4 + 2 = 0."
+    ],
   },
   "source-between-unknowns": {
     "style": "motion-comic",
@@ -741,6 +777,11 @@ export function videoDirectory(chapters, labs, route, relative, esc) {
     <div class="video-index">${walkthroughs.map(card).join("")}</div></section>`;
 }
 
+function sensorCheck() {
+  return '<p><a href="#walk-transform">Select 1 kΩ in the source transformation</a> and step through all six drawings. Does the reading change when you switch the supply?</p>' +
+    '<p>Then select 2 kΩ to match <a href="#video-circuit-illusion">The Great Circuit Illusion</a>. Which change affected the reading?</p>';
+}
+
 function sourceDirection() {
   return '<fieldset class="node-balance source-direction" hidden>' +
     '<legend>Compare the two source directions</legend>' +
@@ -836,7 +877,7 @@ function player(lesson, route, relative, esc, chapters, labs) {
   <div class="lesson-experiment" id="${lesson.figure}">
     <strong>${esc(film.experiment[0])}</strong>
     <p>${esc(film.experiment[1])}</p>
-    ${lesson.id === "how-many-node-equations" ? nodeBalance() : ""}<details><summary>Check your prediction</summary><p>${esc(film.experiment[2])}</p>${lesson.id === "how-many-node-equations" ? nodeSolution() : lesson.id === "two-arrows" ? probeReading() : lesson.id === "source-between-unknowns" ? sourceDirection() : lesson.id === "choose-the-recorder" ? recorderComparison(target(videos.find(v => v.id === "sensor-rescue"), chapters, labs, route, relative)) : ""}</details>
+    ${lesson.id === "how-many-node-equations" ? nodeBalance() : ""}<details><summary>Check your prediction</summary><p>${esc(film.experiment[2])}</p>${lesson.id === "how-many-node-equations" ? nodeSolution() : lesson.id === "two-arrows" ? probeReading() : lesson.id === "same-load" ? sensorCheck() : lesson.id === "source-between-unknowns" ? sourceDirection() : lesson.id === "choose-the-recorder" ? recorderComparison(target(videos.find(v => v.id === "sensor-rescue"), chapters, labs, route, relative)) : ""}</details>
   </div>` : ""}`;
 }
 

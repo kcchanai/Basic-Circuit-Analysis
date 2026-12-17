@@ -1,0 +1,102 @@
+WEBVTT
+
+00:00:02.556 --> 00:00:05.261
+[Kit] I'm Kit.
+See that four on my display?
+
+00:00:05.306 --> 00:00:08.740
+I bet I can swap the power
+supply and keep that reading.
+
+00:00:09.218 --> 00:00:13.053
+My red probe stays on P.
+Black stays on zero.
+
+00:00:13.098 --> 00:00:15.872
+The four kilohm sensor is our load.
+
+00:00:16.026 --> 00:00:19.591
+That six kilohm resistor is
+a permanent part of the supply.
+
+00:00:19.636 --> 00:00:21.090
+Leave it connected.
+
+00:00:21.386 --> 00:00:24.181
+Which resistor can travel
+with the nine volt source?
+
+00:00:24.226 --> 00:00:31.233
+Three kilohms or six?
+
+00:00:31.374 --> 00:00:33.289
+Three. Look at node S.
+
+00:00:33.334 --> 00:00:35.659
+There's no other path there,
+so the same current
+
+00:00:35.704 --> 00:00:39.158
+flows through the source
+and the three kilohm resistor.
+
+00:00:39.574 --> 00:00:41.889
+Let's trade that pair
+for a current source.
+
+00:00:41.934 --> 00:00:44.349
+Divide nine volts by three kilohms.
+
+00:00:44.394 --> 00:00:46.288
+That's three milliamps.
+
+00:00:46.684 --> 00:00:49.319
+Point the arrow up to keep P positive.
+
+00:00:49.364 --> 00:00:53.138
+Put the same three kilohms in
+parallel with the new source.
+
+00:00:53.754 --> 00:00:56.229
+Now follow the two
+ends of each resistor.
+
+00:00:56.274 --> 00:01:05.167
+Which two can we combine and still
+leave the sensor free to unplug?
+
+00:01:05.318 --> 00:01:08.223
+Three and six both
+connect from P to zero.
+
+00:01:08.268 --> 00:01:11.072
+In parallel, they give us two kilohms.
+
+00:01:12.098 --> 00:01:15.333
+Let's swap back.
+Three milliamps times two kilohms
+
+00:01:15.378 --> 00:01:18.882
+gives us six volts,
+with two kilohms in series.
+
+00:01:19.498 --> 00:01:21.503
+Add the sensor's four kilohms.
+
+00:01:21.548 --> 00:01:25.282
+Six volts across six
+kilohms gives one milliamp.
+
+00:01:25.568 --> 00:01:28.223
+One milliamp through
+the sensor makes four volts.
+
+00:01:28.268 --> 00:01:30.802
+Same reading, just as promised.
+
+00:01:31.208 --> 00:01:34.343
+Your turn. Plug in a one
+kilohm sensor instead.
+
+00:01:34.388 --> 00:01:39.760
+What should I read now?
