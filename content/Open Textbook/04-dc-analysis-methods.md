@@ -271,6 +271,8 @@ The drop across $R_4$ gives $V_B=2(1.5)=3$ V. Both node voltages match the earli
 
 **Figure 4.11.** Use A to 0 as the common reference through the 4 kΩ branch. Subtract the upward mesh contribution from the downward contribution. The resulting physical current enters the positive terminal at A.
 
+**Reverse just the probe.** With upward positive, the meter reads $I_2-I_1=1.5-3=-1.5$ mA. The minus sign tells you the current still flows down from A. Both mesh arrows stay clockwise.
+
 **A coincidence worth checking.** Here $I_2$ and the downward shared current both come out to 1.5 mA. From A to 0 the middle path is 4 kΩ and the right path is $2+2=4$ kΩ. Equal drops across equal resistances give equal currents. If the right path had higher resistance it would carry less current than the middle one. The shared-branch rule would still be $I_1-I_2$.
 
 **What if a mesh contains a current source?** A source on the outer edge fixes that mesh current, with the sign determined by its arrow. For a source shared by two meshes, write one KVL equation around their combined perimeter and one current constraint. These two independent equations replace the two individual mesh walks. The supermesh example below shows the details.
@@ -335,6 +337,8 @@ The left branch fixes $V_S=9$ V. The top left resistor goes from S to A, the top
 3. **Substitute and solve.** The perimeter sum becomes $-9+(I_2+1)+2I_2=0$. From $-8+3I_2=0$ obtain $I_2=8/3$ mA and $I_1=11/3$ mA.
 4. **Check the source terminals.** Approach A from the right resistor to find $V_A=2(8/3)=16/3$ V. Approach A from S to get $9-1(11/3)=16/3$ V. This is the voltage across the current source that we avoided introducing as a third unknown.
 
+**Reverse the source instead.** Keep both mesh arrows clockwise but turn the 1 mA source upward. Its constraint becomes $I_1-I_2=-1$ mA. The perimeter still gives $-9+I_1+2I_2=0$ in volts. Substitute $I_1=I_2-1$ to find $I_2=10/3$ mA and $I_1=7/3$ mA. Reversing the physical source changed both currents.
+
 Replace the 1 mA branch by a current-controlled current source (CCCS) pointing down with value $0.5I_2$, where $I_2$ is the right resistor current from A to 0. Its constraint becomes $I_1-I_2=0.5I_2$. Combining the outer-loop sum $-9+I_1+2I_2=0$ with this constraint gives $I_2=18/7$ mA and $I_1=27/7$ mA. A control equation can belong in either node or mesh analysis.
 
 ## Choosing between node and mesh equations
@@ -365,7 +369,9 @@ Thus every load connected to P and 0 sees the same voltage and current. Internal
 
 ### Worked example · Transform the source in a bias supply
 
-A 9 V source with $+$ at S feeds P through 3 kΩ. A permanent 6 kΩ resistor connects P to 0. A separate sensor can be plugged into P and 0. We want a simpler supply that works for any sensor we connect. Mark the sensor terminals before you redraw anything.
+A 9 V source with $+$ at S feeds P through 3 kΩ. A permanent 6 kΩ resistor connects P to 0. Plug a **4 kΩ sensor** into P and 0. Put the red probe on P and the black probe on 0. The meter reads $V_P-V_0=+4$ V. Can we simplify the supply and keep that reading?
+
+**Mark what stays connected.** In Figure 4.16, S is the bend just above the 9 V source. Each drawing shows only the supply. Imagine the same sensor clipped across the two open circles at the right of each drawing. The 6 kΩ resistor belongs to the supply even when you unplug the sensor. Keep it through the first exchange.
 
 ![Three drawings hold P and 0 fixed. A 9 V source in series with 3 kΩ feeds P, with a permanent 6 kΩ return. The middle view has an upward 3 mA source and the 3 kΩ and 6 kΩ resistors all in parallel. The final network is 6 V in series with 2 kΩ.][fig-bias-transformation-steps]
 
@@ -377,7 +383,7 @@ A 9 V source with $+$ at S feeds P through 3 kΩ. A permanent 6 kΩ resistor con
 4. **Combine only internal branches.** The permanent 6 kΩ resistor also spans P and 0, giving $(3)(6)/(3+6)=2$ kΩ. Keep the replaceable sensor separate even if its resistance is known.
 5. **Transform back.** The new parallel pair gives $(3\ \mathrm{mA})(2\ \mathrm{k}\Omega)=6$ V. Put the 2 kΩ in series and orient the source with its positive terminal toward the feed resistor.
 
-**Try a different board.** Plug in 4 kΩ. The final drawing gives $i=6/(2+4)=1$ mA and $v=4$ V. Check the original drawing at P. In mA its sum is $+(9-4)/3-4/6-4/4=0$. The board sees 4 V, even though the original 3 kΩ resistor carries $5/3$ mA and the replacement 2 kΩ resistor carries only 1 mA.
+**Verify the meter reading.** With the 4 kΩ sensor, the final loop has $2+4=6$ kΩ. It carries $6/6=1$ mA, so the sensor drop is $(1)(4)=4$ V. Check KCL at P in the original circuit. In mA, $+(9-4)/3-4/6-4/4=0$. The 3 kΩ feed carries $5/3$ mA. Of that, $2/3$ mA returns through 6 kΩ and 1 mA reaches the sensor.
 
 **When would this move fail?** Suppose another branch draws current at S. A single series current through the source and 3 kΩ feed can no longer be assumed. Check whether the extra connection must be preserved before boxing the pair. In the reverse direction, verify that a current source and its parallel resistor share **both** endpoints. Preserve any voltage or current that controls a dependent source.
 
@@ -540,9 +546,13 @@ A **Norton equivalent** uses an ideal current source $I_{\rm N}=I_{\rm sc}$ in p
 
 ### Reconnect a load to check both equivalents
 
-Reconnect a load $R_L$ to the original bias supply, without the extra 1 mA source. For the Thévenin loop, KVL is $-V_{\rm Th}+iR_{\rm Th}+iR_L=0$, so $i=V_{\rm Th}/(R_{\rm Th}+R_L)$ and $v=iR_L$. With $R_L=2.00$ kΩ, the current is $6/(2+2)=1.50$ mA and the load voltage is $+3.00$ V. The load absorbs $4.50$ mW. This is the middle point on the port graph.
+Return to the original bias supply without the extra 1 mA source. Change only the sensor. The earlier 4 kΩ sensor drew 1 mA at 4 V. This time use **2 kΩ**. Predict what will happen to both readings before you calculate. For the Thévenin loop, KVL is $-V_{\rm Th}+iR_{\rm Th}+iR_L=0$, so $i=V_{\rm Th}/(R_{\rm Th}+R_L)$ and $v=iR_L$. With $R_L=2.00$ kΩ, the current is $6/(2+2)=1.50$ mA and the load voltage is $+3.00$ V. The load absorbs $4.50$ mW. This is the middle point on the port graph.
 
-Check the other two circuits at the same load voltage. At P in the Norton circuit the signed sum is $(+3.00-1.50-1.50)\,\mathrm{mA}=0$. In the original circuit the feed supplies $(9-3)/3=2.00$ mA, the permanent resistor takes $3/6=0.50$ mA, and the load takes 1.50 mA. The signed sum is $(+2.00-0.50-1.50)\,\mathrm{mA}=0$. To predict the voltage of a different sensor board, keep the same equivalent and change only $R_L$.
+Check the other two circuits at the same load voltage. At P in the Norton circuit the signed sum is $(+3.00-1.50-1.50)\,\mathrm{mA}=0$. In the original circuit the feed supplies $(9-3)/3=2.00$ mA, the permanent resistor takes $3/6=0.50$ mA, and the load takes 1.50 mA. The signed sum is $(+2.00-0.50-1.50)\,\mathrm{mA}=0$. The lower sensor resistance draws more current, so the drop inside the supply increases and the voltage left for the sensor decreases.
+
+**Try a 1 kΩ sensor.** Keep the same 6 V supply and 2 kΩ series resistance. Cover the next line and predict the meter reading.
+
+The loop now carries $6/(2+1)=2$ mA. The sensor gets $(2)(1)=+2$ V. The other 4 V drops across the internal 2 kΩ. A clockwise check in volts gives $-6+4+2=0$.
 
 ### Find both equivalents with a dependent source active
 

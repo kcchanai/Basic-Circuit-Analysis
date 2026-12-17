@@ -464,7 +464,7 @@
     "transform",
     "Redraw one source pair at a time",
     "Source transformations",
-    "Keep the 2 kΩ sensor on the right. Which parts of the shaded supply can you replace?",
+    "Start with 4 kΩ for the worked example. Select 2 kΩ for the Thévenin video. Hold the sensor fixed while you change the supply.",
     (ui) => {
       const frames = [
         ["original", "pair"],
@@ -474,43 +474,62 @@
         ["thevenin", "pair"],
         ["original", "feed"],
       ];
-      walkthrough(
-        ui,
-        [
-          [
-            "Find a true series pair",
-            "9 V in series with 3 kΩ",
-            "Only two elements touch S. All current from the source passes through 3 kΩ before it can split at P. Leave the permanent 6 kΩ branch and the sensor in place. Only the source and its 3 kΩ resistor change form.",
-          ],
-          [
-            "Exchange voltage for current",
-            "9 V / 3 kΩ = 3 mA",
-            "The resistor keeps its value and now spans P and 0. Point the new source up toward P. With the port open, that arrow must make P positive.",
-          ],
-          [
-            "Trace both ends of each resistor",
-            "3 kΩ ∥ 6 kΩ = (3 × 6)/(3 + 6) kΩ = 2 kΩ",
-            "Both internal resistors run from P to 0. Combine only these two so you can still unplug the sensor and attach another one later.",
-          ],
+      const loads = [4, 2, 1];
+      let load = loads[0];
+      // Recompute all three checks whenever the external sensor changes.
+      function checks() {
+        const i = 6 / (2 + load);
+        const v = i * load;
+        return [
           [
             "Check the parallel form",
-            "3 mA splits into two equal 1.5 mA currents",
-            "The supply now has one internal 2 kΩ resistor. A separate 2 kΩ load shares its voltage. Each branch takes half the source current.",
+            `At P in mA, +3 − ${v}/2 − ${v}/${load} = 0`,
+            `The 3 mA source feeds two paths. At ${v} V, the internal 2 kΩ resistor carries ${v / 2} mA and the ${load} kΩ sensor carries ${i} mA.`,
           ],
           [
             "Transform back to a voltage source",
             "3 mA × 2 kΩ = 6 V",
-            "The source arrow pointed toward P, so put + at the upper terminal. The internal resistor goes in series. The sensor gets 6 × 2/(2 + 2) = 3 V.",
+            `Point the positive terminal toward P. The series loop carries 6 / (2 + ${load}) = ${i} mA. The sensor drop is ${i} × ${load} = ${v} V.`,
           ],
           [
-            "Check the original circuit at 3 V",
-            "At P in mA, +(9 − 3)/3 − 3/6 − 3/2 = 0",
-            "The original feed carries 2 mA. The permanent branch draws 0.5 mA, leaving 1.5 mA for the sensor. Only the port readings have to agree across the drawings.",
+            `Check the original circuit at ${v} V`,
+            `At P in mA, +(9 − ${v})/3 − ${v}/6 − ${v}/${load} = 0`,
+            `The feed supplies (9 − ${v})/3 mA. Subtract the ${v}/6 mA that returns through the permanent branch. The sensor still gets ${i} mA at ${v} V.`,
           ],
+        ];
+      }
+      const steps = [
+        [
+          "Find a true series pair",
+          "9 V in series with 3 kΩ",
+          "Only two elements touch S. The same current must pass through both. Leave the permanent 6 kΩ branch and the sensor connected.",
         ],
-        (step) => biasCircuit(frames[step][0], "2 kΩ", frames[step][1]),
-        (step) => ({ step, form: frames[step][0], load: 2 }),
+        [
+          "Exchange voltage for current",
+          "9 V / 3 kΩ = 3 mA",
+          "The resistor keeps its value and now spans P and 0. Point the new source up toward P. With the port open, that arrow must make P positive.",
+        ],
+        [
+          "Trace both ends of each resistor",
+          "3 kΩ ∥ 6 kΩ = (3 × 6)/(3 + 6) kΩ = 2 kΩ",
+          "All three resistors run from P to 0. Combine only the two inside the shaded supply so the sensor can still be unplugged.",
+        ],
+        ...checks(),
+      ];
+      walkthrough(
+        ui,
+        steps,
+        (step) => biasCircuit(frames[step][0], load + " kΩ", frames[step][1]),
+        (step) => ({ step, form: frames[step][0], load }),
       );
+      choices(ui.controls, "Sensor resistance", loads.map(r => r + " kΩ"), 0, (index) => {
+        load = loads[index];
+        steps.splice(3, 3, ...checks());
+        ui.panel.showStep(ui.panel.circuitState.step);
+      });
+      const label = document.createElement("strong");
+      label.textContent = "Sensor";
+      ui.controls.querySelector(".walk-choice").prepend(label);
     },
   );
 

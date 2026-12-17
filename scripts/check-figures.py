@@ -24,11 +24,20 @@ def verify_models(page, file):
             "walk-meshes": [(1, "I₁ − I₂"), (8, "↓ 1.5 mA")],
             "walk-thevenin": [(1, "6 V · open"), (2, "0 V · short"), (2, "↓ 3 mA"),
                               (3, "0 V · wire"), (5, "3 V")],
-            "walk-transform": [(1, "↑ 3 mA"), (2, "6 kΩ"), (3, "2 kΩ"), (4, "3 V")],
+            "walk-transform": [(1, "↑ 3 mA"), (2, "6 kΩ"), (3, "2 kΩ"), (4, "4 V")],
         }
         for step, text in tests.get(panel.get_attribute("id"), []):
             panel.evaluate("(el,step) => el.showStep(step)", step)
             expect(panel.locator(".model-label:visible").filter(has_text=text).first).to_be_visible()
+        if panel.get_attribute("id") == "walk-transform":
+            sensor = panel.get_by_role("group", name="Sensor resistance")
+            for load, volts, current in [(2, 3, 1.5), (1, 2, 2), (4, 4, 1)]:
+                sensor.get_by_role("button", name=f"{load} kΩ", exact=True).click()
+                for step in range(6):
+                    panel.evaluate("(el,i) => el.showStep(i)", step)
+                    expect(panel.locator(".model-label:visible").filter(has_text=f"{volts} V").first).to_be_visible()
+                    expect(panel.locator(".walk-stage svg").first).to_contain_text(f"{load} kΩ")
+                expect(panel.locator(".walk-answer")).to_contain_text(f"{current} mA at {volts} V")
         count += 1
     return count
 
