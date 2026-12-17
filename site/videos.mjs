@@ -303,15 +303,17 @@ const shorts = {
   },
   "moving-ground": {
     order: 1,
-    "style": "blueprint",
+    "style": "anime",
     "action": "Make A the reference",
     "followUp": "Keep every connection intact. Change only the node used as zero, then check a different branch.",
-    "format": "Luminous blueprint",
+    "format": "Anime",
     "credit": "ElevenLabs AI voices. Roger plays Kai and Bella plays Lea.",
     "predictFirst": true,
     "visuals": {
+      "0": "At a sunlit lab bench, Kai sees the ground symbol move from C to B. The wires stay in place.",
       "2": "A starts at 4 V, B at 1 V and C at 0 V. The 3 V source has plus at A and minus at B.",
-      "4": "The ruler slides up until its zero mark aligns with B. The three node markers stay in place.",
+      "3": "Lea points to a brass ruler. On a voltage scale, A is four divisions above C and B is one division above C.",
+      "4": "The zero mark slides up to B. The three node markers stay in place, with a 4 V bracket spanning A and C. The reading at C is hidden.",
       "6": "A now reads 3 V, B reads 0 V and C reads −1 V.",
       "7": "An arrow highlights the 2 kΩ branch from A to C. Its voltage drop remains 4 V, so the current is still 2 mA.",
       "9": "The ground symbol moves to A. An arrow marks the current from B to C through 1 kΩ."
