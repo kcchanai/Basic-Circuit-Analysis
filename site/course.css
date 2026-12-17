@@ -1469,6 +1469,18 @@ body:has(.figure-viewer[open]) {overflow:hidden;}
 }
 .lesson-poster:is(:hover, :focus-visible) span { background: var(--teal-dark); outline: 3px solid white; }
 .lesson-poster:focus-visible { outline-offset: -4px; }
+/* Kit's poster has a clear gap between the supply dial and the permanent return. */
+#video-same-load .lesson-poster span {
+  inset: 41% auto auto 58%;
+  transform: translate(-50%, -50%);
+  width: clamp(2.5rem, 14%, 3.8rem);
+  aspect-ratio: 1;
+  justify-content: center;
+  font-size: 0;
+  gap: 0;
+  padding: 0;
+}
+#video-same-load .lesson-poster svg { width: 46%; height: 46%; }
 .prose .lesson-status { margin: 0; padding: .85rem 1.2rem; background: #fff4d7; color: #563719; }
 .lesson-captions:not([hidden]) {
   display: grid;
