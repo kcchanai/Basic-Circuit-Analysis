@@ -176,6 +176,22 @@
       });
     }
   }
+  const sourceDirection = document.querySelector(".source-direction");
+  if (sourceDirection) {
+    const updateSource = () => {
+      const down = sourceDirection.querySelector("input:checked").value === "down";
+      const signed = down ? 1 : -1;
+      // −9 + I₁ + 2I₂ = 0 and I₁ − I₂ = signed, with currents in mA.
+      const right = 9 - signed;
+      const left = right + 3 * signed;
+      sourceDirection.querySelector("output").textContent =
+        (down ? "Downward. I₁ − I₂ = +1 mA." : "Upward. I₁ − I₂ = −1 mA.") +
+        " I₁ = " + left + "/3 mA and I₂ = " + right + "/3 mA. The outer loop still gives −9 + I₁ + 2I₂ = 0.";
+    };
+    sourceDirection.addEventListener("change", updateSource);
+    updateSource();
+    sourceDirection.hidden = false;
+  }
   const probe = document.querySelector(".probe-reading");
   if (probe) {
     const showReading = () => {

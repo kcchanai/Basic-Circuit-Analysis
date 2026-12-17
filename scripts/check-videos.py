@@ -100,14 +100,19 @@ def run(browser, base, width, shots, only=None):
         expected = [c for c in stories if f"-ch{chapter:02d}-" in c["slug"]]
         assert len(expected) >= 2
         expect(cards).to_have_count(len(expected))
-        assert len(set(cards.evaluate_all("cards=>cards.map(c=>c.dataset.break)"))) == len(expected)
+        styles = cards.evaluate_all("cards=>cards.map(c=>c.dataset.break)")
+        if chapter == 4:
+            # Both the shared resistor and the source constraints use paired comic panels.
+            assert styles == ["cyberpunk", "motion-comic", "anime", "motion-comic", "pixel"]
+        else:
+            assert len(set(styles)) == len(expected)
         viewing_order[chapter] = cards.evaluate_all("cards=>cards.map(c=>c.hash)")
         if chapter == 3:
             ids = cards.evaluate_all("cards=>cards.map(c=>c.hash)")
             assert ids[:4] == ["#video-circuit-disguise", "#video-which-branch", "#video-sensor-mystery", "#video-choose-the-recorder"]
         if chapter == 4:
             ids = cards.evaluate_all("cards=>cards.map(c=>c.hash)")
-            assert ids[:4] == ["#video-how-many-node-equations", "#video-two-arrows", "#video-moving-ground", "#video-circuit-illusion"]
+            assert ids[:5] == ["#video-how-many-node-equations", "#video-two-arrows", "#video-moving-ground", "#video-source-between-unknowns", "#video-circuit-illusion"]
     urls = menu.locator(".video-index-item").evaluate_all("els=>els.map(e=>e.href)")
     assert len(set(urls)) == len(CLIPS)
     if shots:
@@ -199,6 +204,7 @@ def run(browser, base, width, shots, only=None):
             replay, question, answer = {
                 "choose-the-recorder": ("Replay the battery challenge", "Will our recorder still pass?", "5.71 V"),
                 "which-branch": ("Replay prediction at B", "Is that our missing reading?", "0.500 mA"),
+                "source-between-unknowns": ("Replay the supermesh", "Which mesh current do we subtract?", "I₁ − I₂ = −1 mA"),
                 "how-many-node-equations": ("Replay the sign at B", "What sign does it get at B?", "+i₃ − i₄ − i₅ = 0"),
             }[clip["id"]]
             panel.get_by_text(replay, exact=True).click()
@@ -219,6 +225,15 @@ def run(browser, base, width, shots, only=None):
                 expect(follow_up.locator("details")).to_contain_text("24/13 V")
                 expect(follow_up.locator("details")).to_contain_text("72/13 V")
                 expect(follow_up.locator("a")).to_have_attribute("href", "#video-nodes")
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            if clip["id"] == "source-between-unknowns":
+                field = follow_up.locator(".source-direction")
+                for direction, values in [("up", ("−1 mA","7/3","10/3")), ("down", ("+1 mA","11/3","8/3"))]:
+                    field.locator(f'input[value="{direction}"]').check()
+                    for term in (*values,"−9 + I₁ + 2I₂ = 0"):
+                        expect(field.locator("output")).to_contain_text(term)
+                for href in follow_up.locator("a").all():
+                    expect(page.locator(href.get_attribute("href"))).to_have_count(1)
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             if clip["id"] == "choose-the-recorder":
                 widget = follow_up.locator(".recorder-comparison")

@@ -1,0 +1,116 @@
+WEBVTT
+
+00:00:02.596 --> 00:00:05.271
+[Kai] Wait. You circled both nodes.
+
+00:00:05.316 --> 00:00:07.568
+Did you erase the voltage source?
+
+00:00:07.613 --> 00:00:10.098
+[Mika] Nope. It's our best clue.
+
+00:00:10.143 --> 00:00:12.248
+See the source between A and B?
+
+00:00:12.293 --> 00:00:14.267
+Neither end is grounded.
+
+00:00:14.493 --> 00:00:16.188
+[Kai] We know its voltage.
+
+00:00:16.233 --> 00:00:18.327
+But what current goes through it?
+
+00:00:18.456 --> 00:00:21.701
+[Mika] Draw a boundary around
+both nodes and the source.
+
+00:00:21.746 --> 00:00:23.311
+That's a supernode.
+
+00:00:23.356 --> 00:00:26.150
+Count only currents
+crossing the boundary.
+
+00:00:26.406 --> 00:00:29.931
+[Kai] Three milliamps in.
+Two resistor currents out.
+
+00:00:29.976 --> 00:00:32.251
+One equation for two voltages.
+
+00:00:32.296 --> 00:00:39.367
+Which node is three volts higher?
+
+00:00:39.538 --> 00:00:42.163
+[Mika] Node A. The plus sign is on A.
+
+00:00:42.208 --> 00:00:45.502
+So A minus B equals three volts.
+
+00:00:45.708 --> 00:00:47.993
+[Kai] Four volts at A, one at B.
+
+00:00:48.038 --> 00:00:50.423
+Two milliamps out here, one out there.
+
+00:00:50.468 --> 00:00:51.862
+That balances.
+
+00:00:53.318 --> 00:00:56.573
+[Mika] New circuit.
+Two meshes share a current source.
+
+00:00:56.618 --> 00:00:59.142
+How do we handle its unknown voltage?
+
+00:00:59.238 --> 00:01:01.573
+[Kai] Trace the outside of both meshes.
+
+00:01:01.618 --> 00:01:02.983
+That's a supermesh.
+
+00:01:03.028 --> 00:01:05.412
+My path skips the middle branch.
+
+00:01:05.518 --> 00:01:09.203
+[Mika] Clockwise, the nine-volt
+rise counts as a negative drop.
+
+00:01:09.248 --> 00:01:11.372
+Add both resistor drops.
+
+00:01:11.760 --> 00:01:15.125
+[Kai] Two mesh currents.
+The source arrow points down.
+
+00:01:15.170 --> 00:01:22.167
+Which mesh current do we subtract?
+
+00:01:22.318 --> 00:01:23.243
+[Mika] The right one.
+
+00:01:23.288 --> 00:01:26.383
+At the source, left goes down,
+right goes up.
+
+00:01:26.428 --> 00:01:29.292
+Left minus right equals one milliamp.
+
+00:01:29.776 --> 00:01:32.571
+[Kai] Eleven thirds on the left,
+eight thirds on the right.
+
+00:01:32.616 --> 00:01:35.180
+Exactly one milliamp apart.
+
+00:01:36.291 --> 00:01:40.755
+[Mika] Both times, the source inside the
+outline gave us the missing equation.
+
+00:01:40.941 --> 00:01:43.636
+[Kai] Your turn.
+Flip just the current source arrow.
+
+00:01:43.681 --> 00:01:48.760
+Which equation changes?

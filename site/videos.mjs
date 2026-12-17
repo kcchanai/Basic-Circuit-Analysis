@@ -45,6 +45,13 @@ const placement = {
     "try-two-arrows",
     "Mina and Sol trace two clockwise meshes. Do their contributions add or subtract where the meshes share a resistor?"
   ],
+  "source-between-unknowns": [
+    "chapter",
+    4,
+    "known-mesh-currents-and-supermeshes",
+    "try-source-between-unknowns",
+    "If a source lies inside your outline, what information does it still give you? Help Mika and Kai finish two pairs of equations."
+  ],
   "moving-ground": [
     "chapter",
     4,
@@ -331,6 +338,41 @@ const shorts = {
       "What happens if you reverse the probe?",
       "Now take the upward direction as positive. What does the meter read? Did any current change direction?",
       "The upward reading is 1.5 mA − 3.0 mA = −1.5 mA. Node A remains 6 V above ground. The current still flows downward through the 4 kΩ resistor."
+    ]
+  },
+  "source-between-unknowns": {
+    "style": "motion-comic",
+    "format": "Motion comic",
+    "order": 1.5,
+    "credit": "ElevenLabs AI voices. Laura plays Mika and Roger plays Kai.",
+    "predictFirst": true,
+    "replays": [
+      "Replay the supernode",
+      "Replay the supermesh"
+    ],
+    "action": "Reverse the source",
+    "followUp": "Keep both mesh currents clockwise. Reverse the 1 mA current source and decide which equation changes.",
+    "visuals": {
+      "0": "Mika and Kai compare two circuits in an open notebook.",
+      "1": "A 3 V source connects A on its positive side to B on its negative side. Neither terminal is grounded.",
+      "2": "The unknown current j has a reference arrow from A to B.",
+      "3": "A teal dashed boundary encloses both nodes and their voltage source. A 3 mA source sends current in. A 2 kΩ resistor from A and a 1 kΩ resistor from B each return to ground.",
+      "4": "Call the two node voltages a and b in volts. KCL at the boundary gives +3 − a/2 − b/1 = 0 in mA. Which node is higher?",
+      "5": "The plus mark on the A side gives a − b = 3 V.",
+      "6": "A reads 4 V and B reads 1 V. The currents leaving through the resistors are 2 mA and 1 mA. The sum is +3 − 2 − 1 = 0 in mA.",
+      "7": "A different circuit has a 9 V source at left, 1 kΩ and 2 kΩ across the top, and a 1 mA source pointing down along the shared branch. I₁ and I₂ point clockwise.",
+      "8": "An amber path runs clockwise along the outside of both meshes, skipping the center branch.",
+      "9": "The supply is a rise. With currents in mA, KVL around the perimeter gives −9 + I₁ + 2I₂ = 0 in volts.",
+      "10": "Which of the two mesh arrows opposes the downward current source?",
+      "11": "I₁ passes down the shared edge. I₂ passes up. Their difference I₁ − I₂ equals 1 mA.",
+      "12": "The values 11/3 mA and 8/3 mA differ by 1 mA. Their voltage drops also add to 9 V.",
+      "13": "The supernode pairs KCL with a voltage difference. The supermesh pairs KVL with a current difference.",
+      "14": "Only the current source arrow turns upward. Both mesh arrows still point clockwise."
+    },
+    "experiment": [
+      "Reverse a source",
+      "The 1 mA source now points up. Keep the clockwise mesh arrows. Which equation changes, and what do the currents become?",
+      "Only the source constraint changes. Taking down as positive, I₁ − I₂ = −1 mA. With currents in mA, perimeter KVL remains −9 + I₁ + 2I₂ = 0. Substitute I₁ = I₂ − 1 to get −10 + 3I₂ = 0. The currents are I₁ = 7/3 mA and I₂ = 10/3 mA. Their difference is −1 mA."
     ]
   },
   "moving-ground": {
@@ -699,6 +741,16 @@ export function videoDirectory(chapters, labs, route, relative, esc) {
     <div class="video-index">${walkthroughs.map(card).join("")}</div></section>`;
 }
 
+function sourceDirection() {
+  return '<fieldset class="node-balance source-direction" hidden>' +
+    '<legend>Compare the two source directions</legend>' +
+    '<label><input type="radio" name="source-sign" value="down"> ↓ Original</label>' +
+    '<label><input type="radio" name="source-sign" value="up" checked> ↑ Reversed</label>' +
+    '<output aria-live="polite"></output></fieldset>' +
+    '<p>Compare <a href="#video-two-arrows">reversing a probe</a> with reversing a source. Which one changes the physical currents?</p>' +
+    '<p>Review the <a href="#worked-supernode--a-floating-voltage-source">supernode calculation</a> or follow the <a href="#worked-supermesh--a-shared-current-source">supermesh calculation</a>.</p>';
+}
+
 function probeReading() {
   return '<fieldset class="node-balance probe-reading" hidden>' +
     '<legend>Choose the positive direction of the probe</legend>' +
@@ -784,7 +836,7 @@ function player(lesson, route, relative, esc, chapters, labs) {
   <div class="lesson-experiment" id="${lesson.figure}">
     <strong>${esc(film.experiment[0])}</strong>
     <p>${esc(film.experiment[1])}</p>
-    ${lesson.id === "how-many-node-equations" ? nodeBalance() : ""}<details><summary>Check your prediction</summary><p>${esc(film.experiment[2])}</p>${lesson.id === "how-many-node-equations" ? nodeSolution() : lesson.id === "two-arrows" ? probeReading() : lesson.id === "choose-the-recorder" ? recorderComparison(target(videos.find(v => v.id === "sensor-rescue"), chapters, labs, route, relative)) : ""}</details>
+    ${lesson.id === "how-many-node-equations" ? nodeBalance() : ""}<details><summary>Check your prediction</summary><p>${esc(film.experiment[2])}</p>${lesson.id === "how-many-node-equations" ? nodeSolution() : lesson.id === "two-arrows" ? probeReading() : lesson.id === "source-between-unknowns" ? sourceDirection() : lesson.id === "choose-the-recorder" ? recorderComparison(target(videos.find(v => v.id === "sensor-rescue"), chapters, labs, route, relative)) : ""}</details>
   </div>` : ""}`;
 }
 
@@ -808,6 +860,10 @@ export function attachVideos(item, body, chapters, labs, relative, esc) {
       body = insert(body, "inductor-current-cannot-jump-instantaneously",
         '<p class="video-reference"><a href="#video-frozen-switch">Return to Circuit Break · The Switch That Stopped Time</a> and choose <strong>Replay the coil</strong> to start the second experiment.</p>');
     }
+  }
+  if (item.kind === "chapter" && item.number === 4) {
+    body = insert(body, "worked-supernode--a-floating-voltage-source",
+      '<p class="video-reference"><a href="#video-source-between-unknowns">Watch Mika trace the supernode in A Source Between Unknowns</a> · 1:49</p>', true);
   }
   const more = related[item.kind + "-" + item.number];
   if (more) {
