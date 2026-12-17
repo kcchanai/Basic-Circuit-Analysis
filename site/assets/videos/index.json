@@ -171,7 +171,7 @@
   },
   {
     "id": "missing-milliamp",
-    "youtube": "9gWVEpAwzLU",
+    "youtube": "VJNCf9qXyEc",
     "slug": "11-ch02-missing-milliamp",
     "title": "The Missing Milliamp",
     "seconds": 88,
@@ -195,7 +195,7 @@
   },
   {
     "id": "circuit-illusion",
-    "youtube": "4Q7wgKK896c",
+    "youtube": "mYDEZRpCZB8",
     "slug": "12-ch04-circuit-illusion",
     "title": "The Great Circuit Illusion",
     "seconds": 104,
@@ -244,7 +244,7 @@
   },
   {
     "id": "frozen-switch",
-    "youtube": "MnUDp4mHJ7I",
+    "youtube": "fWPPTwrGiGY",
     "slug": "14-ch06-frozen-switch",
     "title": "The Switch That Stopped Time",
     "seconds": 116,
@@ -465,7 +465,7 @@
   },
   {
     "id": "which-branch",
-    "youtube": "zefUPRMEGno",
+    "youtube": "Cp9HxMcxyks",
     "slug": "24-ch03-which-branch",
     "title": "Which Branch Gets More?",
     "seconds": 98,
@@ -514,7 +514,7 @@
   },
   {
     "id": "how-many-node-equations",
-    "youtube": "Q8OrGsi1jFA",
+    "youtube": "foSJOL5LxUE",
     "slug": "26-ch04-how-many-node-equations",
     "title": "How Many Node Equations?",
     "seconds": 116,
@@ -612,6 +612,34 @@
       79.498,
       85.568,
       91.208
+    ]
+  },
+  {
+    "id": "load-see",
+    "youtube": "Nk-iiu9khEg",
+    "slug": "30-ch04-load-see",
+    "title": "What Does the Load See?",
+    "seconds": 115,
+    "replay": 19.83,
+    "pause": 24.233333,
+    "secondReplay": 54.648,
+    "secondPause": 60.066667,
+    "parts": [
+      2.476,
+      8.096,
+      14.046,
+      20.236,
+      29.414,
+      35.094,
+      42.564,
+      48.194,
+      55.054,
+      65.258,
+      72.548,
+      80.078,
+      88.708,
+      96.278,
+      105.988
     ]
   }
 ]

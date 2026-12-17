@@ -52,6 +52,13 @@ const placement = {
     "try-same-load",
     "Kit wants to swap a power supply without changing a sensor reading. Keep your eye on the two probes. Which parts can move together?"
   ],
+  "load-see": [
+    "chapter",
+    4,
+    "finding-equivalent-resistance-at-a-port",
+    "try-load-see",
+    "Lea gets two measurements before she chooses a sensor. What can she learn from an open port and a simulated short? Keep the short circuit in the simulation."
+  ],
   "source-between-unknowns": [
     "chapter",
     4,
@@ -346,6 +353,38 @@ const shorts = {
       "Now take the upward direction as positive. What does the meter read? Did any current change direction?",
       "The upward reading is 1.5 mA − 3.0 mA = −1.5 mA. Node A remains 6 V above ground. The current still flows downward through the 4 kΩ resistor."
     ]
+  },
+  "load-see": {
+    style: "cyberpunk",
+    format: "Cyberpunk console",
+    order: 3,
+    predictFirst: true,
+    credit: "ElevenLabs AI voice. Bella plays Lea.",
+    replays: ["Replay the open port", "Replay the simulated short"],
+    action: "Try a 4 kΩ sensor",
+    followUp: "Lea’s 10 kΩ sensor reads 5 V. Predict what will happen when she plugs in Kit’s 4 kΩ sensor.",
+    visuals: {
+      0: "Lea studies two empty measurement slots at the school monitoring station.",
+      1: "The red terminal is P and the black terminal is 0. A 9 V source feeds P through 3 kΩ. A permanent 6 kΩ branch connects P to 0.",
+      2: "The sensor is unplugged. The voltmeter spans P and 0.",
+      3: "The open-port question offers 0 V, 6 V and 9 V.",
+      4: "The voltmeter reads +6 V. The internal path through both resistors remains closed.",
+      5: "A 1 mA current flows through the two resistors. The 6 kΩ branch drops 6 V.",
+      6: "A wire replaces the meter in a simulation. Never short a real supply.",
+      7: "Both ends of the 6 kΩ branch are at 0 V. The short bypasses that branch.",
+      8: "An arrow through the simulated wire points from P to 0. Its current is hidden.",
+      9: "The short carries 3 mA. The entire 9 V drops across 3 kΩ.",
+      10: "The stored readings give 6 V ÷ 3 mA = 2 kΩ.",
+      11: "The Thévenin model places 2 kΩ in series with 6 V. The Norton model puts 2 kΩ in parallel with a 3 mA source pointing toward P.",
+      12: "A 10 kΩ sensor completes the series path. Its current is 0.5 mA.",
+      13: "Both models read +5 V. In the Norton model, 2.5 mA returns through the internal resistor.",
+      14: "The sensor changes to 4 kΩ and the new voltage is hidden."
+    },
+    experiment: [
+      "Will the sensor voltage rise or fall?",
+      "Keep the supply fixed. Replace the 10 kΩ sensor with 4 kΩ. Predict the new voltage from P to 0 and the current through the sensor.",
+      "The voltage falls from 5 V to 4 V. In the Thévenin loop, take drops as positive. With current i in mA, the signed voltages give −6 + 2i + 4i = 0. That gives 1 mA through the sensor and a 4 V drop. The extra current increases the drop across the internal resistor from 1 V to 2 V."
+    ],
   },
   "same-load": {
     style: "blender",
@@ -782,6 +821,11 @@ function sensorCheck() {
     '<p>Then select 2 kΩ to match <a href="#video-circuit-illusion">The Great Circuit Illusion</a>. Which change affected the reading?</p>';
 }
 
+function loadCheck() {
+  return '<p>Check with Norton. Count currents into P as positive. In mA, +3 − v/2 − v/4 = 0 gives v = 4 V. The internal branch carries 2 mA and the sensor carries 1 mA.</p>' +
+    '<p><a href="#walk-load">Select 4 kΩ and compare all three supplies</a>. Switch back to 10 kΩ to check Lea’s first reading. You can also <a href="#walk-thevenin">retrace both port measurements</a>.</p>';
+}
+
 function sourceDirection() {
   return '<fieldset class="node-balance source-direction" hidden>' +
     '<legend>Compare the two source directions</legend>' +
@@ -877,7 +921,7 @@ function player(lesson, route, relative, esc, chapters, labs) {
   <div class="lesson-experiment" id="${lesson.figure}">
     <strong>${esc(film.experiment[0])}</strong>
     <p>${esc(film.experiment[1])}</p>
-    ${lesson.id === "how-many-node-equations" ? nodeBalance() : ""}<details><summary>Check your prediction</summary><p>${esc(film.experiment[2])}</p>${lesson.id === "how-many-node-equations" ? nodeSolution() : lesson.id === "two-arrows" ? probeReading() : lesson.id === "same-load" ? sensorCheck() : lesson.id === "source-between-unknowns" ? sourceDirection() : lesson.id === "choose-the-recorder" ? recorderComparison(target(videos.find(v => v.id === "sensor-rescue"), chapters, labs, route, relative)) : ""}</details>
+    ${lesson.id === "how-many-node-equations" ? nodeBalance() : ""}<details><summary>Check your prediction</summary><p>${esc(film.experiment[2])}</p>${lesson.id === "how-many-node-equations" ? nodeSolution() : lesson.id === "two-arrows" ? probeReading() : lesson.id === "same-load" ? sensorCheck() : lesson.id === "load-see" ? loadCheck() : lesson.id === "source-between-unknowns" ? sourceDirection() : lesson.id === "choose-the-recorder" ? recorderComparison(target(videos.find(v => v.id === "sensor-rescue"), chapters, labs, route, relative)) : ""}</details>
   </div>` : ""}`;
 }
 

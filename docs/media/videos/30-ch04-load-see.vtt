@@ -1,0 +1,111 @@
+WEBVTT
+
+00:00:02.476 --> 00:00:04.881
+[Lea] Two readings. That's all I get
+
+00:00:04.926 --> 00:00:07.950
+before I have to pick a new
+sensor for our station.
+
+00:00:08.096 --> 00:00:10.581
+See those terminals, P and zero?
+
+00:00:10.626 --> 00:00:13.970
+That's the only part of
+the supply our sensor can see.
+
+00:00:14.046 --> 00:00:16.341
+First, I unplug the sensor.
+
+00:00:16.386 --> 00:00:20.170
+No current leaves the port.
+Does that mean zero volts?
+
+00:00:20.236 --> 00:00:21.791
+What will the voltmeter read?
+
+00:00:21.836 --> 00:00:29.233
+Zero, six, or nine volts?
+
+00:00:29.414 --> 00:00:31.239
+Six. Look inside.
+
+00:00:31.284 --> 00:00:35.028
+The three and six kilohm
+resistors still form a loop.
+
+00:00:35.094 --> 00:00:38.729
+Nine volts across nine
+kilohms gives one milliamp.
+
+00:00:38.774 --> 00:00:42.148
+So the six kilohm
+resistor drops six volts.
+
+00:00:42.564 --> 00:00:45.669
+For the second test,
+I switch to a simulated short.
+
+00:00:45.714 --> 00:00:48.048
+Never short a real supply.
+
+00:00:48.194 --> 00:00:52.609
+The wire puts both ends of the six
+kilohm resistor at zero volts.
+
+00:00:52.654 --> 00:00:54.978
+That branch carries no current.
+
+00:00:55.054 --> 00:00:58.149
+Where does the current
+from the three kilohm resistor go?
+
+00:00:58.194 --> 00:01:05.067
+How much flows through the wire?
+
+00:01:05.258 --> 00:01:08.333
+All three milliamps, from P to zero.
+
+00:01:08.378 --> 00:01:12.192
+The full nine volts now
+drop across three kilohms.
+
+00:01:12.548 --> 00:01:15.923
+Divide the open circuit voltage
+by the short circuit current.
+
+00:01:15.968 --> 00:01:19.832
+Six volts over three
+milliamps gives two kilohms.
+
+00:01:20.078 --> 00:01:24.153
+The Thévenin model puts six volts
+in series with two kilohms.
+
+00:01:24.198 --> 00:01:28.312
+Norton puts three milliamps
+in parallel with two kilohms.
+
+00:01:28.708 --> 00:01:31.103
+Let's test a ten kilohm sensor.
+
+00:01:31.148 --> 00:01:35.942
+In series, six volts across twelve
+kilohms gives half a milliamp.
+
+00:01:36.278 --> 00:01:38.353
+That's five volts at the sensor.
+
+00:01:38.398 --> 00:01:42.243
+In the Norton model,
+two and a half milliamps return inside.
+
+00:01:42.288 --> 00:01:45.562
+That leaves the same half
+a milliamp for our sensor.
+
+00:01:45.988 --> 00:01:48.603
+Your turn. Switch to four kilohms.
+
+00:01:48.648 --> 00:01:54.760
+Will the sensor voltage rise or fall?
