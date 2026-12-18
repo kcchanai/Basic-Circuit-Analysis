@@ -130,6 +130,18 @@ def run(browser, base, width, shots, only=None):
                 "#video-slope-current", "#video-frozen-switch", "#video-energy-deposit", "#video-coil-returns-energy",
             ]
             assert styles == ["retro-vector", "pixel", "steampunk-airship", "blender"]
+        if chapter == 7:
+            assert viewing_order[chapter] == [
+                "#video-switching-snapshots", "#video-two-ways-to-decay", "#video-impatient-robot",
+                "#video-coil-voltage", "#video-memory-machine",
+            ]
+            assert styles == ["motion-comic", "cyberpunk", "anime", "steampunk-airship", "retro-vector"]
+        if chapter == 8:
+            assert viewing_order[chapter] == [
+                "#video-damping-dial", "#video-one-volt-dash", "#video-charged-capacitor",
+                "#video-critical-step", "#video-single-crossing", "#video-current-step-stored-energy",
+            ]
+            assert styles == ["steampunk-airship", "pixel", "retro-vector", "cyberpunk", "anime", "cel"]
     urls = menu.locator(".video-index-item").evaluate_all("els=>els.map(e=>e.href)")
     assert len(set(urls)) == len(CLIPS)
     if shots:
@@ -237,6 +249,13 @@ def run(browser, base, width, shots, only=None):
             assert exercise.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
         if "secondPause" in clip:
             replay, question, answer = {
+                "switching-snapshots": ("Replay the time constant", "The old one, or the new one?", "60 ms"),
+                "two-ways-to-decay": ("Replay the two curves", "Will the two curves still look different?", "2 ms"),
+                "coil-voltage": ("Replay the zero crossing", "what will the coil meter read?", "+9.60 V"),
+                "charged-capacitor": ("Replay the energy question", "or is some still stored in the circuit?", "0.200 mJ"),
+                "critical-step": ("Replay the two factors", "Do they add up to zero, or double?", "2.97 V"),
+                "single-crossing": ("Replay the two terms", "Which one lasts longer, the positive or the negative?", "−0.196 V"),
+                "current-step-stored-energy": ("Replay the minimum", "or is the coil still carrying current?", "+1 A/s"),
                 "coil-returns-energy": ("Replay the energy question", "Does that mean half the energy is left?", "+90 mA"),
                 "two-sensors": ("Replay the sensor swap", "Will the output be positive, negative, or zero?", "−0.12 V"),
                 "thousand-times": ("Replay the conversion factor", "Which unit goes on the bottom?", "0.0025 A"),

@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:02.646 --> 00:00:06.691
+[Scout] Scout here. I found two
+voltage traces for one circuit.
+
+00:00:06.736 --> 00:00:08.581
+Only one can be right.
+
+00:00:08.626 --> 00:00:09.991
+The power supply is gone.
+
+00:00:10.036 --> 00:00:14.761
+A charged capacitor, a resistor
+and a coil form a closed loop.
+
+00:00:14.806 --> 00:00:17.161
+The capacitor starts at four volts.
+
+00:00:17.206 --> 00:00:19.501
+The coil starts with zero current.
+
+00:00:19.546 --> 00:00:21.721
+Both traces start at four volts.
+
+00:00:21.766 --> 00:00:30.533
+Which fits the instant we
+close the loop, A or B?
+
+00:00:30.764 --> 00:00:32.909
+B! Look at the starting slope.
+
+00:00:32.954 --> 00:00:36.148
+The same current flows through
+every part of this loop.
+
+00:00:36.574 --> 00:00:38.939
+For this arrow,
+the slope of capacitor voltage
+
+00:00:38.984 --> 00:00:41.619
+equals current divided by capacitance.
+
+00:00:41.664 --> 00:00:43.839
+Zero current means zero slope.
+
+00:00:43.884 --> 00:00:46.859
+Lay a ruler along the start.
+It's horizontal.
+
+00:00:46.904 --> 00:00:49.829
+Now the capacitor drives
+current against the arrow.
+
+00:00:49.874 --> 00:00:51.629
+The voltage bends down.
+
+00:00:51.674 --> 00:00:54.659
+Watch the dot.
+Just under fourteen milliseconds in,
+
+00:00:54.704 --> 00:00:56.739
+the voltage crosses zero.
+
+00:00:56.784 --> 00:00:59.189
+We started with eight
+hundred microjoules.
+
+00:00:59.234 --> 00:01:01.978
+At zero volts the capacitor holds none.
+
+00:01:02.534 --> 00:01:04.549
+Did all that energy turn into heat,
+
+00:01:04.594 --> 00:01:11.867
+or is some still stored in the circuit?
+
+00:01:12.028 --> 00:01:13.673
+Some is still in the coil.
+
+00:01:13.718 --> 00:01:16.873
+See that downward slope?
+Current is still flowing.
+
+00:01:16.918 --> 00:01:20.103
+Square that current and multiply
+by half the inductance.
+
+00:01:20.148 --> 00:01:23.313
+That's about twenty-nine
+microjoules in the magnetic field.
+
+00:01:23.358 --> 00:01:26.683
+The other seven hundred seventy-one
+became heat in the resistor.
+
+00:01:26.728 --> 00:01:28.922
+That accounts for all eight hundred.
+
+00:01:29.488 --> 00:01:32.343
+One more check.
+The voltage is negative now.
+
+00:01:32.388 --> 00:01:34.852
+Can the capacitor's energy be negative?
+
+00:01:36.518 --> 00:01:43.760
+No. Square the voltage,
+and the energy is positive again.

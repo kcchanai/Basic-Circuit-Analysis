@@ -1,0 +1,114 @@
+WEBVTT
+
+00:00:02.636 --> 00:00:05.811
+[Val] Our airship's steering coil
+is about to switch supplies.
+
+00:00:05.856 --> 00:00:07.840
+Keep an eye on that current needle.
+
+00:00:07.956 --> 00:00:10.361
+My arrow points down through the coil.
+
+00:00:10.406 --> 00:00:13.470
+The old circuit left a tenth
+of an amp flowing up.
+
+00:00:13.656 --> 00:00:15.081
+That's a negative reading.
+
+00:00:15.126 --> 00:00:18.200
+Connect twelve volts.
+The current can't jump.
+
+00:00:18.246 --> 00:00:20.511
+With the red probe on top of the coil,
+
+00:00:20.556 --> 00:00:28.100
+can the meter read more
+than twelve volts?
+
+00:00:28.221 --> 00:00:30.886
+Yes! Follow the arrow around the loop.
+
+00:00:30.931 --> 00:00:33.616
+Count each voltage drop as positive.
+
+00:00:33.661 --> 00:00:35.246
+We go up through the supply.
+
+00:00:35.291 --> 00:00:38.205
+That's a rise, so write minus twelve.
+
+00:00:38.891 --> 00:00:41.836
+Across the resistor,
+multiply twenty-four ohms
+
+00:00:41.881 --> 00:00:44.196
+by negative point one amps.
+
+00:00:44.241 --> 00:00:47.326
+That gives a drop of negative
+two point four volts.
+
+00:00:47.371 --> 00:00:50.015
+Along our path, that's another rise.
+
+00:00:50.681 --> 00:00:53.536
+So the coil has to drop
+fourteen point four volts
+
+00:00:53.581 --> 00:00:55.435
+to bring us back to zero.
+
+00:00:56.761 --> 00:01:00.466
+That positive coil voltage
+pushes the current toward zero.
+
+00:01:00.511 --> 00:01:02.716
+Keep the probes right where they are.
+
+00:01:02.761 --> 00:01:04.906
+The instant the current reaches zero,
+
+00:01:04.951 --> 00:01:11.867
+what will the coil meter read?
+
+00:01:12.018 --> 00:01:14.463
+Twelve volts! With zero current,
+
+00:01:14.508 --> 00:01:16.822
+the resistor has zero drop.
+
+00:01:17.558 --> 00:01:19.573
+But the current is still changing.
+
+00:01:19.618 --> 00:01:22.543
+Watch it cross zero
+and start flowing down.
+
+00:01:22.588 --> 00:01:25.233
+Now the resistor takes
+more of the twelve volts.
+
+00:01:25.278 --> 00:01:27.043
+The coil gets less.
+
+00:01:27.088 --> 00:01:29.563
+Eventually,
+the current settles at half an amp.
+
+00:01:29.608 --> 00:01:32.462
+The coil voltage approaches zero.
+
+00:01:33.128 --> 00:01:36.072
+What if we started with
+no current in the coil?
+
+00:01:37.778 --> 00:01:40.333
+We'd start at twelve
+volts across the coil.
+
+00:01:40.378 --> 00:01:47.760
+That extra two point four came
+from the backward current.

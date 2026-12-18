@@ -1,0 +1,111 @@
+WEBVTT
+
+00:00:02.516 --> 00:00:05.251
+[Lea] A five volt step
+just hit my test circuit.
+
+00:00:05.296 --> 00:00:08.280
+I've got two predictions
+for the capacitor voltage.
+
+00:00:08.326 --> 00:00:10.781
+Here's the catch.
+Before the switch closed,
+
+00:00:10.826 --> 00:00:15.131
+the capacitor had no charge
+and the coil carried no current.
+
+00:00:15.176 --> 00:00:17.591
+Both curves start at zero volts.
+
+00:00:17.636 --> 00:00:19.311
+Both settle at five.
+
+00:00:19.356 --> 00:00:21.891
+But the coil current starts at zero.
+
+00:00:21.936 --> 00:00:26.220
+Divide by capacitance,
+and the starting slope must be zero too.
+
+00:00:26.276 --> 00:00:28.531
+Look right where the curves
+leave the origin.
+
+00:00:28.576 --> 00:00:36.367
+Which one could be ours, A or B?
+
+00:00:36.678 --> 00:00:38.483
+A. It starts flat.
+
+00:00:38.528 --> 00:00:41.683
+B would need current
+the instant we switched on.
+
+00:00:41.728 --> 00:00:43.493
+Let's build that flat start.
+
+00:00:43.538 --> 00:00:47.302
+Track the voltage gap between
+the capacitor and five volts.
+
+00:00:47.838 --> 00:00:50.943
+At critical damping,
+the two roots coincide.
+
+00:00:50.988 --> 00:00:54.502
+Here they both equal negative
+two hundred per second.
+
+00:00:55.098 --> 00:00:58.423
+One exponential alone
+shrinks the gap too quickly.
+
+00:00:58.468 --> 00:01:03.512
+Multiply it by one plus two hundred
+times t, with t in seconds.
+
+00:01:04.288 --> 00:01:07.173
+At zero, both factors equal one.
+
+00:01:07.218 --> 00:01:10.822
+One starts rising just as
+fast as the other falls.
+
+00:01:11.308 --> 00:01:14.743
+When we multiply them,
+what happens to those starting slopes?
+
+00:01:14.788 --> 00:01:22.267
+Do they add up to zero, or double?
+
+00:01:22.438 --> 00:01:24.833
+They cancel. The gap starts flat,
+
+00:01:24.878 --> 00:01:27.742
+so the capacitor voltage
+starts flat too.
+
+00:01:28.268 --> 00:01:32.463
+Try five milliseconds.
+That's five thousandths of a second.
+
+00:01:32.508 --> 00:01:35.242
+Two hundred times t is now one.
+
+00:01:35.908 --> 00:01:39.073
+The remaining gap is about
+three point six eight volts.
+
+00:01:39.118 --> 00:01:43.222
+Subtract it from five.
+We get one point three two volts.
+
+00:01:43.758 --> 00:01:46.863
+Check the far end.
+The gap shrinks to zero.
+
+00:01:46.908 --> 00:01:53.760
+Our curve settles at five
+volts without overshooting.

@@ -1,0 +1,102 @@
+WEBVTT
+
+00:00:02.476 --> 00:00:04.621
+[Kai] There! The voltage crossed zero.
+
+00:00:04.666 --> 00:00:06.380
+We caught it ringing!
+
+00:00:06.806 --> 00:00:09.401
+[Lea] Hold that frame.
+I see one crossing.
+
+00:00:09.446 --> 00:00:11.140
+How many more are coming?
+
+00:00:11.596 --> 00:00:13.181
+[Kai] The source is disconnected.
+
+00:00:13.226 --> 00:00:16.111
+All three branches
+share the same voltage.
+
+00:00:16.156 --> 00:00:18.461
+[Lea] The voltage started at two volts.
+
+00:00:18.506 --> 00:00:26.867
+Does one trip below zero
+prove the circuit is ringing?
+
+00:00:27.018 --> 00:00:28.993
+[Kai] I'd expect it to swing back.
+
+00:00:29.038 --> 00:00:30.972
+But we haven't seen that yet.
+
+00:00:31.358 --> 00:00:34.563
+[Lea] Look at the roots.
+Both are real and negative.
+
+00:00:34.608 --> 00:00:36.862
+This response is overdamped.
+
+00:00:37.398 --> 00:00:39.763
+[Kai] Then how does it get below zero?
+
+00:00:39.808 --> 00:00:42.023
+[Lea] Split the voltage into two parts.
+
+00:00:42.068 --> 00:00:45.183
+The positive part starts
+at eight thirds of a volt.
+
+00:00:45.228 --> 00:00:48.203
+[Kai] The negative part
+starts at minus two thirds.
+
+00:00:48.248 --> 00:00:50.732
+Add them and we get our two volts.
+
+00:00:51.608 --> 00:00:54.973
+[Lea] Watch them shrink.
+At nine point two four milliseconds,
+
+00:00:55.018 --> 00:00:56.422
+they cancel.
+
+00:00:57.338 --> 00:01:00.543
+One term fades four times
+as fast as the other.
+
+00:01:00.588 --> 00:01:09.033
+Which one lasts longer,
+the positive or the negative?
+
+00:01:09.164 --> 00:01:13.009
+[Kai] The negative one! Its time
+constant is twenty milliseconds.
+
+00:01:13.054 --> 00:01:15.458
+The positive one gets just five.
+
+00:01:16.304 --> 00:01:19.519
+[Lea] Exactly.
+Once the positive term falls behind,
+
+00:01:19.564 --> 00:01:22.388
+it keeps shrinking faster in proportion.
+
+00:01:23.014 --> 00:01:25.889
+[Kai] So the voltage comes
+back toward zero from below,
+
+00:01:25.934 --> 00:01:28.268
+but it never crosses again.
+
+00:01:28.694 --> 00:01:32.039
+[Lea] Right. A single crossing
+can happen without ringing.
+
+00:01:32.084 --> 00:01:37.760
+Check the roots before
+you name the response.

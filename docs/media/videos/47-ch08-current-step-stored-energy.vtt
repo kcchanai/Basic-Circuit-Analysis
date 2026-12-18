@@ -1,0 +1,101 @@
+WEBVTT
+
+00:00:02.586 --> 00:00:05.611
+[Noa] Our school station
+saved just two coil readings.
+
+00:00:05.656 --> 00:00:09.290
+Five milliamps at the start.
+Twenty when it settled.
+
+00:00:09.626 --> 00:00:11.641
+I expected a steady climb.
+
+00:00:11.686 --> 00:00:13.880
+Could the recorder have missed a dip?
+
+00:00:14.386 --> 00:00:16.691
+The source steps up to twenty milliamps.
+
+00:00:16.736 --> 00:00:19.951
+The capacitor still has
+negative one volt across it.
+
+00:00:19.996 --> 00:00:22.941
+The coil already carries
+five milliamps down.
+
+00:00:22.986 --> 00:00:31.267
+Which way does that reading
+move first, up or down?
+
+00:00:31.438 --> 00:00:35.003
+Down! The coil and capacitor
+share both nodes.
+
+00:00:35.048 --> 00:00:38.192
+That puts negative one
+volt across the coil too.
+
+00:00:38.508 --> 00:00:40.593
+Divide the voltage by one henry.
+
+00:00:40.638 --> 00:00:43.663
+The current starts falling
+at one amp per second.
+
+00:00:43.708 --> 00:00:46.533
+That's one milliamp per
+millisecond at the start.
+
+00:00:46.578 --> 00:00:50.002
+The current is positive.
+Its slope is negative.
+
+00:00:50.378 --> 00:00:52.543
+Let's replay the first few milliseconds.
+
+00:00:52.588 --> 00:00:55.662
+Watch the voltage rise
+while the current falls.
+
+00:00:55.798 --> 00:00:58.713
+At four milliseconds,
+the voltage reaches zero.
+
+00:00:58.758 --> 00:01:00.983
+That makes the current slope zero.
+
+00:01:01.028 --> 00:01:02.553
+Is the current itself zero,
+
+00:01:02.598 --> 00:01:10.333
+or is the coil still carrying current?
+
+00:01:10.484 --> 00:01:14.799
+Still flowing! The minimum is about
+three point two four milliamps.
+
+00:01:14.844 --> 00:01:17.198
+Now the voltage turns positive.
+
+00:01:17.804 --> 00:01:19.279
+The current starts climbing.
+
+00:01:19.324 --> 00:01:23.348
+It approaches twenty milliamps as
+the voltage settles back to zero.
+
+00:01:23.844 --> 00:01:26.169
+So what should I change on our recorder?
+
+00:01:26.214 --> 00:01:29.788
+Keep the first few milliseconds,
+with samples around the dip.
+
+00:01:30.184 --> 00:01:32.979
+Those two saved readings
+got the endpoints right.
+
+00:01:33.024 --> 00:01:38.760
+They missed what happened in between.

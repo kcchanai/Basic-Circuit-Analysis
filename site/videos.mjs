@@ -3,6 +3,55 @@ import fs from "node:fs";
 // Each lesson has one full player. Other sections link to that same player.
 const source = (file) => new URL("./assets/videos/" + file, import.meta.url);
 const placement = {
+  "switching-snapshots": [
+    "chapter",
+    7,
+    "analyze-a-switching-interval",
+    "try-switching-snapshots",
+    "Mina has three voltage readings and one switch. Match each reading to the instant before switching, the instant after it, or the final steady state."
+  ],
+  "two-ways-to-decay": [
+    "chapter",
+    7,
+    "first-order-natural-responses",
+    "try-two-ways-to-decay",
+    "A capacitor starts at 4 V and a coil starts at 200 mA. How can Lea tell which signal fades faster when the meters use different units?"
+  ],
+  "coil-voltage": [
+    "chapter",
+    7,
+    "worked-example--a-current-that-first-flows-backward",
+    "try-coil-voltage",
+    "Val connects a 12 V supply to a coil that already carries current against the reference arrow. Can her coil voltmeter read more than the supply?"
+  ],
+  "charged-capacitor": [
+    "chapter",
+    8,
+    "worked-example--a-charged-capacitor-releases-energy",
+    "try-charged-capacitor",
+    "Scout finds two voltage traces that both start at 4 V. Use the coil’s initial current to decide which trace fits the series loop."
+  ],
+  "critical-step": [
+    "chapter",
+    8,
+    "worked-example--a-critical-response-to-5-volts",
+    "try-critical-step",
+    "Lea has two curves that start at zero and approach 5 V. Which one also fits an initial coil current of zero?"
+  ],
+  "single-crossing": [
+    "chapter",
+    8,
+    "worked-example--two-real-roots-can-give-a-zero-crossing",
+    "try-single-crossing",
+    "Kai sees the voltage cross zero and calls it ringing. Lea freezes the trace at 9.24 ms. What evidence would tell them if another crossing is coming?"
+  ],
+  "current-step-stored-energy": [
+    "chapter",
+    8,
+    "a-step-with-energy-already-in-both-fields",
+    "try-current-step-stored-energy",
+    "Noa’s recorder saved a starting current of 5 mA and a final reading of 20 mA. Could it have missed a dip between them?"
+  ],
   "slope-current": [
     "chapter",
     6,
@@ -286,6 +335,227 @@ const placement = {
 };
 // Original shorts use a cast, a visual transcript and an optional follow-up.
 const shorts = {
+  "switching-snapshots": {
+    "order": -2,
+    "style": "motion-comic",
+    "format": "Motion comic",
+    "action": "Double the capacitance",
+    "followUp": "Sketch the switch in both positions. Circle the resistors the capacitor sees after the move, then explain which two voltage readings must match.",
+    "credit": "ElevenLabs AI voice. Laura plays Mina.",
+    "predictFirst": true,
+    "replays": [
+      "Replay the switch",
+      "Replay the time constant"
+    ],
+    "visuals": {
+      "0": "Three cards show the switch before the move, just after it and much later. The readings are out of order.",
+      "1": "The switch blade connects A to the 0.60 V precharge contact. The capacitor’s positive reference is at A.",
+      "2": "The blade moves to RUN. A 6 kΩ resistor leads to the 9 V supply and a 3 kΩ resistor leads to node 0.",
+      "4": "Both of the first two cards show 0.60 V. Only the connection has changed at the switch.",
+      "5": "At DC the capacitor branch carries zero current. A highlighted path follows the two divider resistors.",
+      "6": "The lower resistor accounts for one third of the supply voltage. The last card reads 3.00 V.",
+      "9": "The switch positions PRE and RUN are shown side by side.",
+      "10": "In a copy of the RUN circuit, the capacitor is lifted out and a wire replaces the independent voltage source.",
+      "11": "The ends of both resistors now meet the same pair of nodes. Their parallel resistance is 2 kΩ.",
+      "12": "The time constant is 2 kΩ × 15 µF = 30 ms.",
+      "13": "At 30 ms the rising curve reaches 2.12 V. A vertical arrow marks the remaining 0.88 V gap to 3 V."
+    },
+    "experiment": [
+      "Does a larger capacitor change the final reading?",
+      "Replace Mina’s 15 µF capacitor with a 30 µF capacitor precharged to the same 0.60 V. Keep the 9 V supply and both resistors. Predict the two endpoint voltages and the new time constant.",
+      "The voltage starts at 0.60 V because the capacitor voltage is continuous. At steady state, the 6 kΩ and 3 kΩ resistors give 9 V × 3/9 = 3.00 V. Looking back from the capacitor with the source replaced by a wire gives 6 kΩ in parallel with 3 kΩ, or 2 kΩ. The time constant doubles to 2 kΩ × 30 µF = 60 ms. Both endpoints stay the same."
+    ]
+  },
+  "two-ways-to-decay": {
+    "order": -1,
+    "style": "cyberpunk",
+    "format": "Cyberpunk console",
+    "action": "Change both resistors",
+    "followUp": "Explain why the two traces look different on a millisecond clock and coincide when the horizontal axis counts time constants.",
+    "credit": "ElevenLabs AI voice. Bella plays Lea.",
+    "predictFirst": true,
+    "replays": [
+      "Replay the two clocks",
+      "Replay the two curves"
+    ],
+    "visuals": {
+      "1": "A circle identifies the 10 µF capacitor and its 30 kΩ discharge path. Its upper plate starts 4 V above the lower one.",
+      "2": "A diamond marks the 120 mH coil. Current goes down through the coil and back up through the 30 Ω resistor.",
+      "3": "Each reading is divided by its own starting value, giving a fraction with no units.",
+      "4": "Both gauges show 36.8% after one time constant on their own clocks.",
+      "5": "The RC panel shows τ = R × C. The RL panel shows τ = L / R. Question marks cover the times.",
+      "6": "The coil’s clock reads 4 ms.",
+      "7": "The capacitor’s clock reads 300 ms.",
+      "8": "At the same 4 ms mark the capacitor is still at 3.95 V while the coil carries 73.6 mA.",
+      "9": "The horizontal axis expands to 300 ms. The capacitor takes 75 times as long as the coil to reach the marked fraction.",
+      "11": "On the t/τ axis the circle and diamond move together. At one tick each signal has 36.8% left.",
+      "12": "At two ticks both signals have 13.5% left.",
+      "13": "The two highlighted R terms change to 2R, one in the product and the other in the denominator."
+    },
+    "experiment": [
+      "Which circuit slows down when both resistances double?",
+      "Keep the 10 µF capacitor and 120 mH coil. Increase the RC resistance from 30 kΩ to 60 kΩ and the RL resistance from 30 Ω to 60 Ω. How long does each signal take to fall to about 37% of its initial value?",
+      "Each reaches that fraction after one time constant. The capacitor takes 60 kΩ × 10 µF = 600 ms. The coil takes 0.120 H / 60 Ω = 0.002 s, or 2 ms. Increasing R makes RC larger and L/R smaller."
+    ]
+  },
+  "coil-voltage": {
+    "order": 1,
+    "style": "steampunk-airship",
+    "format": "Steampunk airship",
+    "action": "Reverse the initial current",
+    "followUp": "Keep the red probe at A and the black probe at 0. Explain how the resistor’s signed drop changes as the current crosses zero.",
+    "credit": "ElevenLabs AI voice. Bella plays Val.",
+    "predictFirst": true,
+    "replays": [
+      "Replay the voltage question",
+      "Replay the zero crossing"
+    ],
+    "visuals": {
+      "0": "The current needle starts at −0.100 A.",
+      "1": "The reference arrow points down through the 96 mH coil from A to 0. The initial current flows up.",
+      "2": "A 12 V supply and 24 Ω resistor replace the previous circuit. The current reading stays fixed at the switch.",
+      "3": "The red probe touches A and the black probe touches 0. A question mark covers the voltage.",
+      "4": "The clockwise path runs from 0 through the source to S, across the resistor to A and down through the coil.",
+      "5": "Going from the negative source terminal to the positive terminal contributes −12 V to the sum of drops.",
+      "7": "The resistor drop is 24 Ω × (−0.100 A) = −2.40 V.",
+      "8": "The meter reads +14.4 V. The loop sum in volts is −12 − 2.40 + 14.4 = 0.",
+      "9": "The current needle rises toward zero as the voltage needle falls.",
+      "10": "At 0.729 ms the current reads 0 A. The coil voltage is covered.",
+      "11": "At the crossing the voltmeter reads +12 V. The current slope is still +125 A/s.",
+      "14": "At steady state the two needles indicate +0.500 A and 0 V."
+    },
+    "experiment": [
+      "What if the old current points down?",
+      "Keep the 12 V source, 24 Ω resistor and 96 mH coil. This time the coil current starts at +0.100 A from A to 0. What does the coil voltmeter read immediately after switching?",
+      "The coil current stays at +0.100 A at the switch. Going clockwise, the resistor contributes +2.40 V. The signed loop sum in volts is −12 + 2.40 + vL = 0. The coil starts at +9.60 V. Reversing the initial current turns the resistor’s rise into a drop along the same path."
+    ]
+  },
+  "charged-capacitor": {
+    "order": 1,
+    "style": "retro-vector",
+    "format": "Retro vector",
+    "action": "Halve the initial voltage",
+    "followUp": "At the first voltage zero, explain how you can tell from the graph that the coil still holds energy.",
+    "credit": "ElevenLabs AI voice. Harry plays Scout.",
+    "predictFirst": true,
+    "replays": [
+      "Replay the two traces",
+      "Replay the energy question"
+    ],
+    "visuals": {
+      "0": "Two candidate traces have the same starting height and time scale. A slopes down immediately. B leaves the starting point horizontally.",
+      "1": "The closed loop contains 60 Ω, 0.25 H and 100 µF with no source. The current arrow points into the capacitor’s upper plate.",
+      "2": "The initial readings are +4 V and 0 A.",
+      "4": "Trace B is selected. The coil and capacitor share one series current.",
+      "6": "A ruler along the start of B is horizontal. Its slope is 0 V/s.",
+      "7": "An upward arrow shows the actual current opposite the reference as the capacitor discharges.",
+      "8": "A moving circle reaches 0 V at 13.84 ms. The tangent there slopes down.",
+      "10": "The initial 800 µJ is shown beside the zero-voltage reading. The energy split is still hidden.",
+      "11": "The current at that instant is approximately −15.2 mA.",
+      "12": "A small band represents 29 µJ in the coil. The capacitor has zero stored energy.",
+      "13": "Heat in the resistor accounts for the other 771 µJ.",
+      "15": "Near the negative voltage minimum the capacitor again holds about 7.2 µJ."
+    },
+    "experiment": [
+      "What changes if the capacitor starts at 2 V?",
+      "Keep the same source-free loop, the 100 µF capacitor and zero initial current. Predict the starting slope and the stored energy when the initial voltage falls from 4 V to 2 V.",
+      "The starting slope is still zero because it equals i(0)/C. The initial energy is ½ × 100 µF × (2 V)² = 200 µJ, or 0.200 mJ. Halving the voltage leaves one quarter of the original 0.800 mJ."
+    ]
+  },
+  "critical-step": {
+    "order": 2,
+    "style": "cyberpunk",
+    "format": "Cyberpunk console",
+    "action": "Check the voltage at 10 ms",
+    "followUp": "Trace the two factors in the remaining voltage gap. Explain how their initial rates of change cancel.",
+    "credit": "ElevenLabs AI voice. Bella plays Lea.",
+    "predictFirst": true,
+    "replays": [
+      "Replay the starting slope",
+      "Replay the two factors"
+    ],
+    "visuals": {
+      "0": "The 5 V step drives a 100 Ω resistor, 0.25 H coil and 100 µF capacitor in series.",
+      "1": "The display lists 0 V on the capacitor and 0 A through the coil immediately before the step.",
+      "2": "Curve A starts horizontally. Curve B climbs immediately. Both approach the same 5 V line.",
+      "3": "The slope at the origin is the initial current divided by capacitance.",
+      "5": "White tangent lines show why only A has the required starting slope. B would require 0.10 A immediately.",
+      "6": "A vertical segment measures the gap between the capacitor voltage and 5 V.",
+      "7": "The decay rate and natural frequency have the same numerical value, 200. Both characteristic roots are −200 per second.",
+      "8": "A single exponential has an initial gap slope of −1000 V/s. The corrected gap in volts is 5(1 + 200t) exp(−200t) for t in seconds.",
+      "9": "Both factors start at 1. Their starting slopes are +200 and −200 per second.",
+      "11": "The product rule gives (+200) × 1 + 1 × (−200) = 0.",
+      "13": "The 5 ms cursor divides 5 V into a 3.68 V gap and a 1.32 V capacitor reading.",
+      "14": "At 40 ms only about 0.015 V of the gap remains."
+    },
+    "experiment": [
+      "Is the capacitor halfway to 5 V at 10 ms?",
+      "For the same critically damped series circuit, the gap to 5 V is 5(1 + 200t) exp(−200t) volts. Use t in seconds. Predict whether the capacitor has passed 2.50 V by 10 ms.",
+      "Ten milliseconds is 0.010 s, so 200t = 2. The gap is 5 × 3 × exp(−2) ≈ 2.03 V. The capacitor reads 5.00 − 2.03 = 2.97 V, above halfway. The gap and the reading add to 5 V."
+    ]
+  },
+  "single-crossing": {
+    "order": 3,
+    "style": "anime",
+    "format": "Anime",
+    "action": "Check the sign at 20 ms",
+    "followUp": "Compare the magnitudes of the two contributions at the crossing. Which fades faster after that instant?",
+    "credit": "ElevenLabs AI voices. Roger plays Kai and Bella plays Lea.",
+    "predictFirst": true,
+    "replays": [
+      "Replay the crossing",
+      "Replay the two terms"
+    ],
+    "visuals": {
+      "0": "The trace drops below the horizontal zero line. Kai points to this single crossing.",
+      "1": "Lea stops the trace before its later behavior is visible.",
+      "2": "After source removal, 40 Ω, 1 H and 100 µF connect in parallel between A and 0. The initial voltage is +2 V and the coil current is zero.",
+      "3": "A marker at 9.24 ms sits on the horizontal axis. The rest of the trace is covered.",
+      "5": "The two roots are −50 and −200 per second. Both are real, negative and distinct.",
+      "7": "The voltage is the sum of −(2/3) exp(−50t) and +(8/3) exp(−200t), in volts with t in seconds.",
+      "8": "At zero time the coefficients add to 2 V.",
+      "9": "At 9.24 ms the bars have equal lengths on opposite sides of zero. The contributions are about +0.42 V and −0.42 V.",
+      "11": "The negative term has a 20 ms time constant. The positive term has a 5 ms time constant.",
+      "12": "The magnitude ratio falls below 1 after the crossing.",
+      "13": "The full trace has one negative minimum, then approaches zero from below."
+    },
+    "experiment": [
+      "Could the positive term catch up again?",
+      "With time in seconds, the contributions are (8/3) exp(−200t) V and −(2/3) exp(−50t) V. Find their sum at 20 ms. Then decide whether it can turn positive again.",
+      "At 0.020 s the terms are about +0.0488 V and −0.2453 V. Their sum is about −0.196 V. The ratio of the positive magnitude to the negative magnitude is 4 exp(−150t). It is already below 1 and keeps shrinking, so the voltage approaches zero from below."
+    ]
+  },
+  "current-step-stored-energy": {
+    "order": 4,
+    "style": "cel",
+    "format": "Cel shading",
+    "action": "Change the starting voltage",
+    "followUp": "At 4 ms, distinguish the current reading from the slope of the current. Which one reaches zero?",
+    "credit": "ElevenLabs AI voice. Sarah plays Noa.",
+    "predictFirst": true,
+    "replays": [
+      "Replay the current direction",
+      "Replay the minimum"
+    ],
+    "visuals": {
+      "0": "The field recorder shows just two coil-current readings, 5 mA at the start and 20 mA after settling.",
+      "2": "A source supplies 20 mA into A. The parallel branches are 50 Ω, 1 H and 100 µF. The voltage from A to 0 starts at −1 V.",
+      "3": "A downward arrow marks the +5 mA coil current. The question asks which way its reading moves first.",
+      "4": "The two common nodes are highlighted. The capacitor and coil have the same −1 V drop.",
+      "5": "Dividing −1 V by 1 H gives an initial current slope of −1 A/s.",
+      "6": "The current is positive while its slope is negative.",
+      "7": "The upper plot shows voltage and the lower plot shows current. A shared cursor advances in milliseconds.",
+      "8": "At 4 ms the voltage is zero. The current reading is covered.",
+      "10": "The lower trace has a horizontal tangent at its minimum of 3.24 mA.",
+      "11": "The time scale expands to 100 ms. The current approaches 20 mA while the voltage returns toward zero.",
+      "13": "The recorder now includes a 4 ms sample between the two original readings."
+    },
+    "experiment": [
+      "What if the capacitor polarity is reversed?",
+      "Keep the current source at 20 mA after the step, the 1 H coil current initially at +5 mA downward and the voltage reference from A to 0. Start the capacitor at +1 V instead of −1 V. Does the coil current still fall first?",
+      "The shared voltage puts +1 V across the coil. Dividing by 1 H gives an initial slope of +1 A/s, or +1 mA/ms. The reading starts at +5 mA and rises. The steady value is still 20 mA because the ideal coil carries the source current at DC."
+    ]
+  },
   "slope-current": {
     "order": -1,
     "style": "retro-vector",
@@ -570,6 +840,7 @@ const shorts = {
     ]
   },
   "memory-machine": {
+    "order": 2,
     "style": "retro-vector",
     "action": "Shorten the second pulse",
     "followUp": "Keep the first pulse and the pause. Change only the duration of the negative pulse. Use the output at the end of one interval to start the next.",

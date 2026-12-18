@@ -1,0 +1,119 @@
+WEBVTT
+
+00:00:02.476 --> 00:00:05.191
+[Mina] Three snapshots. One sensor.
+
+00:00:05.236 --> 00:00:07.321
+Somebody mixed up my voltage readings.
+
+00:00:07.366 --> 00:00:08.851
+Help me put them back.
+
+00:00:08.896 --> 00:00:11.211
+Start just before the switch moves.
+
+00:00:11.256 --> 00:00:14.241
+The fifteen microfarad
+capacitor is already charged
+
+00:00:14.286 --> 00:00:16.661
+to zero point six zero volts.
+
+00:00:16.706 --> 00:00:19.031
+Now the switch connects
+it to a nine volt supply
+
+00:00:19.076 --> 00:00:21.821
+through a resistor. Watch the top plate.
+
+00:00:21.866 --> 00:00:24.941
+What does the capacitor read
+the instant after switching?
+
+00:00:24.986 --> 00:00:32.933
+Zero point six volts, or nine volts?
+
+00:00:33.094 --> 00:00:35.229
+Still zero point six volts.
+
+00:00:35.274 --> 00:00:37.099
+The resistors limit the current.
+
+00:00:37.144 --> 00:00:39.359
+Changing the charge takes time.
+
+00:00:39.404 --> 00:00:41.899
+Fast forward. Once the voltage settles,
+
+00:00:41.944 --> 00:00:44.179
+no current flows through the capacitor.
+
+00:00:44.224 --> 00:00:46.189
+Trace the path that remains.
+
+00:00:46.234 --> 00:00:49.329
+The lower resistor takes
+three parts out of nine.
+
+00:00:49.374 --> 00:00:52.089
+One third of nine volts is three volts.
+
+00:00:52.134 --> 00:00:54.079
+So the first two readings match.
+
+00:00:54.124 --> 00:00:56.259
+The last one is three volts.
+
+00:00:56.304 --> 00:00:58.559
+But how fast does it get there?
+
+00:00:58.604 --> 00:01:00.489
+We need the time constant.
+
+00:01:00.534 --> 00:01:03.149
+Which switch position
+sets the time constant?
+
+00:01:03.194 --> 00:01:10.367
+The old one, or the new one?
+
+00:01:10.538 --> 00:01:12.933
+Use the new one. On a separate drawing,
+
+00:01:12.978 --> 00:01:14.503
+lift out the capacitor.
+
+00:01:14.548 --> 00:01:17.533
+Replace the ideal voltage
+source with a wire.
+
+00:01:17.578 --> 00:01:19.743
+Look at both ends of each resistor.
+
+00:01:19.788 --> 00:01:21.583
+They share the same two nodes.
+
+00:01:21.628 --> 00:01:24.523
+In parallel,
+they give two thousand ohms.
+
+00:01:24.568 --> 00:01:26.923
+Multiply by fifteen microfarads.
+
+00:01:26.968 --> 00:01:29.103
+That gives thirty milliseconds.
+
+00:01:29.148 --> 00:01:32.873
+One time constant closes about
+sixty three percent of the gap.
+
+00:01:32.918 --> 00:01:36.333
+Our sensor is already
+at two point one two volts.
+
+00:01:36.378 --> 00:01:38.783
+Your turn. Double the capacitance.
+
+00:01:38.828 --> 00:01:46.760
+Which changes, the final voltage
+or the time it takes to get there?

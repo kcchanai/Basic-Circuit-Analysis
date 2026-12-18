@@ -1,0 +1,111 @@
+WEBVTT
+
+00:00:02.476 --> 00:00:04.901
+[Lea] Both power supplies just cut out.
+
+00:00:04.946 --> 00:00:07.021
+Which signal fades faster?
+
+00:00:07.066 --> 00:00:08.881
+Watch the capacitor on the left.
+
+00:00:08.926 --> 00:00:12.680
+It starts at four volts
+and discharges through a resistor.
+
+00:00:12.726 --> 00:00:16.111
+On the right, the coil starts
+at two hundred milliamps.
+
+00:00:16.156 --> 00:00:18.991
+Its resistor gives
+that current a path back.
+
+00:00:19.036 --> 00:00:21.251
+We can't compare volts to amps.
+
+00:00:21.296 --> 00:00:24.361
+So let's track the fraction
+left in each circuit.
+
+00:00:24.406 --> 00:00:26.121
+After one time constant,
+
+00:00:26.166 --> 00:00:29.331
+each signal has about
+thirty-seven percent left.
+
+00:00:29.376 --> 00:00:30.781
+Here are the two clocks.
+
+00:00:30.826 --> 00:00:39.467
+Which signal gets there first,
+the voltage or the current?
+
+00:00:39.608 --> 00:00:42.983
+The current!
+Divide the inductance by the resistance.
+
+00:00:43.028 --> 00:00:45.233
+That's just four milliseconds.
+
+00:00:45.278 --> 00:00:48.873
+For the capacitor,
+multiply resistance by capacitance.
+
+00:00:48.918 --> 00:00:51.273
+That's three hundred milliseconds.
+
+00:00:51.318 --> 00:00:54.143
+Freeze both clocks at four milliseconds.
+
+00:00:54.188 --> 00:00:57.413
+The coil is down to about
+seventy-four milliamps.
+
+00:00:57.458 --> 00:01:00.453
+The capacitor? Still almost four volts.
+
+00:01:00.498 --> 00:01:04.333
+It takes seventy-five times as
+long to hit the same fraction.
+
+00:01:04.378 --> 00:01:07.633
+What if we count time constants
+instead of milliseconds?
+
+00:01:07.678 --> 00:01:14.967
+Will the two curves
+still look different?
+
+00:01:15.148 --> 00:01:20.143
+They line up! Divide elapsed time by
+each circuit's own time constant.
+
+00:01:20.188 --> 00:01:23.653
+Now one tick means one
+time constant for both.
+
+00:01:23.698 --> 00:01:27.173
+At two ticks,
+take that same fraction of what's left.
+
+00:01:27.218 --> 00:01:31.103
+Only about fourteen percent of
+each starting value remains.
+
+00:01:31.148 --> 00:01:34.213
+One last test. Double both resistances.
+
+00:01:34.258 --> 00:01:36.262
+Which circuit slows down?
+
+00:01:37.868 --> 00:01:40.113
+The capacitor takes twice as long.
+
+00:01:40.158 --> 00:01:42.083
+The coil takes half as long.
+
+00:01:42.128 --> 00:01:48.760
+Check where the resistance
+sits in each formula.
