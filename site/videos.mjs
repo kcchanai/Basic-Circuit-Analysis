@@ -371,20 +371,22 @@ const shorts = {
   },
   "damping-dial": {
     order: -1,
-    "style": "miniature",
+    "style": "steampunk-airship",
     "action": "Turn both dials down",
     "followUp": "Reset both circuits to critical damping, then turn each resistance down to half its critical value. Compare the two damping coefficients.",
-    "format": "Stop-motion miniature",
+    "format": "Steampunk airship",
     "credit": "ElevenLabs AI voices. Laura plays Mina and George plays Sol.",
     "predictFirst": true,
     "visuals": {
-      "1": "The series circuit places all three elements on one path. In parallel, each of the three branches spans the same two nodes.",
+      "1": "On the left, a voltage source drives one series path through R, L and C. On the right, a current source feeds three branches across the same two nodes.",
+      "2": "The two circuits have the same L and C, so they share a natural angular frequency of 200 rad/s.",
       "3": "Each circuit has L = 0.25 H and C = 100 µF. Both start at critical damping with 100 Ω in series and 25 Ω in parallel.",
-      "4": "Both knobs rotate clockwise. The series dial reaches 200 Ω and the parallel dial reaches 50 Ω.",
+      "4": "Mina turns both resistance dials clockwise. The series dial reaches 200 Ω and the parallel dial reaches 50 Ω.",
       "5": "The series coefficient R/(2L) rises from 200 to 400 per second.",
       "6": "The parallel coefficient 1/(2RC) falls from 200 to 100 per second.",
       "7": "For a 1 V step, the series trace shows capacitor voltage as a percentage of 1 V. For a 1 mA step, the parallel trace shows inductor current as a percentage of 1 mA.",
-      "8": "The parallel current first peaks near 116% of its final value. The series voltage approaches 100% without crossing it."
+      "8": "The parallel current first peaks near 116% of its final value. The series voltage approaches 100% without crossing it.",
+      "9": "The dials return to the critical settings. The next experiment halves both resistances."
     },
     "experiment": [
       "Reverse the experiment",
@@ -393,19 +395,21 @@ const shorts = {
     ]
   },
   "memory-machine": {
-    "style": "blueprint",
+    "style": "retro-vector",
     "action": "Shorten the second pulse",
     "followUp": "Keep the first pulse and the pause. Change only the duration of the negative pulse. Use the output at the end of one interval to start the next.",
-    "format": "Luminous blueprint",
+    "format": "Retro vector",
     "credit": "ElevenLabs AI voices. Laura plays Iris and George plays Theo.",
     "predictFirst": true,
     "visuals": {
-      "1": "A 50 kΩ input resistor and a 100 nF feedback capacitor give RC = 5 ms. The initial output is +1 V.",
-      "2": "The input is +0.250 V for 20 ms. The shaded area is +5 V·ms, and the output drops from +1 V to zero.",
+      "1": "The 50 kΩ resistor feeds the upper (−) input. A 100 nF capacitor connects that input to the output above the op amp. The lower (+) input is grounded. RC is 5 ms and the output starts at +1 V.",
+      "2": "The upper plot shows a +0.250 V pulse lasting 20 ms. The shaded area is +5 V·ms.",
+      "3": "The gold output trace on the lower plot slopes down from +1 V to zero during the first pulse.",
       "4": "Both plots share the same time axis. The output holds at zero from 20 to 40 ms.",
       "5": "A negative rectangle extends from 40 to 80 ms. Its height has half the magnitude of the first pulse.",
+      "6": "The two shaded rectangles have equal areas on opposite sides of zero. Their signed areas cancel.",
       "7": "The output rises from 0 to +1 V over 40 ms.",
-      "9": "The second pulse now ends at 60 ms. The final reading is hidden."
+      "9": "The second pulse now ends at 60 ms. The output trace stops at 40 ms so you can predict its next segment."
     },
     "experiment": [
       "A shorter return pulse",
@@ -414,10 +418,10 @@ const shorts = {
     ]
   },
   "energy-deposit": {
-    "style": "blender",
+    "style": "steampunk-airship",
     "action": "Halve the coil current",
     "followUp": "Keep the 20 mH inductor and let the current decrease through a circuit that allows it to keep flowing. Separate the energy left in the field from the energy the coil delivers.",
-    "format": "Blender 3D",
+    "format": "Steampunk airship",
     "credit": "ElevenLabs AI voices. Bella plays Val and Charlie plays Max.",
     "predictFirst": true,
     "visuals": {
@@ -425,8 +429,10 @@ const shorts = {
       "2": "At 10 V the 2 µF capacitor stores 100 µJ.",
       "3": "Gold curves depict closed magnetic field lines passing through the coil and returning outside it.",
       "5": "The values convert to 0.020 H and 0.100 A.",
-      "6": "Both displays show 100 µJ.",
-      "8": "Four blocks of 100 µJ each replace the original single block when the voltage reaches 20 V."
+      "6": "The two airship gauges match. The capacitor and the coil each store 100 µJ.",
+      "7": "Max moves the voltage lever from 10 V to 20 V while keeping the same capacitor.",
+      "8": "At 20 V the meter reads 400 µJ. One block marks the original 100 µJ and three more show the added energy.",
+      "9": "Back at the 20 mH coil, the current falls from 100 mA to 50 mA. Two blank readings ask how much energy stays and how much returns."
     },
     "experiment": [
       "Track the energy leaving the coil",
@@ -435,18 +441,20 @@ const shorts = {
     ]
   },
   "sensor-rescue": {
-    "style": "cel",
+    "style": "retro-vector",
     "action": "Change the recorder",
     "followUp": "Double the recorder resistance while keeping the ideal follower connected. Predict the output voltage and the current drawn by the recorder.",
-    "format": "Cel shading",
+    "format": "Retro vector",
     "credit": "ElevenLabs AI voices. Harry plays Scout and Sarah plays Noa.",
     "predictFirst": true,
     "visuals": {
       "1": "Two 6 kΩ resistors divide 12 V equally, placing X at 6 V with no recorder attached.",
       "2": "Connecting 3 kΩ directly across the lower resistor makes the lower pair 2 kΩ. X drops to 3 V.",
-      "4": "X connects to the plus input. A wire returns the output to the minus input. The supply rails are +9 V and −9 V.",
+      "4": "The wire above the triangle connects output O to the upper (−) input. The sensor at X drives the lower (+) input. The +9 V and −9 V supply pins are separate from the feedback wire.",
       "6": "The ideal input takes 0 mA. Both X and the output now read 6 V.",
-      "9": "The highlighted path leads from the positive supply through the amplifier to the recorder."
+      "7": "The bars show 6 V with no load, 3 V with the recorder connected directly and 6 V with the follower.",
+      "8": "The arrow through the 3 kΩ recorder points down from output O to ground. The recorder draws 2 mA.",
+      "9": "The gold path runs from the positive supply through the amplifier to the recorder. The resistance dial then switches from 3 kΩ to 6 kΩ."
     },
     "experiment": [
       "Is the extra current still needed?",
