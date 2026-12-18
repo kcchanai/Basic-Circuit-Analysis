@@ -1,0 +1,119 @@
+WEBVTT
+
+00:00:02.476 --> 00:00:04.301
+[Kit] My meter says negative,
+
+00:00:04.346 --> 00:00:06.711
+but the current arrow still points down.
+
+00:00:06.756 --> 00:00:08.348
+Did I cross my leads?
+
+00:00:08.393 --> 00:00:12.418
+[Jo] Keep them there, Kit.
+Red on P. Black on zero.
+
+00:00:12.463 --> 00:00:15.437
+That gives us the voltage
+from P to zero.
+
+00:00:15.483 --> 00:00:17.998
+[Kit] I see a thirty millihenry coil.
+
+00:00:18.043 --> 00:00:21.768
+Its current starts at positive
+one hundred twenty milliamps.
+
+00:00:21.813 --> 00:00:24.798
+[Jo] Trace the closed path.
+Down through the coil,
+
+00:00:24.843 --> 00:00:28.398
+across the bottom,
+up through the source, and back.
+
+00:00:28.443 --> 00:00:30.598
+[Kit] For two milliseconds
+the source holds P
+
+00:00:30.643 --> 00:00:33.758
+at negative zero point nine zero volts.
+
+00:00:33.803 --> 00:00:36.708
+[Jo] The current enters
+the terminal we marked plus.
+
+00:00:36.753 --> 00:00:39.948
+Multiply the signed voltage
+by the signed current.
+
+00:00:39.993 --> 00:00:42.798
+[Kit] Positive current.
+Negative voltage.
+
+00:00:42.843 --> 00:00:51.000
+Is the coil absorbing energy,
+or giving it back?
+
+00:00:51.221 --> 00:00:52.356
+[Jo] Giving it back.
+
+00:00:52.401 --> 00:00:56.986
+At the start, the coil absorbs
+negative one hundred eight milliwatts.
+
+00:00:57.031 --> 00:00:59.306
+[Kit] So the coil is delivering power!
+
+00:00:59.351 --> 00:01:01.696
+The current can keep
+going down through it.
+
+00:01:01.741 --> 00:01:05.086
+[Jo] Right. Divide the coil
+voltage by its inductance.
+
+00:01:05.131 --> 00:01:07.376
+That gives the slope of the current.
+
+00:01:07.421 --> 00:01:09.486
+[Kit] Negative thirty amps per second.
+
+00:01:09.531 --> 00:01:13.256
+In two milliseconds,
+the current falls by sixty milliamps.
+
+00:01:13.301 --> 00:01:15.756
+[Jo] That leaves positive
+sixty milliamps.
+
+00:01:15.801 --> 00:01:18.116
+Same direction, half the current.
+
+00:01:18.161 --> 00:01:19.436
+[Kit] Half the current.
+
+00:01:19.481 --> 00:01:26.800
+Does that mean half the energy is left?
+
+00:01:26.961 --> 00:01:28.706
+[Jo] Square the current first.
+
+00:01:28.751 --> 00:01:31.656
+Half the current leaves
+one quarter of the energy.
+
+00:01:31.701 --> 00:01:35.126
+[Kit] From two hundred sixteen
+microjoules down to fifty four.
+
+00:01:35.171 --> 00:01:38.556
+The source gets the other one
+hundred sixty two microjoules.
+
+00:01:38.601 --> 00:01:39.896
+[Jo] One last check.
+
+00:01:39.941 --> 00:01:47.760
+If the pulse lasts only one millisecond,
+what current will Kit find?

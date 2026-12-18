@@ -1,0 +1,104 @@
+WEBVTT
+
+00:00:02.556 --> 00:00:05.701
+[Scout] Scout here.
+The current trace just vanished.
+
+00:00:05.746 --> 00:00:07.871
+Can we recover it from the voltage?
+
+00:00:07.916 --> 00:00:11.061
+This is an ideal two
+microfarad capacitor.
+
+00:00:11.106 --> 00:00:14.131
+Our current arrow points
+into the plate marked plus.
+
+00:00:14.176 --> 00:00:17.181
+Here's the trick.
+Read the slope of the voltage.
+
+00:00:17.226 --> 00:00:19.811
+Multiply that slope by the capacitance.
+
+00:00:19.856 --> 00:00:22.251
+Follow my cursor. In two milliseconds,
+
+00:00:22.296 --> 00:00:25.041
+the voltage climbs
+from one volt to three.
+
+00:00:25.086 --> 00:00:28.041
+That's a rise of two volts
+in two milliseconds.
+
+00:00:28.086 --> 00:00:30.951
+The slope is positive one
+volt per millisecond.
+
+00:00:30.996 --> 00:00:33.591
+Two microfarads times
+one volt per millisecond
+
+00:00:33.636 --> 00:00:35.821
+gives positive two milliamps.
+
+00:00:35.866 --> 00:00:38.791
+Now watch the corner.
+The voltage is still three volts,
+
+00:00:38.836 --> 00:00:40.861
+but the trace turns downhill.
+
+00:00:40.906 --> 00:00:43.671
+It drops two volts over
+four milliseconds.
+
+00:00:43.716 --> 00:00:45.841
+Half as steep, and the other way.
+
+00:00:45.886 --> 00:00:48.421
+So the current jumps
+to negative one milliamp.
+
+00:00:48.466 --> 00:00:50.851
+Charge is leaving the positive plate.
+
+00:00:50.896 --> 00:00:54.271
+At six milliseconds,
+the trace levels off at one volt.
+
+00:00:54.316 --> 00:00:56.371
+Sketch the missing piece below it.
+
+00:00:56.416 --> 00:00:58.681
+While the voltage holds
+steady at one volt,
+
+00:00:58.726 --> 00:01:06.700
+is the current positive,
+negative, or zero?
+
+00:01:06.891 --> 00:01:09.816
+Zero. Slide the cursor
+along the flat part.
+
+00:01:09.861 --> 00:01:12.696
+Time passes,
+but the voltage doesn't change.
+
+00:01:12.741 --> 00:01:14.606
+There's still charge on the plates.
+
+00:01:14.651 --> 00:01:17.896
+The capacitor can hold a voltage
+with no current at all.
+
+00:01:17.941 --> 00:01:21.996
+Your turn. Make the same two volt
+drop take just two milliseconds.
+
+00:01:22.041 --> 00:01:27.760
+What happens to the current
+on the way down?

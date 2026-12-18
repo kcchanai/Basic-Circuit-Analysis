@@ -1474,9 +1474,10 @@ body:has(.figure-viewer[open]) {overflow:hidden;}
 #video-twelve-volts { --play-x: 67%; --play-y: 39%; }
 #video-thousand-times { --play-x: 92%; --play-y: 86%; }
 #video-radio-message { --play-x: 91%; --play-y: 16%; }
+#video-slope-current, #video-coil-returns-energy { --play-x: 92%; --play-y: 14%; }
 #video-four-drawings { --play-x: 8%; --play-y: 86%; }
 #video-reading-the-diamond { --play-x: 92%; --play-y: 84%; }
-:is(#video-same-load, #video-twelve-volts, #video-thousand-times, #video-radio-message, #video-four-drawings, #video-reading-the-diamond) .lesson-poster span {
+:is(#video-same-load, #video-twelve-volts, #video-thousand-times, #video-radio-message, #video-four-drawings, #video-reading-the-diamond, #video-slope-current, #video-coil-returns-energy) .lesson-poster span {
   inset: var(--play-y) auto auto var(--play-x);
   transform: translate(-50%, -50%);
   width: clamp(2.4rem, 12%, 3.8rem);
@@ -1486,7 +1487,7 @@ body:has(.figure-viewer[open]) {overflow:hidden;}
   gap: 0;
   padding: 0;
 }
-:is(#video-same-load, #video-twelve-volts, #video-thousand-times, #video-radio-message, #video-four-drawings, #video-reading-the-diamond) .lesson-poster svg { width: 46%; height: 46%; }
+:is(#video-same-load, #video-twelve-volts, #video-thousand-times, #video-radio-message, #video-four-drawings, #video-reading-the-diamond, #video-slope-current, #video-coil-returns-energy) .lesson-poster svg { width: 46%; height: 46%; }
 .prose .lesson-status { margin: 0; padding: .85rem 1.2rem; background: #fff4d7; color: #563719; }
 .lesson-captions:not([hidden]) {
   display: grid;

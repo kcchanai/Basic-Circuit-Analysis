@@ -3,6 +3,20 @@ import fs from "node:fs";
 // Each lesson has one full player. Other sections link to that same player.
 const source = (file) => new URL("./assets/videos/" + file, import.meta.url);
 const placement = {
+  "slope-current": [
+    "chapter",
+    6,
+    "capacitors-and-electric-field-energy",
+    "try-slope-current",
+    "Scout has lost the current trace. Sketch it as the voltage rises, falls and holds steady at 1 V."
+  ],
+  "coil-returns-energy": [
+    "chapter",
+    6,
+    "worked-example--a-falling-inductor-current-returns-energy",
+    "try-coil-returns-energy",
+    "Kit reads a negative voltage while the coil current is positive. Follow Jo around the closed loop and decide which element receives energy."
+  ],
   "equate-inputs": [
     "chapter",
     5,
@@ -272,6 +286,67 @@ const placement = {
 };
 // Original shorts use a cast, a visual transcript and an optional follow-up.
 const shorts = {
+  "slope-current": {
+    "order": -1,
+    "style": "retro-vector",
+    "format": "Retro vector",
+    "action": "Try a faster voltage drop",
+    "followUp": "At 2 ms, compare the voltage just before and just after the corner. Which feature of the voltage trace explains the change in current?",
+    "credit": "ElevenLabs AI voice. Harry plays Scout.",
+    "predictFirst": true,
+    "replays": [
+      "Replay the flat segment"
+    ],
+    "visuals": {
+      "1": "The upper plate of the 2 µF capacitor is marked +. The reference arrow for current points into this plate.",
+      "2": "The display shows i = C × slope. For each straight segment the slope is the voltage change divided by the elapsed time.",
+      "3": "A vertical cursor lines up the two plots. Voltage rises from 1 V to 3 V between 0 and 2 ms.",
+      "5": "The current trace is horizontal at +2 mA throughout the rise.",
+      "6": "The two voltage segments meet at 3 V at 2 ms. The upward slope gives way to a downward slope.",
+      "7": "From 2 to 6 ms the voltage falls from 3 V to 1 V. Its slope is −2 V / 4 ms = −0.5 V/ms.",
+      "8": "The current changes from +2 mA just before 2 ms to −1 mA just after. It now flows out of the upper plate.",
+      "9": "The voltage stays at 1 V from 6 to 8 ms. A question mark covers the corresponding interval on the current graph.",
+      "11": "The cursor moves along the 1 V plateau. Directly below it, the current trace follows the 0 mA axis.",
+      "12": "At 1 V the upper plate still holds +2 µC of charge.",
+      "13": "The dashed violet line shows the same fall from 3 V to 1 V in half the time."
+    },
+    "experiment": [
+      "What if the voltage drops twice as fast?",
+      "Keep the 2 µF capacitor and the same current arrow. Let the voltage fall in a straight line from 3 V to 1 V in 2 ms instead of 4 ms. Predict the sign and magnitude of the current.",
+      "The slope is (1 V − 3 V) / 2 ms = −1 V/ms. Multiplying by 2 µF gives −2 mA. The same 4 µC leaves the upper plate in half the time, so the current doubles in magnitude."
+    ]
+  },
+  "coil-returns-energy": {
+    "order": 1,
+    "style": "blender",
+    "format": "Blender 3D",
+    "action": "Shorten the pulse",
+    "followUp": "Keep the probes fixed. Explain how the current can still flow downward while its magnitude and the coil’s stored energy both decrease.",
+    "credit": "ElevenLabs AI voices. Roger plays Kit and Bella plays Jo.",
+    "predictFirst": true,
+    "replays": [
+      "Replay the power question",
+      "Replay the energy question"
+    ],
+    "visuals": {
+      "1": "The red probe stays on P at the top of the coil. The black probe stays on node 0 below it. Kit reads the voltage at P relative to 0.",
+      "2": "The 30 mH winding has a downward current reference from P to 0. Its initial reading is +120 mA.",
+      "3": "The highlighted path goes down the coil, along the bottom rail, up through the source and back to P on the top rail.",
+      "4": "The 0.90 V source has its positive terminal at the bottom. For 2 ms the voltage at P relative to node 0 is −0.90 V.",
+      "5": "The coil’s current arrow enters the terminal marked + for its voltage reference. The signed absorbed power is p = vi.",
+      "7": "At the start, (−0.90 V) × (+120 mA) = −108 mW. The negative sign means the coil delivers power.",
+      "9": "The display changes to a current plot with time in milliseconds. Its initial point is +120 mA.",
+      "10": "The slope is −0.90 V / 0.030 H = −30 A/s. Over 2 ms the current changes by −60 mA.",
+      "11": "The graph ends at +60 mA, above the zero line. The current direction is unchanged.",
+      "13": "One of four equal squares remains lit. The stored energy is proportional to the square of the current.",
+      "14": "The energy bars show 216 µJ at the start and 54 µJ at the end. The source receives the difference of 162 µJ."
+    },
+    "experiment": [
+      "What if Jo stops the pulse after 1 ms?",
+      "Start again at +120 mA in the 30 mH coil. Hold the same −0.90 V across the coil for just 1 ms. What current remains, and which way does it flow?",
+      "The voltage and inductance are unchanged, so the slope stays at −30 A/s. In 0.001 s the current changes by −0.030 A, or −30 mA. Adding that change to +120 mA leaves +90 mA, still flowing downward from P to node 0."
+    ]
+  },
   "equate-inputs": {
     "order": -2,
     "style": "cyberpunk",

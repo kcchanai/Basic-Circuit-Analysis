@@ -124,6 +124,12 @@ def run(browser, base, width, shots, only=None):
                 "#video-sensor-rescue", "#video-two-sensors",
             ]
             assert styles == ["cyberpunk", "motion-comic", "anime", "retro-vector", "cel"]
+        if chapter == 6:
+            # The teaching sequence is 6.1, 6.4, 6.3, 6.2.
+            assert viewing_order[chapter] == [
+                "#video-slope-current", "#video-frozen-switch", "#video-energy-deposit", "#video-coil-returns-energy",
+            ]
+            assert styles == ["retro-vector", "pixel", "steampunk-airship", "blender"]
     urls = menu.locator(".video-index-item").evaluate_all("els=>els.map(e=>e.href)")
     assert len(set(urls)) == len(CLIPS)
     if shots:
@@ -211,7 +217,12 @@ def run(browser, base, width, shots, only=None):
                 expect(exercise.locator(f'a[href="#{dest}"]')).to_have_count(1)
                 expect(page.locator("#" + dest)).to_have_count(1)
             assert exercise.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+        if clip["id"] == "slope-current":
+            expect(captions).to_contain_text("is the current positive, negative, or zero?")
+        if clip["id"] == "coil-returns-energy":
+            expect(captions).to_contain_text("Is the coil absorbing energy, or giving it back?")
         check_answer = {
+            "slope-current": "gives −2 mA",
             "equate-inputs": "positive rail, +5 V",
             "output-direction": "−1.80 V",
             "radio-message": "220 μC",
@@ -226,6 +237,7 @@ def run(browser, base, width, shots, only=None):
             assert exercise.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
         if "secondPause" in clip:
             replay, question, answer = {
+                "coil-returns-energy": ("Replay the energy question", "Does that mean half the energy is left?", "+90 mA"),
                 "two-sensors": ("Replay the sensor swap", "Will the output be positive, negative, or zero?", "−0.12 V"),
                 "thousand-times": ("Replay the conversion factor", "Which unit goes on the bottom?", "0.0025 A"),
                 "twelve-volts": ("Replay the lead drop", "How many volts drop along the lead?", "Kit reads +8.0 V"),
