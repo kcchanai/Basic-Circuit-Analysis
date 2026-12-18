@@ -3,6 +3,27 @@ import fs from "node:fs";
 // Each lesson has one full player. Other sections link to that same player.
 const source = (file) => new URL("./assets/videos/" + file, import.meta.url);
 const placement = {
+  "equate-inputs": [
+    "chapter",
+    5,
+    "ideal-op-amps",
+    "try-equate-inputs",
+    "Lea opens a switch in the feedback path. Will the two inputs still have the same voltage?"
+  ],
+  "output-direction": [
+    "chapter",
+    5,
+    "inverting-an-input-signal",
+    "try-output-direction",
+    "Kai and Mika connect one positive signal to two amplifiers. Trace the wire from the sensor in each drawing. Which output goes negative?"
+  ],
+  "two-sensors": [
+    "chapter",
+    5,
+    "subtract-two-measurements",
+    "try-two-sensors",
+    "Noa has two light sensors and one recorder. Which calculation would give zero whenever both sensors see the same light?"
+  ],
   "thousand-times": [
     "chapter",
     1,
@@ -251,6 +272,85 @@ const placement = {
 };
 // Original shorts use a cast, a visual transcript and an optional follow-up.
 const shorts = {
+  "equate-inputs": {
+    "order": -2,
+    "style": "cyberpunk",
+    "format": "Cyberpunk console",
+    "action": "Reverse the input",
+    "followUp": "With the switch open, trace the path from the source to N. What fixes the voltage at N now?",
+    "credit": "ElevenLabs AI voice. Bella plays Lea.",
+    "predictFirst": true,
+    "visuals": {
+      "1": "The upper input N carries the minus sign. The lower input P carries the plus sign and connects to ground.",
+      "3": "The return path runs from the output through the switch and the 48 kΩ feedback resistor to N.",
+      "4": "A rise at the output raises N while P stays at zero. The difference P − N shrinks.",
+      "6": "With the switch closed, the inverting gain is −48 kΩ ÷ 12 kΩ = −4.",
+      "7": "A +0.10 V signal requires −0.40 V at the output.",
+      "8": "The −0.40 V reading lies between the supply limits of −5 V and +5 V.",
+      "9": "The switch opens in the upper branch. The signal source is still connected to N through 12 kΩ.",
+      "11": "The current in the input resistor is zero. Both ends of that resistor now read +0.10 V.",
+      "12": "P − N = 0 V − 0.10 V. The output reaches the −5 V limit."
+    },
+    "experiment": [
+      "Which supply limit will the output reach?",
+      "Keep the switch open and P grounded. Change the signal from +0.10 V to −0.10 V. Find N first, then use the sign of P − N to predict the output.",
+      "The ideal input draws no current, so the 12 kΩ resistor drops 0 V. N follows the source to −0.10 V. Now P − N = 0 V − (−0.10 V) = +0.10 V. The output reaches the positive rail, +5 V."
+    ]
+  },
+  "output-direction": {
+    "order": -1,
+    "style": "motion-comic",
+    "format": "Motion comic",
+    "action": "Reverse the sensor voltage",
+    "followUp": "The resistor values match. Point to the connection that changes the gain from −4 to +5.",
+    "credit": "ElevenLabs AI voices. Roger plays Kai and Laura plays Mika.",
+    "predictFirst": true,
+    "visuals": {
+      "2": "On the left, the sensor drives the upper (−) input through 12 kΩ. The lower (+) input is grounded.",
+      "3": "On the right, the sensor drives the lower (+) input directly. The 12 kΩ resistor connects the upper (−) input to ground.",
+      "4": "In each drawing the 48 kΩ resistor returns the output to the upper input.",
+      "7": "On the left, current flows from the sensor toward the 0 V junction and then through the feedback resistor toward the output.",
+      "8": "The inverting gain is −48 kΩ ÷ 12 kΩ = −4.",
+      "10": "On the right, the 12 kΩ resistor takes 12/(48 + 12) = 1/5 of the output voltage.",
+      "11": "The feedback divider must deliver the full input voltage at its tap. The output therefore has to be five times the input.",
+      "12": "The left output reads −4 × (+0.36 V) = −1.44 V.",
+      "13": "The right output reads +5 × (+0.36 V) = +1.80 V. Both outputs are within the ±5 V limits."
+    },
+    "experiment": [
+      "What if the sensor goes negative?",
+      "Apply −0.36 V to both circuits. Keep the resistors and ±5 V supplies unchanged. Predict the sign of each output before calculating its value.",
+      "The left circuit reverses the sign. Its output is (−4) × (−0.36 V) = +1.44 V. The right circuit preserves the sign. Its output is (+5) × (−0.36 V) = −1.80 V. Both stay within the supply limits."
+    ]
+  },
+  "two-sensors": {
+    "order": 1,
+    "style": "cel",
+    "format": "Cel shading",
+    "action": "Raise both readings",
+    "followUp": "After Noa swaps the connections, identify the reading on the lower branch. Which reading gets subtracted from it?",
+    "credit": "ElevenLabs AI voice. Sarah plays Noa.",
+    "predictFirst": true,
+    "replays": [
+      "Replay the equal light test",
+      "Replay the sensor swap"
+    ],
+    "visuals": {
+      "1": "Orange reads 1.20 V and blue reads 1.24 V.",
+      "3": "The recorder should read zero for two equal readings, even in bright light.",
+      "5": "Orange enters the upper branch toward the (−) input. Blue enters the lower branch toward the (+) input.",
+      "6": "Each resistor pair has the same ratio, 36 kΩ ÷ 12 kΩ = 3.",
+      "7": "The output is three times the difference between the source voltages, taken as lower minus upper.",
+      "8": "The original difference is 1.24 V − 1.20 V = +0.04 V.",
+      "9": "The recorder reads +0.12 V.",
+      "10": "The blue plug moves to the upper branch and the orange plug moves to the lower branch.",
+      "12": "The new reading is 3 × (1.20 V − 1.24 V) = −0.12 V."
+    },
+    "experiment": [
+      "What if both sensors get brighter?",
+      "Leave the plugs swapped. The upper source reads 1.24 V and the lower source reads 1.20 V. Raise each reading by 0.10 V. Predict the new output.",
+      "The lower source now reads 1.30 V and the upper source reads 1.34 V. The output is 3 × (1.30 V − 1.34 V) = −0.12 V. The equal increases cancel in the subtraction, so the recorder reading stays the same."
+    ]
+  },
   "thousand-times": {
     "order": -0.5,
     "style": "motion-comic",
@@ -1111,6 +1211,12 @@ export function attachVideos(item, body, chapters, labs, relative, esc) {
   if (item.kind === "chapter" && item.number === 4) {
     body = insert(body, "worked-supernode--a-floating-voltage-source",
       '<p class="video-reference"><a href="#video-source-between-unknowns">Watch Mika trace the supernode in A Source Between Unknowns</a> · 1:49</p>', true);
+  }
+  if (item.kind === "chapter" && item.number === 5) {
+    body = insert(body, "open-the-feedback-path-and-predict-the-output-rail",
+      '<p class="video-reference"><a href="#video-equate-inputs">Watch Lea open the feedback switch</a> and compare the voltage at N before and after.</p>', true);
+    body = insert(body, "preserve-polarity-or-buffer-a-sensor",
+      '<p class="video-reference"><a href="#video-output-direction">Compare the two amplifiers with Kai and Mika</a>. Follow the sensor wire in the right-hand drawing.</p>', true);
   }
   const more = related[item.kind + "-" + item.number];
   if (more) {

@@ -118,6 +118,12 @@ def run(browser, base, width, shots, only=None):
         if chapter == 4:
             ids = cards.evaluate_all("cards=>cards.map(c=>c.hash)")
             assert ids == ["#video-how-many-node-equations", "#video-two-arrows", "#video-moving-ground", "#video-source-between-unknowns", "#video-same-load", "#video-circuit-illusion", "#video-load-see"]
+        if chapter == 5:
+            assert viewing_order[chapter] == [
+                "#video-equate-inputs", "#video-output-direction", "#video-impossible-elevator",
+                "#video-sensor-rescue", "#video-two-sensors",
+            ]
+            assert styles == ["cyberpunk", "motion-comic", "anime", "retro-vector", "cel"]
     urls = menu.locator(".video-index-item").evaluate_all("els=>els.map(e=>e.href)")
     assert len(set(urls)) == len(CLIPS)
     if shots:
@@ -206,6 +212,8 @@ def run(browser, base, width, shots, only=None):
                 expect(page.locator("#" + dest)).to_have_count(1)
             assert exercise.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
         check_answer = {
+            "equate-inputs": "positive rail, +5 V",
+            "output-direction": "−1.80 V",
             "radio-message": "220 μC",
             "four-drawings": "3 mW",
             "reading-the-diamond": "current-controlled voltage source (CCVS)",
@@ -218,6 +226,7 @@ def run(browser, base, width, shots, only=None):
             assert exercise.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
         if "secondPause" in clip:
             replay, question, answer = {
+                "two-sensors": ("Replay the sensor swap", "Will the output be positive, negative, or zero?", "−0.12 V"),
                 "thousand-times": ("Replay the conversion factor", "Which unit goes on the bottom?", "0.0025 A"),
                 "twelve-volts": ("Replay the lead drop", "How many volts drop along the lead?", "Kit reads +8.0 V"),
                 "choose-the-recorder": ("Replay the battery challenge", "Will our recorder still pass?", "5.71 V"),

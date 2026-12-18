@@ -1,0 +1,113 @@
+WEBVTT
+
+00:00:02.546 --> 00:00:05.571
+[Noa] The sun's going down
+at our school weather station.
+
+00:00:05.616 --> 00:00:09.551
+Two matching light sensors,
+but just one recorder channel.
+
+00:00:09.596 --> 00:00:12.811
+The orange sensor reads
+one point two zero volts.
+
+00:00:12.856 --> 00:00:15.811
+The blue one reads one
+point two four volts.
+
+00:00:15.856 --> 00:00:19.111
+I want to know which side is brighter,
+and by how much.
+
+00:00:19.156 --> 00:00:22.331
+When both sides are equally bright,
+I want zero.
+
+00:00:22.376 --> 00:00:24.891
+Should I add the two readings
+with positive weights,
+
+00:00:24.936 --> 00:00:31.733
+or take their difference?
+
+00:00:31.844 --> 00:00:33.049
+Take the difference.
+
+00:00:33.094 --> 00:00:36.399
+Two equal positive readings
+would still add up to something.
+
+00:00:36.444 --> 00:00:38.599
+Subtract them and they cancel.
+
+00:00:38.644 --> 00:00:40.549
+Here's my difference amplifier.
+
+00:00:40.594 --> 00:00:43.919
+Orange feeds the upper resistor,
+toward the minus input.
+
+00:00:43.964 --> 00:00:47.179
+Blue feeds the lower one,
+toward the plus input.
+
+00:00:47.224 --> 00:00:49.019
+Look at the two resistor pairs.
+
+00:00:49.064 --> 00:00:52.909
+Thirty-six divided by twelve is three,
+on both sides.
+
+00:00:52.954 --> 00:00:55.639
+Those matching ratios
+give us a simple rule.
+
+00:00:55.684 --> 00:00:58.569
+Take the lower signal
+minus the upper signal.
+
+00:00:58.614 --> 00:01:01.489
+Then multiply that whole
+difference by three.
+
+00:01:01.534 --> 00:01:04.339
+One point two four minus
+one point two zero
+
+00:01:04.384 --> 00:01:07.399
+is positive zero point zero four volts.
+
+00:01:07.444 --> 00:01:11.879
+Triple it, and the recorder sees
+positive zero point one two volts.
+
+00:01:11.924 --> 00:01:14.739
+Now I'll swap just the two
+sensor connections.
+
+00:01:14.784 --> 00:01:16.429
+The light hasn't changed.
+
+00:01:16.474 --> 00:01:24.767
+Will the output be positive,
+negative, or zero?
+
+00:01:24.918 --> 00:01:28.843
+Negative. Now we subtract the larger
+reading from the smaller one.
+
+00:01:28.888 --> 00:01:33.633
+Same size, opposite sign.
+Minus zero point one two volts.
+
+00:01:33.678 --> 00:01:34.983
+One last test.
+
+00:01:35.028 --> 00:01:37.323
+If both readings rise
+by the same amount,
+
+00:01:37.368 --> 00:01:43.760
+does the output change?
+Explain your prediction.

@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:02.586 --> 00:00:06.391
+[Lea] My console says these two
+inputs have the same voltage.
+
+00:00:06.436 --> 00:00:08.890
+But what happens if I open this switch?
+
+00:00:08.986 --> 00:00:10.521
+Meet the op amp.
+
+00:00:10.566 --> 00:00:14.321
+N is the minus input.
+P is the plus input.
+
+00:00:14.366 --> 00:00:17.801
+P is grounded,
+so it stays at zero volts.
+
+00:00:17.846 --> 00:00:21.221
+Ideally,
+no current enters either input pin.
+
+00:00:21.266 --> 00:00:24.061
+That does not mean
+the voltages have to match.
+
+00:00:24.106 --> 00:00:25.941
+First, trace the loop.
+
+00:00:25.986 --> 00:00:29.181
+The output comes back to N
+through this resistor.
+
+00:00:29.226 --> 00:00:31.251
+Imagine nudging the output up.
+
+00:00:31.296 --> 00:00:33.831
+N rises. P stays put.
+
+00:00:33.876 --> 00:00:37.951
+That shrinks P minus N
+and pushes the output back down.
+
+00:00:37.996 --> 00:00:39.851
+That’s negative feedback.
+
+00:00:39.896 --> 00:00:42.721
+Now check whether the output
+has room to move.
+
+00:00:42.766 --> 00:00:46.211
+With the switch closed,
+try equal input voltages.
+
+00:00:46.256 --> 00:00:49.831
+This inverting amplifier
+has a gain of minus four.
+
+00:00:49.876 --> 00:00:52.821
+Our input is positive
+zero point one volts.
+
+00:00:52.866 --> 00:00:54.731
+Multiply by minus four.
+
+00:00:54.776 --> 00:00:58.271
+The output needs to be negative
+zero point four volts.
+
+00:00:58.316 --> 00:01:01.441
+That fits between negative
+five and positive five.
+
+00:01:01.486 --> 00:01:03.940
+The loop can hold N at zero.
+
+00:01:04.026 --> 00:01:05.571
+Now I’ll open the switch.
+
+00:01:05.616 --> 00:01:14.400
+Does N stay at zero,
+or rise to the input voltage?
+
+00:01:14.621 --> 00:01:17.556
+It rises. There’s no path
+through the open switch,
+
+00:01:17.601 --> 00:01:19.856
+and no current enters the pin.
+
+00:01:19.901 --> 00:01:23.056
+So there’s no voltage drop
+across the input resistor.
+
+00:01:23.101 --> 00:01:26.306
+N is now positive zero point one volts.
+
+00:01:26.351 --> 00:01:28.406
+P minus N is negative.
+
+00:01:28.451 --> 00:01:31.876
+With the loop broken,
+the output runs to the negative rail.
+
+00:01:31.921 --> 00:01:34.446
+That’s minus five volts in our model.
+
+00:01:34.491 --> 00:01:37.006
+Try reversing just the input voltage.
+
+00:01:37.051 --> 00:01:38.456
+Leave the switch open.
+
+00:01:38.501 --> 00:01:44.760
+Which rail will the output reach,
+and why?

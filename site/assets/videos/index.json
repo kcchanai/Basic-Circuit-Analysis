@@ -769,5 +769,83 @@
       70.598,
       77.508
     ]
+  },
+  {
+    "id": "equate-inputs",
+    "youtube": "-Cn_2DAhi5o",
+    "slug": "36-ch05-equate-inputs",
+    "title": "Can We Equate the Inputs?",
+    "seconds": 105,
+    "replay": 63.6,
+    "pause": 69.4,
+    "parts": [
+      2.586,
+      8.986,
+      17.846,
+      24.106,
+      29.226,
+      37.996,
+      42.766,
+      49.876,
+      58.316,
+      64.026,
+      74.621,
+      79.901,
+      86.351,
+      94.491
+    ]
+  },
+  {
+    "id": "output-direction",
+    "youtube": "iIgvWxQ0gsQ",
+    "slug": "37-ch05-output-direction",
+    "title": "Which Way Does the Output Move?",
+    "seconds": 104,
+    "replay": 32.78,
+    "pause": 40.2,
+    "parts": [
+      2.606,
+      10.076,
+      14.906,
+      20.756,
+      27.846,
+      33.156,
+      45.411,
+      50.591,
+      57.301,
+      62.851,
+      69.361,
+      75.201,
+      81.281,
+      88.341,
+      94.301
+    ]
+  },
+  {
+    "id": "two-sensors",
+    "youtube": "gkwmhTbVXXw",
+    "slug": "38-ch05-two-sensors",
+    "title": "Two Sensors, One Reading",
+    "seconds": 104,
+    "replay": 22.02,
+    "pause": 26.733333,
+    "secondReplay": 76.128,
+    "secondPause": 79.766667,
+    "parts": [
+      2.546,
+      9.596,
+      15.856,
+      22.376,
+      31.844,
+      38.644,
+      47.224,
+      52.954,
+      61.534,
+      67.444,
+      71.924,
+      76.474,
+      84.918,
+      93.678
+    ]
   }
 ]
