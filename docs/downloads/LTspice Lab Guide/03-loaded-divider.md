@@ -53,6 +53,10 @@ Choose **File → New Schematic** and save the blank sheet as **w03-build.asc** 
 
 ## Sustainability design note on standby power
 
+**What would the school do without you?** It plans to use two 1.5 kΩ resistors. The 3 kΩ pair is your alternative, even though you simulate it first. A footprint includes the energy the circuit uses. Your **projected handprint** is the extra benefit the school could gain by acting on your advice compared with its original plan.
+
+[What’s Your Handprint?](https://youtu.be/Ym1wzPpfPok) (1:22) and [One Circuit, Two Answers](https://youtu.be/aGmkkRHY33w) (1:07) illustrate the decision. Both have English captions. In the second story, a lower-energy circuit meets one station’s voltage requirement and misses another’s. Use the values below for your own decision.
+
 The school can leave this sensor divider energized between readings. Would you spend more battery energy to keep its loaded output closer to the intended **4.50 V**? Choose one design priority before the comparison. Two possible targets are **at most 0.40 Wh in 24 hours** for this branch or **no more than 15% voltage error** with the sensor connected.
 
 **A unit check.** Volts times milliamperes gives milliwatts. Multiply by hours to get milliwatt-hours and divide by 1,000 for watt-hours. Compare both designs with the same unloaded midpoint as your voltage reference.
@@ -61,6 +65,10 @@ The school can leave this sensor divider energized between readings. Would you s
 2. **Measure both designs.** For each loaded pair, record **V(out)** relative to ground and the **total current delivered by the supply**. With V1 positive at S, LTspice reports `I(V1)` into the source’s positive terminal. Use $I_{\rm draw}=-I(V1)$ for the current supplied to the divider and sensor. You can also read the top-resistor current directed from S toward OUT.
 3. **Compare accuracy and energy.** For each pair, divide the magnitude of the difference between the measured output and 4.50 V by 4.50 V, then multiply by 100 for percent error. With current in amperes, the power drawn is $P=(9\,\mathrm{V})I_{\rm draw}$ in watts. Multiply by **24 h** to get **Wh**, assuming the branch stays connected all day. This estimate covers the divider and its sensor load.
 4. **Recommend a pair for the school.** Put one row per pair in your existing Part B table. Label output (V), supply draw (mA), error (%) and daily energy (Wh). Name your priority, show a sample calculation, and use your measured results to explain what the school gains and gives up with your choice.
+
+**Use three sentences for your recommendation.** First, name the school’s plan, your prediction and your chosen criterion. Next, compare the two voltage errors and subtract the alternative’s daily energy from the plan’s daily energy in Wh. Finally, tell the school whether your measurements confirmed or changed your advice, what the trade-off is and what a technician should check over 24 hours.
+
+Both choices can earn full credit. Keeping the original plan gives zero additional saving from this change. If the school switches, the saving is still a projection until someone verifies it under comparable conditions. Your calculation covers this branch during operation.
 
 **Grading.** Include this note in your Lab 3 PDF. It is worth 5% of the course grade. Earn one point each for a design criterion, measured evidence, a calculated comparison with units, an explanation of the trade-off and a justified recommendation.
 

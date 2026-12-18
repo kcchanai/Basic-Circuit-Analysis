@@ -1572,7 +1572,7 @@ export function attachVideos(item, body, chapters, labs, relative, esc) {
     body = insert(
       body,
       id,
-      `<p class="video-reference"><a href="${href}"><span aria-hidden="true">▶</span> ${clip.shortFilm ? "Optional Circuit Break · " : ""}${esc(clip.title)}</a> · ${clip.runtime}</p>`,
+      `<p class="video-reference"><a href="${href}"><span aria-hidden="true">▶</span> ${clip.shortFilm ? "Circuit Break · " : ""}${esc(clip.title)}</a> · ${clip.runtime}</p>`,
     );
   }
   return { body, local };

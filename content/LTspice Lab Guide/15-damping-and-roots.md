@@ -75,6 +75,8 @@ Choose **File → New Schematic** and save the blank sheet as **w15-build.asc** 
 
 ## Sustainability design note · Damping and loss
 
+**What would change for the school?** Label one of your two runs as the current plan and the other as your proposed change. Keep the source, starting conditions and settling criterion the same. In your recommendation, compare the first 4 ms of resistor energy as planned loss minus alternative loss in µJ. A negative difference means the alternative dissipates more during that interval. Explain what evidence you would still need to claim a whole-day saving.
+
 Choose a damping resistor for the school station’s wake-up circuit using the same Part B sweep. Choose two resistances and use the same settling band around 12 mA for both. For example, a 2% band runs from 11.76 to 12.24 mA. Read when each curve enters the band and stays there.
 
 1. Compare heat dissipated in the two resistors over the **first 4 ms**. The node voltage is the drop across R and its instantaneous absorbed power is $v_A^2/R$. Add the directive below to your schematic and rerun. In the **SPICE Error Log**, match each step number to its resistance. The integral is energy in joules. Report both values in µJ.

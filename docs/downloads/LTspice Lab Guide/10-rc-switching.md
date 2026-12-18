@@ -62,6 +62,8 @@ Choose **File → New Schematic** and save the blank sheet as **w10-build.asc** 
 
 ## Sustainability design note on energy and response time
 
+**What can you promise the school?** Treat 470 nF as its plan and 940 nF as the alternative. Keep the same resistance and signal. Use your design note to explain whether the test changed your recommendation. Energy stored at one voltage is a snapshot. To estimate daily supply energy, you would need the operating cycle and the power drawn from the supply over time.
+
 The school is choosing the input filter for a sensor channel. Which matters more for that channel, following changes quickly or suppressing a 20 Hz disturbance? Choose a target before comparing runs. For example, the output should reach 63.2% of a new level **within 6 ms**, or the filter should pass **at most 70%** of a 20 Hz disturbance’s amplitude.
 
 **Algebra guide for the design note.** With zero initial voltage, the transform replaces the time derivative by multiplication by $s$. Multiply the node equation by $R$ and group the output terms to get $V_i(s)-(1+sRC)V_o(s)=0$. For the step, the identity $1/[s(1+s\tau)]=1/s-1/(s+1/\tau)$ separates the constant and decaying parts. For the frequency check, $j^2=-1$ and the magnitude of $1+jx$ is $\sqrt{1+x^2}$. Use ohms and farads so that $RC$ is in seconds.

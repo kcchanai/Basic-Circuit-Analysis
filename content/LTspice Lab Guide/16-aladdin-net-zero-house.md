@@ -42,11 +42,17 @@ Follow the workbook tutorial to sign in, open the AI Assistant, generate a house
 
 ## Part III · Explain your design decision
 
-Complete the workbook’s Report section. Write your recommendation for a project lead who hasn’t seen your model. Name the change you would keep and give the before-and-after annual net use in kWh from two of your runs. In the same reflection, explain what you learned and where your judgment and the AI’s suggestions differed. Keep your model saved so you can revisit the design. The workbook’s in-app sharing option applies if your instructor provides a class code.
+**Test your advice for the homeowner.** Use two of your existing runs that differ in one feature. Identify what the homeowner would have done without your advice. Treat that as the baseline and keep weather, occupancy and other settings fixed. Refer to the prediction you made in Part II.
+
+In the existing reflection, show both signed annual balances and subtract the alternative from the baseline in kWh per year. Check the distance of each balance from zero separately. A larger surplus can lower the signed balance while moving the house farther from net zero.
+
+Explain who would pay for the change and who would benefit. Did the trial lead you to revise or defend your advice? If the homeowner already planned the same change, your additional handprint is zero. Otherwise, describe a projected operating benefit and say how you would check it after installation. The two simulations alone cannot demonstrate an actual saving.
+
+Write for a project lead who has not seen your model. In the same workbook reflection, explain what you learned and where your judgment and the AI’s suggestions differed. Keep your model saved so you can revisit the design. Use the in-app sharing option only if your instructor provides a class code.
 
 ## Submit your workbook
 
-Export your completed workbook, including its worksheet and reflection, as **one PDF** named `ECE211_Lab16_Lastname.pdf`. In Google Docs, choose **File → Download → PDF Document**. Reopen the PDF and make sure your entries and kWh values are legible. Submit this PDF in the Week 16 Lamakū lab assignment by **Wednesday, May 5, 2027, at 11:55 p.m. HST**. The report in Part III is your lab report.
+Export your completed workbook, including its worksheet and reflection, as **one PDF** named `ECE211_Lab16_Lastname.pdf`. In Google Docs, choose **File → Download → PDF Document**. Reopen the PDF and make sure your entries and kWh values are legible. Submit this PDF in the Week 16 Lamakū lab assignment by **Sunday, May 9, 2027, at 11:55 p.m. HST**. The submission link closes at that time. The report in Part III is your lab report.
 
 [Return to the semester outline](00-semester-outline.md)
 

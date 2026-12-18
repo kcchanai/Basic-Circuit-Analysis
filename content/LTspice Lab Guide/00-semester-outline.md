@@ -14,6 +14,8 @@ Weeks 1–15 pair a supplied LTspice schematic with a circuit you draw yourself.
 
 **One design case across Weeks 1–15.** A Hawaiʻi school wants a battery-powered station that can track heat at two locations. Your circuits model individual parts of that station. Each week starts with a question the school team could answer using that lab’s measurements. Three short design notes go in their regular lab PDFs, each worth 5% of the course grade. In [Week 3](03-loaded-divider.md#sustainability-design-note-on-standby-power), weigh standby energy against sensor accuracy. In [Week 10](10-rc-switching.md#sustainability-design-note-on-energy-and-response-time), weigh filtering against response time. In [Week 15](15-damping-and-roots.md#sustainability-design-note--damping-and-loss), weigh settling time against resistor heating. In Week 16, use the Aladdin workbook to make a recommendation at the scale of a house.
 
+**What difference could your advice make?** In Engineering for One Planet (EOP), consider who benefits from a design, who pays and which requirements must still be met. Start with the short Circuit Break lesson in your weekly guide or use its transcript. Predict a result, test it and use the measurement to decide whether you would change your advice. In the Week 3 Handprint activity, compare your recommendation with the school’s existing plan. Use that same reasoning in Weeks 10 and 15 and in the homeowner’s Week 16 workbook. No separate video reports are due.
+
 ## Exam schedule
 
 | Exam | When | Material introduced | What students demonstrate |
@@ -128,7 +130,7 @@ Identify the starter’s series and parallel damping curves and extract a decay 
 
 Carry your station design experience into a new assignment on a building-energy team. A project lead wants to know which change you recommend for a house and what the model predicts it will save over a year. Build a house in Aladdin, change one feature at a time and compare your results with the automated sweep. Use two annual energy readings to support your recommendation in the workbook’s report. [Aladdin unit and student workbook](https://intofuture.org/aladdin-gencad-house-unit.html)
 
-**Learning outcome.** Use annual energy data in kWh to evaluate a design choice and the assistant’s advice. Submit your completed workbook as one PDF in Lamakū by **Wednesday, May 5 at 11:55 p.m. HST**.
+**Learning outcome.** Use annual energy data in kWh to evaluate a design choice and the assistant’s advice. Submit your completed workbook as one PDF in Lamakū by **Sunday, May 9 at 11:55 p.m. HST**.
 
 ## Using the starter files
 
