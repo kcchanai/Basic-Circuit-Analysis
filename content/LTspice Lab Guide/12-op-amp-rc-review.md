@@ -4,11 +4,11 @@
 
 **Hawaiʻi school monitoring station.** A sensor trace can look flat because the amplifier has clipped or can look slow because a capacitor is charging. Use the two familiar plots to identify one sign of each behavior as you prepare for Exam 2.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+Allow about **20 minutes** after setup. Spend 10–15 minutes on both parts and use the rest for your PDF and upload. [Open the report template](#pdf-lab-report) first. Fill it in as you go. [Writing options](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
 
-Bloom’s revised taxonomy is a framework for organizing educational goals and learning objectives by **cognitive complexity**, from recalling a circuit law to designing an experiment. My goal is for you to work at the **three highest levels**. You’ll analyze how a circuit works, evaluate a claim against your measurements, and create a test or explanation of your own. Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+Bloom’s revised taxonomy groups learning goals by how much thinking they require. Aim for the top three levels. Analyze the circuit, evaluate your prediction and create an explanation from the evidence. **The prompts below are optional thinking aids.**
 
 ![Six-tier pyramid of Bloom’s revised taxonomy. At the base, Remember brings facts or definitions to mind (recall, recognize, list). Understand puts an idea into your own words (explain, interpret, summarize). Apply uses what you know to solve a problem (use, demonstrate, solve). A bracket marks the upper three tiers. Analyze breaks an idea into parts to find connections (compare, distinguish, relate). Evaluate uses criteria and evidence to judge a claim (check, judge, justify). Create, at the apex, combines ideas to make something new (imagine, design, plan).][blooms-taxonomy-figure]
 
@@ -24,6 +24,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 - Chapter 7 · [Measure the time constant on the voltage trace](../Open%20Textbook/07-first-order-transients.md#measure-the-time-constant-on-the-voltage-trace).
 
 ## Starter files
+
+Choose **one** of these two starters for your check.
 
 - [08-gain-and-rails.asc](starters/08-gain-and-rails.asc) · [saved traces](starters/08-gain-and-rails.plt)
 - [10-capacitor-pulse.asc](starters/10-capacitor-pulse.asc) · [saved traces](starters/10-capacitor-pulse.plt)
@@ -59,10 +61,18 @@ Choose **File → New Schematic** and save the blank sheet as **w12-build.asc** 
 
 ## PDF lab report
 
-Submit **one PDF** named `ECE211_Lab12_Lastname.pdf`, replacing `Lastname` with your last name. Use the [one-page report format](pdf-lab-report-guide.md#one-page-report) to keep this op amp and RC review brief and leave time to study for Exam 2.
+Use **one page**. Copy these lines into your document or write them by hand. Replace the bracketed line with **one screenshot** of your own Part B drawing. Show the labels and values. Explain the reading in the caption. If AI helped draft it, mention its role and one decision you made there.
 
-- **Part A.** Give the amplifier input voltage at clipping and its signed rail voltage. Give the starter RC time constant measured from the 1 ms edge. Mark which reading you checked in LTspice.
-- **Part B.** Insert a screenshot of your own RC circuit with A labeled. Use the caption to give the predicted $RC$ and the measured time the station’s filter takes to reach 0.632 V.
+```text
+Name ___    Date ___    Lab 12 · Exam 2 review · Read two familiar plots
+[My labeled Part B schematic]
+A   Clipping starts at input ___ V. Starter rise time constant ___ ms.
+I ran ___ to check the reading ___ (include units).
+B   Predicted τ ___ ms. Measured time to 0.632 V ___ ms.
+Caption   I measured from ___ to ___ because ___.
+```
+
+Export **one PDF** named `ECE211_Lab12_Lastname.pdf` with your last name. Reopen it to check legibility, submit to **Lab 12** in Lamakū and confirm receipt. Keep your schematic. No additional plots, practice logs or video summaries are due.
 
 [Return to the semester outline](00-semester-outline.md)
 

@@ -147,6 +147,32 @@
   // site/lab-tools.mjs
   var panel = document.querySelector("#lab-visual");
   var week = +panel.dataset.week;
+  for (const block of document.querySelectorAll(".prose pre:has(code.language-text)")) {
+    const report = block.matches("#pdf-lab-report ~ pre");
+    const controls2 = document.createElement("div");
+    controls2.className = "lab-copy";
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.textContent = report ? "Copy report template" : "Copy LTspice directives";
+    const status = document.createElement("span");
+    status.setAttribute("role", "status");
+    controls2.append(copy, status);
+    block.before(controls2);
+    copy.addEventListener("click", async () => {
+      const text = block.textContent.trimEnd();
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = report ? "Copied. Paste into your document." : "Copied. Paste into a SPICE directive.";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(block);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = "Text selected. Use Copy on your device.";
+      }
+    });
+  }
   var ink = "#133843";
   var teal = "#006961";
   var blue = "#295aaf";
@@ -172,7 +198,7 @@
     "div",
     "lab-note",
     panel,
-    week === 16 ? "Use your own Aladdin totals in the workbook. Entries here stay on this page." : week === 1 ? "Use the starter reading or your LTspice run as directed above." : "Use this ideal model to check a prediction. Collect your report measurements and screenshots in LTspice."
+    week === 16 ? "Use your own Aladdin totals in the workbook. Entries here stay on this page." : week === 1 ? "Use the starter reading or your LTspice run as directed above." : "Use this ideal model to check a prediction. Use LTspice for your readings and Part B screenshot."
   );
   function btn(parent, text, fn) {
     const b = element("button", "", parent, text);

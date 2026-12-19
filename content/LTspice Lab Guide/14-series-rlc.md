@@ -1,14 +1,14 @@
 # Week 14 · Where does the energy go in a series RLC loop?
 
-**What you should be able to do.** Distinguish the natural and step responses of a series RLC loop. Use signed loop drops to predict the initial current slope and the final capacitor voltage, then use stored energy to explain the first voltage zero.
+**What you should be able to do.** Compare a series step with a charged loop. Account for energy at the first capacitor voltage zero.
 
 **Hawaiʻi school monitoring station.** After the station’s charged circuit is released, the capacitor voltage first crosses zero. A technician takes this to mean all of the stored energy has been lost. Use your current trace and energy balance to decide whether that interpretation holds.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+Allow about **30 minutes** after studying. Use 5 minutes for A, 12 for B, 8 for your caption and readings, and 5 for the PDF and upload. [Open the report template](#pdf-lab-report) first. Fill it in as you go. [Writing options](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
 
-Bloom’s revised taxonomy is a framework for organizing educational goals and learning objectives by **cognitive complexity**, from recalling a circuit law to designing an experiment. My goal is for you to work at the **three highest levels**. You’ll analyze how a circuit works, evaluate a claim against your measurements, and create a test or explanation of your own. Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+Bloom’s revised taxonomy groups learning goals by how much thinking they require. Aim for the top three levels. Analyze the circuit, evaluate your prediction and create an explanation from the evidence. **The prompts below are optional thinking aids.**
 
 ![Six-tier pyramid of Bloom’s revised taxonomy. At the base, Remember brings facts or definitions to mind (recall, recognize, list). Understand puts an idea into your own words (explain, interpret, summarize). Apply uses what you know to solve a problem (use, demonstrate, solve). A bracket marks the upper three tiers. Analyze breaks an idea into parts to find connections (compare, distinguish, relate). Evaluate uses criteria and evidence to judge a claim (check, judge, justify). Create, at the apex, combines ideas to make something new (imagine, design, plan).][blooms-taxonomy-figure]
 
@@ -24,7 +24,7 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 ## Starter files
 
-- [14a-series-release.asc](starters/14a-series-release.asc) · [saved traces](starters/14a-series-release.plt)
+- Optional example · [14a-series-release.asc](starters/14a-series-release.asc) · [saved traces](starters/14a-series-release.plt)
 - [14b-series-drive.asc](starters/14b-series-drive.asc) · [saved traces](starters/14b-series-drive.plt)
 
 Keep each saved-trace file beside its matching schematic. Open the **.asc** file in LTspice and select **Simulate → Run**. Click a trace name to attach a reading cursor.
@@ -37,10 +37,8 @@ Keep each saved-trace file beside its matching schematic. Open the **.asc** file
 
 *Follow the first zero of the capacitor voltage down to the energy plot. The three energy contributions account for the initial charge through the entire run.*
 
-1. Open **14a-series-release.asc**. The source-free loop has R = 60 Ω, L = 0.25 H, C = 100 µF, $v_C(0)=+4.00$ V and $i_L(0)=0$. Take positive current through R, through L from M to A, then down through C. Use $Ri+v_L+v_C=0$ to predict the initial current slope. Run and read **I(L1)** at the first zero of **V(A)**. Compare $\tfrac12Li_L^2$ there with the starting capacitor energy. Where did the difference go?
-2. Open **14b-series-drive.asc**. With zero initial energy, R = 100 Ω and a 5 V step, use $-V_S+Ri+v_L+v_C=0$ to predict the initial **current** slope $di/dt=v_L/L$ and the final capacitor voltage. Run and compare **V(A)** at 5 ms with $5[1-(1+200t)e^{-200t}]$, using seconds. Explain why the two experiments start with opposite current slopes.
-3. Label the two traces **series natural** and **series step**. In the release, the capacitor supplied the starting energy. In the driven loop, the source is still connected at late times. For each trace, predict the late capacitor voltage and check **V(A)** near the right edge. Use the source history to explain the difference.
-4. Use **File → Save As** on the driven starter to make **w14-endpoint.asc**. Keep C at **100 µF**. Change R to **200 Ω**, L to **1 H** with zero series resistance and the source to `PWL(0 0 1u 2)`. Keep the existing transient command. Compare $\alpha=R/(2L)$ with $\omega_0=1/\sqrt{LC}$ to classify the response. Predict the final capacitor voltage, run, click **A** and read **V(A)** at **100 ms**. At steady DC, what are the current, the resistor drop and the inductor drop? Use these to explain the voltage left across C. A cursor reading at a finite time may differ slightly from the limiting value.
+1. Run **14b-series-drive.asc**. Read **V(A)** at **100 ms** for the 5 V step. The 14a release is an optional example of the source-free loop you will build below.
+2. Choose **File → Save As** to make a working copy. Change only the source to `PWL(0 0 1u 2)` for a 2 V step. Predict the final voltage. Rerun and read **V(A)** at 100 ms. Save both readings for Week 15. At steady DC, the capacitor blocks current, leaving no resistor or coil drop.
 
 [Interactive figure · Stop at the first capacitor-voltage zero](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/14-series-rlc.html#lab-visual)
 
@@ -53,15 +51,24 @@ Choose **File → New Schematic** and save the blank sheet as **w14-build.asc** 
 *The ground at the left and the wire across the bottom provide the closed return. The source of energy is the initial capacitor voltage.*
 
 1. Draw a **closed** rectangular loop. Start at ground, go through **20 Ω** to **M**, through **100m** (L1) to **A**, then through **100u** (C1) back to ground. Set L1’s series resistance to **0**. The wire at the left closes the loop when the external voltage source is zero. Mark positive current down through C1.
-2. Place two separate SPICE directives, `.ic V(A)=3 I(L1)=0` and `.tran 0 35m 1n 5u`. Use the initial capacitor drop and $Ri+v_L+v_C=0$ to predict $v_L(0^+)$ and $di/dt(0^+)$. Calculate the initial stored energy. The charge on C1 supplies all of it.
-3. Run. Plot **V(A)** and **I(C1)**, orienting the capacitor’s first pin at A so a positive reading points downward. Use **V(M,A)** to inspect the drop across the coil. Zoom to the first capacitor-voltage zero. Read its time and the signed series current. Calculate the inductor energy there and subtract it from the initial energy to estimate resistor heat. Expect the zero near 6.3 ms. Explain how the coil still has energy at that instant.
+2. Place `.ic V(A)=3 I(L1)=0` and `.tran 0 35m 1n 5u` as separate directives. With positive current down through C, $Ri+v_L+v_C=0$. At release $i=0$ and $v_C=3$ V. Predict the sign of the current as the capacitor starts to discharge.
+3. Run and plot **V(A)** and **I(C1)**, positive down from A. Zoom to the first voltage zero, near **6.3 ms**. Read the time and signed current. If necessary use `-I(C1)` to align with the downward arrow.
+4. The capacitor started with $CV^2/2=0.45$ mJ. At zero volts its energy is zero. With current in amperes, coil energy $Li^2/2$ in mJ is $50i^2$. Subtract that from 0.45 mJ to get the heat already dissipated.
 
 ## PDF lab report
 
-Submit **one PDF** named `ECE211_Lab14_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
+**One page is enough.** Use a second if the image or note needs space. Copy these lines into your document or write them by hand. Replace the bracketed line with **one screenshot** of your own Part B drawing. Show the labels and values. Explain the reading in the caption. If AI helped draft it, mention its role and one decision you made there.
 
-- **Part A.** Use your chosen clockwise reference to compare the signed initial current slopes of the natural and driven starters. Show the positive-drop KVL sum equal to zero for each. In the same comparison, give the source history and late capacitor voltage of each starter. For your 2 V run, report the damping class, predicted endpoint, 100 ms reading and one circuit reason for that endpoint.
-- **Part B.** Insert a screenshot of your own closed loop showing the initial-condition directive, M and A. Include the capacitor voltage and signed series current on a shared time axis. Mark the first voltage zero. Give its time and current, the initial capacitor energy, and the inductor energy and accumulated resistor heat at that instant. Use the energy balance to explain to the technician how current can still flow at that zero crossing.
+```text
+Name ___    Date ___    Lab 14 · Where does the energy go in a series RLC loop?
+[My labeled Part B schematic]
+A   At 100 ms, 5 V step ___ V and 2 V step ___ V.
+B   Predicted current sign ___. First zero ___ ms, current ___ A.
+At that instant, capacitor 0 mJ, coil ___ mJ, resistor heat ___ mJ.
+Caption   Even at zero capacitor voltage, the circuit ___ because ___.
+```
+
+Export **one PDF** named `ECE211_Lab14_Lastname.pdf` with your last name. Reopen it to check legibility, submit to **Lab 14** in Lamakū and confirm receipt. Keep your schematic. No additional plots, practice logs or video summaries are due.
 
 [Return to the semester outline](00-semester-outline.md)
 

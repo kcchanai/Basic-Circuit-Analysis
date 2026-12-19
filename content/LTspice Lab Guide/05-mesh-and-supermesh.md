@@ -4,11 +4,11 @@
 
 **Hawaiʻi school monitoring station.** Two parts of the station share one branch. A technician can probe that branch only once. Use your two mesh currents to predict the value and direction that a probe there would report.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+Allow about **30 minutes** after studying. Use 5 minutes for A, 12 for B, 8 for your caption and readings, and 5 for the PDF and upload. [Open the report template](#pdf-lab-report) first. Fill it in as you go. [Writing options](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
 
-Bloom’s revised taxonomy is a framework for organizing educational goals and learning objectives by **cognitive complexity**, from recalling a circuit law to designing an experiment. My goal is for you to work at the **three highest levels**. You’ll analyze how a circuit works, evaluate a claim against your measurements, and create a test or explanation of your own. Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+Bloom’s revised taxonomy groups learning goals by how much thinking they require. Aim for the top three levels. Analyze the circuit, evaluate your prediction and create an explanation from the evidence. **The prompts below are optional thinking aids.**
 
 ![Six-tier pyramid of Bloom’s revised taxonomy. At the base, Remember brings facts or definitions to mind (recall, recognize, list). Understand puts an idea into your own words (explain, interpret, summarize). Apply uses what you know to solve a problem (use, demonstrate, solve). A bracket marks the upper three tiers. Analyze breaks an idea into parts to find connections (compare, distinguish, relate). Evaluate uses criteria and evidence to judge a claim (check, judge, justify). Create, at the apex, combines ideas to make something new (imagine, design, plan).][blooms-taxonomy-figure]
 
@@ -20,12 +20,12 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 ## Read first
 
-- Chapter 4 · [Loops and meshes](../Open%20Textbook/04-dc-analysis-methods.md#loops-and-meshes), [Mesh-current method](../Open%20Textbook/04-dc-analysis-methods.md#mesh-current-method), [Known mesh currents and supermeshes](../Open%20Textbook/04-dc-analysis-methods.md#known-mesh-currents-and-supermeshes).
+- Chapter 4 · [Loops and meshes](../Open%20Textbook/04-dc-analysis-methods.md#loops-and-meshes), [Mesh-current method](../Open%20Textbook/04-dc-analysis-methods.md#mesh-current-method), [Dependent sources in mesh-current equations](../Open%20Textbook/04-dc-analysis-methods.md#dependent-sources-in-mesh-current-equations), [Known mesh currents and supermeshes](../Open%20Textbook/04-dc-analysis-methods.md#known-mesh-currents-and-supermeshes), [Choosing between node and mesh equations](../Open%20Textbook/04-dc-analysis-methods.md#choosing-between-node-and-mesh-equations).
 
 ## Starter files
 
 - [04a-dc-network.asc](starters/04a-dc-network.asc)
-- [05-supermesh.asc](starters/05-supermesh.asc)
+- Optional example · [05-supermesh.asc](starters/05-supermesh.asc)
 
 ## Part A · Investigate the starter
 
@@ -35,9 +35,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 *The mesh currents traverse the shared resistor in opposite directions. A probe on that resistor measures the net branch current.*
 
-1. Reopen **04a-dc-network.asc**. In the two windows choose clockwise $I_1$ and $I_2$. Using mA and kΩ, walk the loops and solve $-12+2I_1+4(I_1-I_2)=0$ and $2I_2+2I_2+4(I_2-I_1)=0$. Predict the current that a probe pointing down the shared resistor will read.
-2. Run. Read **I(Rfeed)**, **I(Rright)** and **I(Rshared)**. Compare the shared reading with the difference of the first two and check its drop against **V(a)**. Here **I(Rright)** and **I(Rshared)** happen to match. Compare the resistance of the right-hand path from A to 0 with that of the middle path. Explain why $I_1-I_2$ would still give the shared reading if the right-hand resistance changed.
-3. Open **05-supermesh.asc**. Follow the outer path that bypasses the 1 mA center source. With the 9 V supply and 1 kΩ and 2 kΩ outside resistors, write the outer KVL sum. Run once and check that **I(Rleft)** minus **I(Rright)** agrees with the downward center source.
+1. Open **04a-dc-network.asc** again. Imagine both mesh arrows clockwise. In the shared branch the left arrow points down and the right one points up.
+2. Run once. Subtract **I(Rright)** from **I(Rfeed)** in mA. Compare with the downward **I(Rshared)** reading. The 05 starter is optional if you want to see the center source already wired.
 
 [Interactive figure · Separate the mesh arrows from the probe reading](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/05-mesh-and-supermesh.html#lab-visual)
 
@@ -50,15 +49,23 @@ Choose **File → New Schematic** and save the blank sheet as **w05-build.asc** 
 *The outer voltage walk bypasses the center branch. Its downward source arrow supplies the second mesh equation.*
 
 1. Place a grounded **14 V** source with positive terminal **S** on the left. Wire R1 = **2k** from S to **A** along the top left and R2 = **4k** from A across the top right. Wire the far end of R2 down to the grounded return. Add a **1m** current source in the center from **A down to ground**. The center branch splits the drawing into two windows.
-2. Choose clockwise mesh currents. Use mA and kΩ. Walk from 0 up the voltage source and around the outer boundary to write $-14+2I_1+4I_2=0$. The center arrow adds the independent constraint $I_1-I_2=1\,\mathrm{mA}$. Solve before placing `.op` and running.
-3. Read $I_1$ through the left resistor from S to A and $I_2$ through the right resistor from A toward the return. If your probes face the other way, use $(14-V_A)/(2\,\mathrm{k}\Omega)$ and $V_A/(4\,\mathrm{k}\Omega)$. Check both the outer drop sum and the center current. A reading near +8 V at A is a useful cross-check.
+2. With clockwise mesh arrows, skip the current source on the outside walk. In kΩ and mA, $-14+2I_1+4I_2=0$. The downward arrow gives $I_1-I_2=1\,\mathrm{mA}$. Substitute $I_1=I_2+1$ in mA to predict the two readings.
+3. Place `.op` and run. Read the left current from S to A and the right current from A to ground. If a probe points backward, negate its reading. Check the difference and substitute into the outside voltage sum.
 
 ## PDF lab report
 
-Submit **one PDF** named `ECE211_Lab05_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
+**One page is enough.** Use a second if the image or note needs space. Copy these lines into your document or write them by hand. Replace the bracketed line with **one screenshot** of your own Part B drawing. Show the labels and values. Explain the reading in the caption. If AI helped draft it, mention its role and one decision you made there.
 
-- **Part A.** Report the signed current down the shared resistor. Show how the difference of the two clockwise mesh currents accounts for that reading.
-- **Part B.** Insert a screenshot of your own two-window circuit. Mark the two clockwise mesh arrows and the downward center-source arrow. Give predicted and measured $I_1$ and $I_2$, the positive-drop outer KVL sum equal to zero and the measured difference $I_1-I_2$ with the direction a technician should mark on the shared branch.
+```text
+Name ___    Date ___    Lab 05 · What does a current probe read in a shared branch?
+[My labeled Part B schematic]
+A   Feed ___ − right ___ = ___ mA. Measured shared ___ mA.
+B   Left / right predicted ___ / ___ mA, measured ___ / ___ mA.
+Outer KVL in V   −14 + 2( ___ ) + 4( ___ ) = 0
+Caption   The difference ___ mA agrees / disagrees with the center arrow because ___.
+```
+
+Export **one PDF** named `ECE211_Lab05_Lastname.pdf` with your last name. Reopen it to check legibility, submit to **Lab 5** in Lamakū and confirm receipt. Keep your schematic. No additional plots, practice logs or video summaries are due.
 
 [Return to the semester outline](00-semester-outline.md)
 

@@ -1,14 +1,14 @@
 # Week 3 · What happens when a sensor loads a divider?
 
-**What you should be able to do.** Use the connections to predict the midpoint voltage and both return currents.
+**What you should be able to do.** Use measured voltage and supply current to choose between two loaded dividers.
 
 **Hawaiʻi school monitoring station.** A sensor input stays connected to a voltage divider between readings. A larger pair of divider resistors can save battery energy, but the sensor can then pull the midpoint farther from its intended voltage. Use your own supply-current and voltage readings to choose a pair for the school.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+Allow about **30 minutes** after studying. Use 4 minutes for A, 11 for B, 10 for the note and 5 for the PDF and upload. [Open the report template](#pdf-lab-report) first. Fill it in as you go. [Writing options](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
 
-Bloom’s revised taxonomy is a framework for organizing educational goals and learning objectives by **cognitive complexity**, from recalling a circuit law to designing an experiment. My goal is for you to work at the **three highest levels**. You’ll analyze how a circuit works, evaluate a claim against your measurements, and create a test or explanation of your own. Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+Bloom’s revised taxonomy groups learning goals by how much thinking they require. Aim for the top three levels. Analyze the circuit, evaluate your prediction and create an explanation from the evidence. **The prompts below are optional thinking aids.**
 
 ![Six-tier pyramid of Bloom’s revised taxonomy. At the base, Remember brings facts or definitions to mind (recall, recognize, list). Understand puts an idea into your own words (explain, interpret, summarize). Apply uses what you know to solve a problem (use, demonstrate, solve). A bracket marks the upper three tiers. Analyze breaks an idea into parts to find connections (compare, distinguish, relate). Evaluate uses criteria and evidence to judge a claim (check, judge, justify). Create, at the apex, combines ideas to make something new (imagine, design, plan).][blooms-taxonomy-figure]
 
@@ -16,11 +16,11 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 - **Analyze** what changes in the lower leg when the sensor is connected. Which resistors now share both nodes?
 - **Evaluate** which divider is more sensitive to its load using the fractional change in midpoint voltage.
-- **Create** a before-and-after table that lets a reader compare the two dividers fairly despite their different supply voltages.
+- **Create** a recommendation using the two loaded 9 V runs.
 
 ## Read first
 
-- Chapter 3 · [Reduce by connections](../Open%20Textbook/03-resistive-networks.md#reduce-by-connections), [Predict how a load changes a divider](../Open%20Textbook/03-resistive-networks.md#predict-how-a-load-changes-a-divider), [Voltage and current division](../Open%20Textbook/03-resistive-networks.md#voltage-and-current-division).
+- Chapter 3 · [Reduce by connections](../Open%20Textbook/03-resistive-networks.md#reduce-by-connections), [Predict how a load changes a divider](../Open%20Textbook/03-resistive-networks.md#predict-how-a-load-changes-a-divider), [Voltage and current division](../Open%20Textbook/03-resistive-networks.md#voltage-and-current-division), [Design a divider from specifications](../Open%20Textbook/03-resistive-networks.md#design-a-divider-from-specifications), [How a meter changes the circuit](../Open%20Textbook/03-resistive-networks.md#how-a-meter-changes-the-circuit).
 
 ## Starter files
 
@@ -34,8 +34,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 *The chapter calls the midpoint X. In the starter the two copies have separate midpoint labels, OPEN and LOAD, so you can measure both in one run.*
 
-1. In **03-divider.asc**, trace the two prepared circuits from their 12 V supplies to ground. Find the two terminals shared by Rbot2 and Rsensor. Use $R_{\rm bot}\parallel R_{\rm sensor}$ in the voltage-divider formula to predict **V(open)** and **V(load)**.
-2. Run the operating point. Record both midpoint voltages. In the loaded circuit, read **I(Rtop2)** into LOAD, then **I(Rbot2)** and **I(Rsensor)** leaving LOAD. Check $i_{\rm top}-i_{\rm bottom}-i_{\rm sensor}=0$. Explain how connecting the sensor changes the voltage while leaving the supply at 12 V.
+1. Run **03-divider.asc** once. Read **V(open)** and **V(load)** on the two 12 V circuits. Which midpoint is lower?
+2. Identify the two resistors that share both ends on the loaded side. Only the two voltages go in your Part A row.
 
 [Interactive figure · Connect the sensor and watch the midpoint](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/03-loaded-divider.html#lab-visual)
 
@@ -48,37 +48,39 @@ Choose **File → New Schematic** and save the blank sheet as **w03-build.asc** 
 *Build the solid circuit first. Connect the branch inside the dashed box for the second run.*
 
 1. Wire a **9 V** source from ground to **S**, positive at S. Connect R1 = **3k** from S to **OUT** and R2 = **3k** from OUT to ground. Leave out the dashed load branch on the first run. Place `.op`, predict the midpoint voltage, run and record **V(out)**.
-2. Add a **6k** resistor from OUT to ground on your own schematic. This is the load RL. You can keep its automatic LTspice instance name. Predict the new voltage using R2 in parallel with RL. Run again. Record **V(out)** and the currents through the permanent and added return branches, pointing both toward ground.
-3. Compare the voltage decrease with your Part A result as a fraction of each unloaded voltage. Which sensor disturbs its divider less? Use the ratio of load to lower-leg resistance to explain. Your new divider should change from 4.50 V to about 3.60 V.
+2. Add **6k** from OUT to ground. Predict whether OUT rises or falls. Run and read **V(out)** and **I(V1)**. With the positive pin at S, use **−I(V1)** in mA for the total current supplied. Use the actual source name if yours differs.
+3. Leave the 6k sensor in place. Change both divider resistors to **1.5k**, run again and record the same two readings. Use these runs for your note below.
 
 ## Sustainability design note on standby power
 
-**What would the school do without you?** It plans to use two 1.5 kΩ resistors. The 3 kΩ pair is your alternative, even though you simulate it first. A footprint includes the energy the circuit uses. Your **projected handprint** is the extra benefit the school could gain by acting on your advice compared with its original plan.
+**Use your private Week 3 prediction.** If you haven’t made it yet, predict what the school could save before opening the two examples. [What’s Your Handprint?](https://youtu.be/Ym1wzPpfPok) and [One Circuit, Two Answers](https://youtu.be/aGmkkRHY33w) are the two Week 3 examples. Watch each once or use its transcript in Lamakū.
 
-[What’s Your Handprint?](https://youtu.be/Ym1wzPpfPok) (1:22) and [One Circuit, Two Answers](https://youtu.be/aGmkkRHY33w) (1:07) illustrate the decision. Both have English captions. In the second story, a lower-energy circuit meets one station’s voltage requirement and misses another’s. Use the values below for your own decision.
+The **baseline** is the school’s planned 1.5 kΩ pair, even though you tested it last. Your alternative is the 3 kΩ pair. The school’s energy use is part of its footprint. Your **projected handprint** is the extra benefit your advice could bring compared with what the school would have done anyway.
 
-The school can leave this sensor divider energized between readings. Would you spend more battery energy to keep its loaded output closer to the intended **4.50 V**? Choose one design priority before the comparison. Two possible targets are **at most 0.40 Wh in 24 hours** for this branch or **no more than 15% voltage error** with the sensor connected.
+1. Choose a priority before comparing. Does the station need **at most 0.40 Wh per day** for this branch, or **at most 15% error** relative to 4.50 V?
+2. For each loaded run, calculate error as $100\,|V_{\rm out}-4.50|/4.50$ percent with volts. Using the positive draw in mA, daily energy in Wh is $9\times I_{\rm draw}\times24/1000$. Subtract the alternative’s energy from the plan’s.
+3. Use the three short lines in the report to advise the school. If you keep the plan, the additional saving from your recommendation is zero. Say what you would check on the actual station before claiming a saving.
 
-**A unit check.** Volts times milliamperes gives milliwatts. Multiply by hours to get milliwatt-hours and divide by 1,000 for watt-hours. Compare both designs with the same unloaded midpoint as your voltage reference.
-
-1. **Change only the divider resistors.** Reuse the loaded Part B result with R1 = R2 = **3 kΩ**. Leave the 9 V supply and 6 kΩ sensor in place, change both divider resistors to **1.5 kΩ** and rerun `.op`. Both pairs give the same midpoint when unloaded.
-2. **Measure both designs.** For each loaded pair, record **V(out)** relative to ground and the **total current delivered by the supply**. With V1 positive at S, LTspice reports `I(V1)` into the source’s positive terminal. Use $I_{\rm draw}=-I(V1)$ for the current supplied to the divider and sensor. You can also read the top-resistor current directed from S toward OUT.
-3. **Compare accuracy and energy.** For each pair, divide the magnitude of the difference between the measured output and 4.50 V by 4.50 V, then multiply by 100 for percent error. With current in amperes, the power drawn is $P=(9\,\mathrm{V})I_{\rm draw}$ in watts. Multiply by **24 h** to get **Wh**, assuming the branch stays connected all day. This estimate covers the divider and its sensor load.
-4. **Recommend a pair for the school.** Put one row per pair in your existing Part B table. Label output (V), supply draw (mA), error (%) and daily energy (Wh). Name your priority, show a sample calculation, and use your measured results to explain what the school gains and gives up with your choice.
-
-**Use three sentences for your recommendation.** First, name the school’s plan, your prediction and your chosen criterion. Next, compare the two voltage errors and subtract the alternative’s daily energy from the plan’s daily energy in Wh. Finally, tell the school whether your measurements confirmed or changed your advice, what the trade-off is and what a technician should check over 24 hours.
-
-Both choices can earn full credit. Keeping the original plan gives zero additional saving from this change. If the school switches, the saving is still a projection until someone verifies it under comparable conditions. Your calculation covers this branch during operation.
-
-**Grading.** Include this note in your Lab 3 PDF. It is worth 5% of the course grade. Earn one point each for a design criterion, measured evidence, a calculated comparison with units, an explanation of the trade-off and a justified recommendation.
+**Grading.** Put this note in the same lab PDF. It is worth 5% of your course grade. Earn one point each for a criterion, measured evidence, a calculated comparison with units, a trade-off and a justified recommendation.
 
 ## PDF lab report
 
-Submit **one PDF** named `ECE211_Lab03_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
+**One page is enough.** Use a second if the image or note needs space. Copy these lines into your document or write them by hand. Replace the bracketed line with **one screenshot** of your own Part B drawing. Show the labels and values. The design note below serves as your caption. If AI helped draft it, mention its role and one decision you made there.
 
-- **Part A.** Give the open and loaded midpoint voltages of the starter. Use the loaded branch currents to show the incoming-positive KCL check.
-- **Part B.** Insert a screenshot of your own loaded divider showing OUT and the 6 kΩ load. Put the predicted and measured open and loaded voltages in a table alongside the starter results. Give the two return currents and use the fractional voltage drop to explain which divider is more sensitive to its load.
-- **Design note.** Add your two loaded Part B runs and your recommendation to this PDF. [Standby-power instructions](#sustainability-design-note-on-standby-power)
+```text
+Name ___    Date ___    Lab 03 · What happens when a sensor loads a divider?
+[My labeled Part B schematic]
+A   Open ___ V, loaded ___ V.
+B   Adding the sensor should ___. Without it I read ___ V.
+Plan 1.5 kΩ pair    ___ V, ___ mA, ___ % error, ___ Wh/day
+Other 3 kΩ pair     ___ V, ___ mA, ___ % error, ___ Wh/day
+Plan minus other    ___ Wh/day
+My priority was ___. I recommend ___ based on ___.
+The school gains ___ but gives up ___.
+My prediction held / changed because ___. In the field I’d check ___.
+```
+
+Export **one PDF** named `ECE211_Lab03_Lastname.pdf` with your last name. Reopen it to check legibility, submit to **Lab 3** in Lamakū and confirm receipt. Keep your schematic. No additional plots, practice logs or video summaries are due.
 
 [Return to the semester outline](00-semester-outline.md)
 

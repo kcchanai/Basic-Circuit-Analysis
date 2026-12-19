@@ -4,11 +4,11 @@
 
 **Hawaiʻi school monitoring station.** The team wants to record peaks in a sensor signal. If an amplifier hits a supply rail, different inputs can produce nearly the same recorded peak. Use the sweep to decide which input reading the school can still recover with the linear gain rule.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+Allow about **30 minutes** after studying. Use 5 minutes for A, 12 for B, 8 for your caption and readings, and 5 for the PDF and upload. [Open the report template](#pdf-lab-report) first. Fill it in as you go. [Writing options](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
 
-Bloom’s revised taxonomy is a framework for organizing educational goals and learning objectives by **cognitive complexity**, from recalling a circuit law to designing an experiment. My goal is for you to work at the **three highest levels**. You’ll analyze how a circuit works, evaluate a claim against your measurements, and create a test or explanation of your own. Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+Bloom’s revised taxonomy groups learning goals by how much thinking they require. Aim for the top three levels. Analyze the circuit, evaluate your prediction and create an explanation from the evidence. **The prompts below are optional thinking aids.**
 
 ![Six-tier pyramid of Bloom’s revised taxonomy. At the base, Remember brings facts or definitions to mind (recall, recognize, list). Understand puts an idea into your own words (explain, interpret, summarize). Apply uses what you know to solve a problem (use, demonstrate, solve). A bracket marks the upper three tiers. Analyze breaks an idea into parts to find connections (compare, distinguish, relate). Evaluate uses criteria and evidence to judge a claim (check, judge, justify). Create, at the apex, combines ideas to make something new (imagine, design, plan).][blooms-taxonomy-figure]
 
@@ -36,9 +36,8 @@ Keep each saved-trace file beside its matching schematic. Open the **.asc** file
 
 *The chapter labels N and O correspond to NI and OI in the starter. Follow N as the inverting output reaches its lower rail.*
 
-1. Trace the feedback path in each stage of **08-gain-and-rails.asc**. The inverting input resistor is 12 kΩ, feedback is 48 kΩ and both stages have ±5 V rails. Predict the two signed linear gains and the input magnitude at which each output first reaches a rail.
-2. Run the DC sweep. The horizontal axis is input voltage. Read **V(OI)** and **V(ON)** at +0.36 V, then use two points near zero on each trace to check the gains. Read **V(NI)**, the inverting stage’s negative input, at +0.36 V and +1.80 V. The positive input is grounded.
-3. At +1.80 V use the measured OI and the incoming-positive balance $(v_{\rm in}-v_n)/(12\,\mathrm{k}\Omega)-(v_n-v_o)/(48\,\mathrm{k}\Omega)=0$ to predict NI. Explain why the two input-pin voltages separate once the output reaches its rail.
+1. Run **08-gain-and-rails.asc**. This sweep uses input voltage on the horizontal axis. At **+0.36 V**, read the inverting **V(OI)** and noninverting **V(ON)** outputs. Divide each by 0.36 V for its signed gain.
+2. Move to **+1.80 V**. Read the two flat output levels. These are the limits set by the starter’s ±5 V supplies.
 
 [Interactive figure · Move a cursor through the clipping threshold](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/08-op-amp-gain-and-rails.html#lab-visual)
 
@@ -52,15 +51,24 @@ Choose **File → New Schematic** and save the blank sheet as **w08-build.asc** 
 
 1. In **Place Component**, choose **UniversalOpamp2** from the op amp library. Place the signal voltage source first so LTspice names it **V1**. Then place two more independent DC voltage sources for the rails, each with its negative terminal grounded. Set their values to **6** and **−6** (type `-6`). Label their upper terminals **VCC** and **VEE** and put the same labels on the op amp’s positive and negative supply pins respectively.
 2. Ground V1’s negative terminal. Give V1 DC value **0**, label its positive terminal **IN** and connect it to the noninverting $(+)$ input. At the inverting $(-)$ pin label **N**, connect **10k** from N to 0 and **20k** from **OUT** back to N. Label the op amp’s output OUT.
-3. Place `.dc V1 -3 3 0.02`. Predict the closed-loop gain and approximate input where the +6 V rail will limit the output. Run. Click the OUT and N wires, or add traces **V(OUT)** and **V(N)**. Use the input sweep cursor at +1.00 and +2.50 V. Compare the output with the linear prediction and compare the two input pins in both cases.
-4. Check your traces. At +1.00 V input the output should be near +3 V. At +2.50 V input the output should be near +6 V. The feedback divider then puts N near +2 V. What prevents the amplifier from bringing N all the way up to +2.50 V?
+3. Predict OUT at +1.00 and +2.50 V input using a gain of 1 + 20/10 = 3, capped by the ±6 V rails. Place `.dc V1 -3 3 0.02`. If your signal source has a different name, replace V1 in the command.
+4. Run, click **OUT** and **N**, then read both traces at those two input values. Where does N stop tracking the input? If OUT is flat everywhere, check the rail labels and the feedback connection to the minus pin.
 
 ## PDF lab report
 
-Submit **one PDF** named `ECE211_Lab08_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
+**One page is enough.** Use a second if the image or note needs space. Copy these lines into your document or write them by hand. Replace the bracketed line with **one screenshot** of your own Part B drawing. Show the labels and values. Explain the reading in the caption. If AI helped draft it, mention its role and one decision you made there.
 
-- **Part A.** Report the two signed gains from the DC sweep. Identify the output rail reached by the inverting stage at +1.80 V input.
-- **Part B.** Insert a screenshot of your own amplifier showing both supply rails, N and the feedback connection. Include the output and N traces versus input voltage. In two rows, give the linear output prediction and the measured output and N at +1.00 V and +2.50 V input. Use the two rows to identify which sensor reading can be recovered from the gain rule and why the input pins separate when the other reading clips.
+```text
+Name ___    Date ___    Lab 08 · Where does an amplifier reach its rail?
+[My labeled Part B schematic]
+A   OI and ON gains ___ and ___. Flat levels ___ V and ___ V.
+B   Input     OUT predicted     OUT measured     N measured
+    +1.00 V      ___ V              ___ V           ___ V
+    +2.50 V      ___ V              ___ V           ___ V
+Caption   At ___ V input the two pins differ because ___.
+```
+
+Export **one PDF** named `ECE211_Lab08_Lastname.pdf` with your last name. Reopen it to check legibility, submit to **Lab 8** in Lamakū and confirm receipt. Keep your schematic. No additional plots, practice logs or video summaries are due.
 
 [Return to the semester outline](00-semester-outline.md)
 

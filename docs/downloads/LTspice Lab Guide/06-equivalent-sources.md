@@ -4,11 +4,11 @@
 
 **Hawaiʻi school monitoring station.** The school wants to try a different sensor on the same power port. Use the original network to characterize its terminals, then test whether the simpler models predict the voltage and current the replacement sensor would receive.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+Allow about **30 minutes** after studying. Use 5 minutes for A, 12 for B, 8 for your caption and readings, and 5 for the PDF and upload. [Open the report template](#pdf-lab-report) first. Fill it in as you go. [Writing options](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
 
-Bloom’s revised taxonomy is a framework for organizing educational goals and learning objectives by **cognitive complexity**, from recalling a circuit law to designing an experiment. My goal is for you to work at the **three highest levels**. You’ll analyze how a circuit works, evaluate a claim against your measurements, and create a test or explanation of your own. Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+Bloom’s revised taxonomy groups learning goals by how much thinking they require. Aim for the top three levels. Analyze the circuit, evaluate your prediction and create an explanation from the evidence. **The prompts below are optional thinking aids.**
 
 ![Six-tier pyramid of Bloom’s revised taxonomy. At the base, Remember brings facts or definitions to mind (recall, recognize, list). Understand puts an idea into your own words (explain, interpret, summarize). Apply uses what you know to solve a problem (use, demonstrate, solve). A bracket marks the upper three tiers. Analyze breaks an idea into parts to find connections (compare, distinguish, relate). Evaluate uses criteria and evidence to judge a claim (check, judge, justify). Create, at the apex, combines ideas to make something new (imagine, design, plan).][blooms-taxonomy-figure]
 
@@ -20,12 +20,12 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 ## Read first
 
-- Chapter 4 · [Source transformations](../Open%20Textbook/04-dc-analysis-methods.md#source-transformations), [Finding the open-circuit voltage](../Open%20Textbook/04-dc-analysis-methods.md#finding-the-open-circuit-voltage), [Finding the short-circuit current](../Open%20Textbook/04-dc-analysis-methods.md#finding-the-short-circuit-current), [Deactivating independent sources](../Open%20Textbook/04-dc-analysis-methods.md#deactivating-independent-sources), [Norton equivalent](../Open%20Textbook/04-dc-analysis-methods.md#norton-equivalent).
+- Chapter 4 · [Source transformations](../Open%20Textbook/04-dc-analysis-methods.md#source-transformations), [Thévenin and Norton equivalents](../Open%20Textbook/04-dc-analysis-methods.md#thévenin-and-norton-equivalents), [Finding the open-circuit voltage](../Open%20Textbook/04-dc-analysis-methods.md#finding-the-open-circuit-voltage), [Finding the short-circuit current](../Open%20Textbook/04-dc-analysis-methods.md#finding-the-short-circuit-current), [Deactivating independent sources](../Open%20Textbook/04-dc-analysis-methods.md#deactivating-independent-sources), [Norton equivalent](../Open%20Textbook/04-dc-analysis-methods.md#norton-equivalent).
 
 ## Starter files
 
 - [06a-port-tests.asc](starters/06a-port-tests.asc)
-- [06b-loaded-models.asc](starters/06b-loaded-models.asc)
+- Optional example · [06b-loaded-models.asc](starters/06b-loaded-models.asc)
 
 ## Part A · Investigate the starter
 
@@ -35,9 +35,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 *Follow the same port through all three drawings. The permanent 6 kΩ branch stays in the circuit during the source transformation.*
 
-1. Start with the left circuit in the figure. Transform the 9 V source and its 3 kΩ series resistor into a current source and shunt resistor. Identify the source direction. Keep the permanent 6 kΩ return connected. Combine the two shunt resistors.
-2. Open **06a-port-tests.asc**. The left copy has only the external load removed. The right copy shorts its port with **Vsense**, a 0 V source whose positive terminal is at PS. Predict and then run. Read **V(po)** for $V_{\rm oc}$, **I(Vsense)** from PS to 0 for $I_{\rm sc}$, and **V(ps)** to check the short. Compute $V_{\rm Th}=V_{\rm oc}$, $I_{\rm N}=I_{\rm sc}$ and $R_{\rm Th}=V_{\rm oc}/I_{\rm sc}$. Independently check $R_{\rm Th}$ by replacing the independent 9 V source with a wire on your sketch of the unloaded network.
-3. Run **06b-loaded-models.asc** and compare **V(po)**, **V(px)**, **V(pt)** and **V(pn)** across their 2 kΩ loads. Identify the original, transformed and two equivalent circuits. Compare the original’s **I(Rfix)** with the Norton model’s **I(RshN)**. Which readings must be equal for two networks to be equivalent at their port?
+1. Replace the 9 V source and 3 kΩ feed on paper by $9/3=3$ mA pointing up in parallel with 3 kΩ. Keep the permanent 6 kΩ return. The two shunt resistors combine to 2 kΩ.
+2. Run **06a-port-tests.asc** once. Read **V(po)** on the open copy and **I(Vsense)** through the 0 V source on the shorted copy. This short is a simulation. Their ratio in V/mA should give the same kΩ value. **06b** is an optional loaded check.
 
 [Interactive figure · Keep the load fixed while the supply changes](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/06-equivalent-sources.html#lab-visual)
 
@@ -49,16 +48,24 @@ Choose **File → New Schematic** and save the blank sheet as **w06-build.asc** 
 
 *Calculate the lettered source and resistance values from the new original. Give the two load terminals different names in LTspice.*
 
-1. Your new **original network** is a 12 V source with its negative terminal grounded, a 4 kΩ feed from its positive terminal to P, and a permanent 12 kΩ return from P to ground. On paper, leave the external port open and find $V_{\rm oc}$. Next short P to 0. Find $I_{\rm sc}$ directed out of P into the short. Derive $V_{\rm Th}$, $R_{\rm Th}$, $I_{\rm N}$ and $R_{\rm N}$. These are the values to enter in the figure.
+1. On paper the 12 V source feeds P through 4 kΩ, with a permanent 12 kΩ return. With no external load, $V_{\rm Th}=V_{\rm oc}=12(12)/(4+12)$ V. Shorting P to 0 bypasses the return, so $I_{\rm N}=I_{\rm sc}=12/4$ mA. Divide V by mA for $R_{\rm Th}=R_{\rm N}$ in kΩ. Predict the load voltage using $V_{\rm Th}\,6/(R_{\rm Th}+6)$ with resistance in kΩ.
 2. On your blank sheet, build the two **loaded equivalents**. For Thévenin, ground the voltage source’s negative terminal. Wire its positive terminal through $R_{\rm Th}$ to **T**, with **6k** from T to 0. For Norton, point $I_{\rm N}$ from 0 up to **N**. Wire $R_{\rm N}$ and a separate **6k** load from N to 0. Use different port labels T and N so the outputs remain electrically independent.
-3. Place `.op` and predict both load readings before running. Measure **V(t)** and **V(n)** and the current down through each load. For comparison, insert the same 6 kΩ load into your *paper* original using $12\,\mathrm{k}\Omega\parallel6\,\mathrm{k}\Omega$ for the lower leg. All three load voltages should be close to 6 V.
+3. Place `.op` and run once. Compare **V(t)** and **V(n)** with your paper prediction. If they disagree, check that T and N are separate and the current source points up.
 
 ## PDF lab report
 
-Submit **one PDF** named `ECE211_Lab06_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
+**One page is enough.** Use a second if the image or note needs space. Copy these lines into your document or write them by hand. Replace the bracketed line with **one screenshot** of your own Part B drawing. Show the labels and values. Explain the reading in the caption. If AI helped draft it, mention its role and one decision you made there.
 
-- **Part A.** Give the transformed source value and arrow. Report the active open-port voltage, shorted-port voltage and short-circuit current with its reference direction. Use $V_{\rm oc}/I_{\rm sc}$ to find the equivalent resistance.
-- **Part B.** Insert a screenshot of the two loaded models you drew, with T and N visible as separate outputs. Give your derived $V_{\rm Th}$, $R_{\rm Th}$, $I_{\rm N}$ and $R_{\rm N}$ for the new network. Compare the original network’s predicted 6 kΩ load voltage and current with both models’ measurements. State which terminal readings the school team can predict for this sensor using either equivalent.
+```text
+Name ___    Date ___    Lab 06 · Make four drawings agree at the load
+[My labeled Part B schematic]
+A   Open ___ V. Short ___ mA. Ratio ___ kΩ.
+B   Thévenin ___ V. Norton ___ mA. Shared resistance ___ kΩ.
+6 kΩ load    Predicted ___ V. Measured T ___ V and N ___ V.
+Caption   For this load the two models ___ because ___.
+```
+
+Export **one PDF** named `ECE211_Lab06_Lastname.pdf` with your last name. Reopen it to check legibility, submit to **Lab 6** in Lamakū and confirm receipt. Keep your schematic. No additional plots, practice logs or video summaries are due.
 
 [Return to the semester outline](00-semester-outline.md)
 

@@ -4,11 +4,11 @@
 
 **Hawaiʻi school monitoring station.** The school team is checking a battery connection before trusting its first sensor reading. Use P and ground to show a teammate exactly where to put the red and black probes. The later labs model individual station functions, each with its own circuit values.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+Allow about **20 minutes** after setup. Spend 10–15 minutes on both parts and use the rest for your PDF and upload. [Open the report template](#pdf-lab-report) first. Fill it in as you go. [Writing options](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
 
-Bloom’s revised taxonomy is a framework for organizing educational goals and learning objectives by **cognitive complexity**, from recalling a circuit law to designing an experiment. My goal is for you to work at the **three highest levels**. You’ll analyze how a circuit works, evaluate a claim against your measurements, and create a test or explanation of your own. To teach yourself the next circuit you meet, start with a question you can settle with one measurement. Try it yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+Bloom’s revised taxonomy groups learning goals by how much thinking they require. Aim for the top three levels. Analyze the circuit, evaluate your prediction and create an explanation from the evidence. **The prompts below are optional thinking aids.**
 
 ![Six-tier pyramid of Bloom’s revised taxonomy. At the base, Remember brings facts or definitions to mind (recall, recognize, list). Understand puts an idea into your own words (explain, interpret, summarize). Apply uses what you know to solve a problem (use, demonstrate, solve). A bracket marks the upper three tiers. Analyze breaks an idea into parts to find connections (compare, distinguish, relate). Evaluate uses criteria and evidence to judge a claim (check, judge, justify). Create, at the apex, combines ideas to make something new (imagine, design, plan).][blooms-taxonomy-figure]
 
@@ -20,7 +20,7 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 ## Read first
 
-- Chapter 1 · [Give each measurement a reference](../Open%20Textbook/01-circuit-variables.md#give-each-measurement-a-reference).
+- Chapter 1 · [The ideal basic circuit element](../Open%20Textbook/01-circuit-variables.md#the-ideal-basic-circuit-element), [Give each measurement a reference](../Open%20Textbook/01-circuit-variables.md#give-each-measurement-a-reference), [SI units, prefixes and conversions](../Open%20Textbook/01-circuit-variables.md#si-units-prefixes-and-conversions).
 
 ## Starter files
 
@@ -30,7 +30,7 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 **Find the two probe points.** The ground symbol marks the 0 V reference. Picture the meter’s black lead resting there. A click on the wire labeled P gives the red lead’s reading relative to that reference.
 
-**Allow 10–15 minutes after installation for both parts.** If you are still installing LTspice, use the recorded reading below for Part A and return to Part B once the program is ready. [Download LTspice from Analog Devices](https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html)
+**Allow 10–15 minutes after installation for both parts.** If you are still installing LTspice, label the supplied Part A reading “recorded,” email your instructor for help and return to Part B when the program is ready. [Download LTspice from Analog Devices](https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html)
 
 ![A 5 V source and a 1 kΩ resistor share P and ground. A voltmeter is shown with its positive lead at P and its reference lead at 0.][a01]
 
@@ -54,10 +54,17 @@ Choose **File → New Schematic** and save the blank sheet as **w01-build.asc** 
 
 ## PDF lab report
 
-Submit **one PDF** named `ECE211_Lab01_Lastname.pdf`, replacing `Lastname` with your last name. This first lab uses the [one-page report format](pdf-lab-report-guide.md#one-page-report) so you have time to settle into the course and set up LTspice.
+Use **one page**. Copy these lines into your document or write them by hand. Replace the bracketed line with **one screenshot** of your own Part B drawing. Show the labels and values. Explain the reading in the caption. If AI helped draft it, mention its role and one decision you made there.
 
-- **Part A.** Give the signed voltage at P relative to node 0. Identify whether you ran the starter or used its recorded reading.
-- **Part B.** Insert a screenshot of your own 3 V circuit showing P and ground. Under it, give your predicted and measured $V_P-V_0$ with units. In the caption, tell the person checking station power which terminal is higher and where you put the red probe.
+```text
+Name ___    Date ___    Lab 01 · Read one voltage
+[My labeled Part B schematic]
+A   V(p) relative to ground = ___ V (ran starter / recorded).
+B   I predicted ___ V. I measured ___ V.
+Caption   The red probe was on ___. The sign tells me ___.
+```
+
+Export **one PDF** named `ECE211_Lab01_Lastname.pdf` with your last name. Reopen it to check legibility, submit to **Lab 1** in Lamakū and confirm receipt. Keep your schematic. No additional plots, practice logs or video summaries are due.
 
 [Return to the semester outline](00-semester-outline.md)
 

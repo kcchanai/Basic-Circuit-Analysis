@@ -4,11 +4,11 @@
 
 **What you should be able to do.** Use a building-energy simulation to decide which design change brings a house closer to annual net-zero energy. Use the change in annual kWh to support your decision and explain how you guided the AI’s design choices.
 
-**Deliverable** · [Submit your completed workbook as one PDF](#submit-your-workbook)
+**About 30 minutes after studying.** Allow 8 minutes for the original house, 8 for one change, 9 for the reflection and 5 for export and upload. [Submit one workbook PDF](#submit-your-workbook).
 
 ## Bloom’s Taxonomy in this lab
 
-Bloom’s revised taxonomy organizes learning goals by cognitive complexity. My goal is for you to work at the three highest levels as the engineer who chooses the design, tests it and decides what the evidence supports.
+Bloom’s revised taxonomy organizes learning goals by cognitive complexity. My goal is for you to work at the three highest levels as the engineer who chooses the design, tests it and decides what the evidence supports. Use the following prompts to think. The only writing goes in your workbook.
 
 ![Six-tier pyramid of Bloom’s revised taxonomy. At the base, Remember brings facts or definitions to mind (recall, recognize, list). Understand puts an idea into your own words (explain, interpret, summarize). Apply uses what you know to solve a problem (use, demonstrate, solve). A bracket marks the upper three tiers. Analyze breaks an idea into parts to find connections (compare, distinguish, relate). Evaluate uses criteria and evidence to judge a claim (check, judge, justify). Create, at the apex, combines ideas to make something new (imagine, design, plan).][blooms-taxonomy-figure]
 
@@ -26,7 +26,7 @@ Open *Design a Net-Zero House with AI* from the Institute for Future Intelligenc
 
 **Read the annual balance.** Use the same year and units for both totals. Subtract electricity generated on site from electricity used. A positive balance means a shortfall, a negative balance means a surplus. Compare absolute values to decide which design comes closer to net zero.
 
-Follow the workbook tutorial to sign in, open the AI Assistant, generate a house and save your design. Run the **yearly building energy analysis**. Find the annual heating use, AC use, solar output and net use in kWh. Use the simulation’s reported totals to check what the assistant says about your house.
+Follow the workbook tutorial to sign in, open the AI Assistant, generate a house and save your design. Run the **yearly building energy analysis**. Find the annual heating use, AC use, solar output and net use in kWh. Enter this original design and its signed annual totals as your **first entry**. This is what the homeowner planned before your advice.
 
 ![Two bars show the same annual energy balance. Heating uses 3,000 kWh and cooling 1,000 kWh. Solar supplies 2,500 kWh, leaving 1,500 kWh of net use.][annual-energy]
 
@@ -36,23 +36,22 @@ Follow the workbook tutorial to sign in, open the AI Assistant, generate a house
 
 ## Part II · Test and improve your house
 
-1. Work through the worksheet’s five design rounds. Choose one change at a time, such as the wall insulation R-value or the area covered by solar panels. Before you run it, predict which annual total will change and why. Keep the other conditions fixed for that comparison.
-2. Run the yearly analysis after each change. In the workbook, document up to five significant rounds with your prompt, the simulated totals and your judgment of the assistant’s explanation. Keep the results of your final round for comparison with the automated sweep. Save the design as you go.
-3. Complete the workbook’s automated **design sweep**. Check `/usage` in the assistant before starting so you have enough daily requests. Keep the tab open while it runs. Record its results and compare its best annual net use with your own final round, including the size and direction of the difference.
+1. Predict whether one change, such as increasing wall insulation, will move the annual net use closer to zero. Ask the assistant to change that feature only. Keep weather, occupancy and everything else fixed. Verify the change on screen.
+2. Run the yearly analysis again. In your **second entry**, record the change, prompt, annual totals with units and whether the simulation supports the assistant’s claim. Save your design.
+
+**Stop after two entries.** The workbook offers more rounds and an automated sweep. They are optional for ECE 211. Leave unused rows blank and go to Part III.
 
 ## Part III · Explain your design decision
 
-**Test your advice for the homeowner.** Use two of your existing runs that differ in one feature. Identify what the homeowner would have done without your advice. Treat that as the baseline and keep weather, occupancy and other settings fixed. Refer to the prediction you made in Part II.
+Use the existing reflection box. A few sentences covering these points are enough.
 
-In the existing reflection, show both signed annual balances and subtract the alternative from the baseline in kWh per year. Check the distance of each balance from zero separately. A larger surplus can lower the signed balance while moving the house farther from net zero.
-
-Explain who would pay for the change and who would benefit. Did the trial lead you to revise or defend your advice? If the homeowner already planned the same change, your additional handprint is zero. Otherwise, describe a projected operating benefit and say how you would check it after installation. The two simulations alone cannot demonstrate an actual saving.
-
-Write for a project lead who has not seen your model. In the same workbook reflection, explain what you learned and where your judgment and the AI’s suggestions differed. Keep your model saved so you can revisit the design. Use the in-app sharing option only if your instructor provides a class code.
+- **Compare.** Give both signed net balances. Subtract changed from original in kWh per year. Separately compare their distances from zero. For example, +100 to −200 gives a reduction of 300 kWh per year but ends farther from zero.
+- **Decide.** What did you predict? Explain which AI suggestion you accepted or changed and why. Tell the homeowner which option you recommend, who benefits and what trade-off matters.
+- **Check.** Your projected handprint is the extra benefit of your advice beyond the original plan. If the owner would already have made that change, the additional benefit is zero. Name one field check, such as comparing a year of meter readings under similar conditions. A simulation alone cannot verify savings.
 
 ## Submit your workbook
 
-Export your completed workbook, including its worksheet and reflection, as **one PDF** named `ECE211_Lab16_Lastname.pdf`. In Google Docs, choose **File → Download → PDF Document**. Reopen the PDF and make sure your entries and kWh values are legible. Submit this PDF in the Week 16 Lamakū lab assignment by **Sunday, May 9, 2027, at 11:55 p.m. HST**. The submission link closes at that time. The report in Part III is your lab report.
+Export your workbook, including both entries and the Part III reflection, as **one PDF** named `ECE211_Lab16_Lastname.pdf`. In Google Docs, choose **File → Download → PDF Document**. Reopen the PDF and make sure your entries and kWh values are legible. Submit this PDF in the Week 16 Lamakū lab assignment by **Sunday, May 9, 2027, at 11:55 p.m. HST**. The submission link closes at that time. The report in Part III is your lab report.
 
 [Return to the semester outline](00-semester-outline.md)
 

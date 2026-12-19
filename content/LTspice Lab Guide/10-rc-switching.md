@@ -1,14 +1,14 @@
 # Week 10 · What stays continuous at a capacitor?
 
-**What you should be able to do.** Predict the capacitor state at both source changes, measure a time constant on each edge and check charge transfer.
+**What you should be able to do.** Recognize continuous capacitor voltage and compare two filters by rise time, attenuation and stored energy.
 
 **Hawaiʻi school monitoring station.** A capacitor filters a voltage before the station records it. A stronger low-pass filter can suppress interference, but the next sample may arrive before the output has responded to a real change. Use the same pulse for two capacitor values to choose which trade-off suits the school.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+Allow about **30 minutes** after studying. Use 4 minutes for A, 11 for B, 10 for the note and 5 for the PDF and upload. [Open the report template](#pdf-lab-report) first. Fill it in as you go. [Writing options](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
 
-Bloom’s revised taxonomy is a framework for organizing educational goals and learning objectives by **cognitive complexity**, from recalling a circuit law to designing an experiment. My goal is for you to work at the **three highest levels**. You’ll analyze how a circuit works, evaluate a claim against your measurements, and create a test or explanation of your own. Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+Bloom’s revised taxonomy groups learning goals by how much thinking they require. Aim for the top three levels. Analyze the circuit, evaluate your prediction and create an explanation from the evidence. **The prompts below are optional thinking aids.**
 
 ![Six-tier pyramid of Bloom’s revised taxonomy. At the base, Remember brings facts or definitions to mind (recall, recognize, list). Understand puts an idea into your own words (explain, interpret, summarize). Apply uses what you know to solve a problem (use, demonstrate, solve). A bracket marks the upper three tiers. Analyze breaks an idea into parts to find connections (compare, distinguish, relate). Evaluate uses criteria and evidence to judge a claim (check, judge, justify). Create, at the apex, combines ideas to make something new (imagine, design, plan).][blooms-taxonomy-figure]
 
@@ -20,8 +20,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 ## Read first
 
-- Chapter 6 · [Capacitor voltage cannot jump instantaneously](../Open%20Textbook/06-energy-storage-and-coupling.md#capacitor-voltage-cannot-jump-instantaneously).
-- Chapter 7 · [RC natural response](../Open%20Textbook/07-first-order-transients.md#rc-natural-response), [RC step response](../Open%20Textbook/07-first-order-transients.md#rc-step-response), [Measure the time constant on the voltage trace](../Open%20Textbook/07-first-order-transients.md#measure-the-time-constant-on-the-voltage-trace).
+- Chapter 6 · [Capacitors and electric-field energy](../Open%20Textbook/06-energy-storage-and-coupling.md#capacitors-and-electric-field-energy), [Capacitor voltage cannot jump instantaneously](../Open%20Textbook/06-energy-storage-and-coupling.md#capacitor-voltage-cannot-jump-instantaneously).
+- Chapter 7 · [First-order RC and RL circuits](../Open%20Textbook/07-first-order-transients.md#first-order-rc-and-rl-circuits), [RC natural response](../Open%20Textbook/07-first-order-transients.md#rc-natural-response), [RC step response](../Open%20Textbook/07-first-order-transients.md#rc-step-response), [Measure the time constant on the voltage trace](../Open%20Textbook/07-first-order-transients.md#measure-the-time-constant-on-the-voltage-trace).
 - Chapter 1 · [Work with a waveform](../Open%20Textbook/01-circuit-variables.md#work-with-a-waveform).
 
 - For the design note, review the Laplace step response and the first-order filter’s frequency response. [MIT OpenCourseWare step and impulse response](https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iii-fourier-series-and-laplace-transform/unit-step-and-unit-impulse-response/) · [MIT circuits lecture notes on filters and frequency response](https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/)
@@ -40,9 +40,8 @@ Keep each saved-trace file beside its matching schematic. Open the **.asc** file
 
 *These two traces come from the starter run. Compare voltage and current at the same horizontal position on both plots.*
 
-1. In **10-capacitor-pulse.asc**, a 6 kΩ feed supplies A. The 3 kΩ return and 15 µF capacitor share A and 0. The 1.8 V precharge holds A at +0.60 V. The drive rises to 9 V at 1 ms and returns to 0 V at 241 ms. Predict the final capacitor voltage for each interval and find $\tau$ using the resistance seen with the source zeroed.
-2. Run and align **V(A)** with **I(C1)**, referenced down into the positive capacitor terminal. At each edge compare the values just before and after. During the 1 µs edge the current changes quickly. Explain what its sign says about the direction of change of capacitor voltage. Use the upper trace to find $v_f+(v_i-v_f)e^{-1}$ on both transitions. Subtract each edge time from its cursor time.
-3. In the run’s **SPICE Error Log** or **SPICE Output Log**, read **Qrise**, the integral of I(C1) from 1 to 241 ms. Compare it with $C[v_C(241\,\mathrm{ms})-v_C(1\,\mathrm{ms})]$. A 2.40 V change on 15 µF corresponds to about 36 µC. At eight time constants a small gap remains, so the simulated integral can be just under 36 µC.
+1. Run **10-capacitor-pulse.asc**. Compare **V(A)** and **I(C1)** as the input rises at 1 ms and falls at 241 ms. Positive current points from A to ground.
+2. Record the current sign just after each edge. Follow the voltage through both edges. Does it jump or change slope?
 
 [Interactive figure · Time each transition from its edge](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/10-rc-switching.html#lab-visual)
 
@@ -55,33 +54,42 @@ Choose **File → New Schematic** and save the blank sheet as **w10-build.asc** 
 *The positive capacitor-voltage reference is A relative to 0. Reference capacitor current from A down to 0 on both edges.*
 
 1. Wire the positive terminal of **V1** through **10k** to node **A**. Connect a **470n** capacitor from A down to ground. Ground V1’s negative terminal. Set its source value to `PULSE(0 4 1m 1u 1u 40m 100m)`. In the source’s **Advanced → PULSE** dialog the fields are low, high, delay, rise time, fall time, on time and period, in that order. The 40 ms high interval starts after the 1 µs rise. The falling ramp begins at 41.001 ms, shown as 41 ms in the ideal model.
-2. Place `.tran 0 70m 0 10u`. The capacitor begins discharged. Before running, predict $\tau=RC$, the rising voltage at one $\tau$ and the decaying voltage one $\tau$ after the falling edge. Label both intervals on your sketch. The simulation clock starts before the rising edge.
-3. Run. Plot **V(A)** and, in a second pane, the capacitor current referenced from A to 0. Use **Add a Trace** and `I(C1)` if you placed C1’s first pin at A. Read the voltage about 4.70 ms after each edge, around clock times 5.70 and 45.70 ms. Compare with your predicted levels and explain why the current changes sign while the capacitor voltage stays continuous.
+2. Place `.tran 0 70m 0 10u`. Predict the rise time constant from $\tau=RC$. Run, click **A** and click the trace name. Find the first **2.53 V** crossing, about 63.2% of the 4 V step. Subtract the 1 ms start time. Follow the falling curve after 41 ms.
+3. Change only C1 to **940n**, predict its time constant and repeat. Use the same 2.53 V target. If you prefer to let LTspice locate the crossing, add `.meas tran tRise WHEN V(A)=2.53 RISE=1` before both runs. Find **tRise** in the SPICE log, multiply seconds by 1,000 and subtract 1 ms.
 
 **Optional integrator check.** Read [The integrating amplifier](../Open%20Textbook/07-first-order-transients.md#the-integrating-amplifier). Open [10-extension-integrator.asc](starters/10-extension-integrator.asc) · [saved traces](starters/10-extension-integrator.plt) and run. The feedback capacitor starts with $v_o=+1$ V. Before reading the output, sketch its slope during the +0.25 V input (0–20 ms), zero input (20–40 ms) and −0.125 V input (40–80 ms). Use $dv_o/dt=-v_i/(R_{\rm in}C_f)$ to explain why the final output returns close to its starting value.
 
 ## Sustainability design note on energy and response time
 
-**What can you promise the school?** Treat 470 nF as its plan and 940 nF as the alternative. Keep the same resistance and signal. Use your design note to explain whether the test changed your recommendation. Energy stored at one voltage is a snapshot. To estimate daily supply energy, you would need the operating cycle and the power drawn from the supply over time.
+Choose one target before comparing. Does this channel need to reach 63.2% **within 6 ms** or pass **at most 70%** of a 20 Hz disturbance? The plan uses 470 nF. The alternative uses 940 nF. Reuse Part B.
 
-The school is choosing the input filter for a sensor channel. Which matters more for that channel, following changes quickly or suppressing a 20 Hz disturbance? Choose a target before comparing runs. For example, the output should reach 63.2% of a new level **within 6 ms**, or the filter should pass **at most 70%** of a 20 Hz disturbance’s amplitude.
+**Model one rising edge.** Set time zero at the start of the ideal step. The capacitor starts empty. Current into A is positive, so $(v_i-v_o)/R-C\,dv_o/dt=0$. In the Laplace transform, the derivative becomes $sV_o$. Rearrange $V_i-(1+sRC)V_o=0$ to get $H(s)=V_o/V_i=1/(1+sRC)$. For a 4 V step, $4H(s)/s=4/s-4/(s+1/\tau)$. The two terms give a constant and a decaying exponential. Show the rearrangement and fill in the model line once.
 
-**Algebra guide for the design note.** With zero initial voltage, the transform replaces the time derivative by multiplication by $s$. Multiply the node equation by $R$ and group the output terms to get $V_i(s)-(1+sRC)V_o(s)=0$. For the step, the identity $1/[s(1+s\tau)]=1/s-1/(s+1/\tau)$ separates the constant and decaying parts. For the frequency check, $j^2=-1$ and the magnitude of $1+jx$ is $\sqrt{1+x^2}$. Use ohms and farads so that $RC$ is in seconds.
+1. **Time.** With 10 kΩ, multiply C in nF by 0.010 to get predicted $\tau$ in ms. Compare with the elapsed times you measured.
+2. **Filtering.** Put $s=j2\pi f$ in the model. At 20 Hz the percentage passed is $100/\sqrt{1+(2\pi\cdot20\cdot\tau)^2}$. Use $\tau$ in **seconds** here. A lower percentage suppresses more noise.
+3. **Energy.** At 2.00 V, $E_C=CV^2/2$. Multiply C in nF by 0.002 for µJ at this voltage. This is stored energy at one instant. Daily battery use would require a measurement of supply power over time.
 
-1. **Model the rising edge.** Start time at the rising edge and use zero initial capacitor voltage. With input $v_i$ and output $v_o=V(A)$, incoming-positive KCL at A gives $(v_i-v_o)/R-C\,dv_o/dt=0$. Take the Laplace transform using $\mathcal{L}\{dv_o/dt\}=sV_o(s)$ and solve for $H(s)=V_o(s)/V_i(s)$. For an ideal 4 V step, write $V_o(s)=H(s)\,4/s$. Use partial fractions and the inverse transform to obtain $v_o(t)$ and identify $\tau$. The transform pairs $1/s\leftrightarrow 1$ and $1/(s+a)\leftrightarrow e^{-at}$ apply for $t\geq 0$.
-2. **Check your prediction with two runs.** Reuse the **470 nF** Part B trace. Change only C1 to **940 nF** (`940n`) and rerun with the same 10 kΩ resistor, pulse and transient settings. For each rising trace, read the first clock time at which **V(A) reaches 2.53 V** (63.2% of 4 V). Subtract the **1 ms** edge time and compare the elapsed time with your predicted $\tau$. Use the ideal 4 V level as the reference for both runs.
-3. **Compare filtering and stored energy.** Set $s=j2\pi f$ in your transfer function. At **20 Hz**, calculate the output-to-input amplitude ratio $|H|$ for each capacitor. The cutoff $f_c=1/(2\pi RC)$ helps you explain which frequencies are attenuated more strongly. On each rising trace, both capacitors pass **2.00 V**. Compare their stored energies at that voltage using $E_C=\tfrac12 CV^2$, and report in µJ. This is energy held in the capacitor at that instant.
-4. **Recommend one filter.** In the same PDF, give your short derivation and a two-row comparison of predicted and measured response time (ms), 20 Hz amplitude passed (%) and stored energy at 2.00 V (µJ). Use one measured time and one calculated comparison to explain which capacitor meets your target and what the school gives up by choosing it.
-
-**Grading.** Include this note in your Lab 10 PDF. It is worth 5% of the course grade. Earn one point each for a design criterion, measured evidence, a calculated comparison with units, an explanation of the trade-off and a justified recommendation.
+**Grading.** Put this note in the same lab PDF. It is worth 5% of your course grade. Earn one point each for a criterion, measured evidence, a calculated comparison with units, a trade-off and a justified recommendation.
 
 ## PDF lab report
 
-Submit **one PDF** named `ECE211_Lab10_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
+**One page is enough.** Use a second if the image or note needs space. Copy these lines into your document or write them by hand. Replace the bracketed line with **one screenshot** of your own Part B drawing. Show the labels and values. The design note below serves as your caption. If AI helped draft it, mention its role and one decision you made there.
 
-- **Part A.** Give the measured charging and discharging time constants. Compare the signed charge from the log with $C\Delta v_C$, using the measured endpoint voltages.
-- **Part B.** Insert a screenshot of your own RC circuit and a plot of $v_C$ and $i_C$ on aligned time axes. For each edge, give the edge time, cursor time, elapsed time and predicted and measured capacitor voltage at one $\tau$. Use the current sign to explain how the capacitor voltage changes through each edge.
-- **Design note.** Put your filter model, the two capacitor results and your recommendation in this PDF. [Energy and response-time instructions](#sustainability-design-note-on-energy-and-response-time)
+```text
+Name ___    Date ___    Lab 10 · What stays continuous at a capacitor?
+[My labeled Part B schematic]
+A   Current sign after rise ___ and fall ___. Voltage stayed ___.
+B   Vi − (1 + sRC)Vo = 0 gives H(s) = ___.
+4H(s)/s = 4/s − ___ gives step voltage 4(1 − exp(−t/___)) V.
+Capacitance   Predicted τ    Measured τ    Passed at 20 Hz    Energy at 2 V
+470 nF        ___ ms         ___ ms         ___ %              ___ µJ
+940 nF        ___ ms         ___ ms         ___ %              ___ µJ
+I chose a target of ___ and predicted ___.
+I recommend ___ because I measured ___ and calculated ___.
+The trade-off is ___. To check it at the school I would ___.
+```
+
+Export **one PDF** named `ECE211_Lab10_Lastname.pdf` with your last name. Reopen it to check legibility, submit to **Lab 10** in Lamakū and confirm receipt. Keep your schematic. No additional plots, practice logs or video summaries are due.
 
 [Return to the semester outline](00-semester-outline.md)
 

@@ -1,6 +1,8 @@
 import path from "node:path";
 import { labModes } from "./lab-scenes.mjs";
 import { attachVideos, videoDirectory, videos } from "./videos.mjs";
+import { dueSummary, planIncludes, practiceTips, weeklyPlan } from "./weekly-plan.mjs";
+import { finalExam, formatGuide, recommendation, weeks } from "./weeks.mjs";
 import {
   units,
   chapterDescriptions,
@@ -44,7 +46,7 @@ const bookIcon = "data:image/svg+xml," + encodeURIComponent(
 const navItems = [
   ["index.html", "Overview"],
   [chapterIndex, "Textbook"],
-  [labIndex, "Weekly labs"],
+  [labIndex, "Weekly plan & labs"],
   [studyRoute, "Study guide"],
   [report, "Report guide"],
 ];
@@ -74,7 +76,7 @@ ${script ? `<link rel="stylesheet" href="${relative(route, "assets/inquiry.css")
 <main id="main" tabindex="-1">${content}</main>
 <footer><div class="wrap foot-inner"><span><b>ECE 211</b> · Kapiʻolani Community College</span><nav aria-label="Course resources"><a href="${relative(route, studyRoute)}#practice-by-chapter">Practice by chapter</a>${navLink(route, semester, "Semester outline")}<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></nav></div></footer></body></html>`;
 }
-const labsFor = (item, labs) => labs.filter((l) => l.readChapters.includes(item.number));
+const labsFor = (item, labs) => labs.filter((l) => planIncludes(l, item.number));
 const fileLink = (route, target, label) =>
   navLink(route, target, label, ` download="${esc(path.posix.basename(target))}"`);
 
@@ -115,8 +117,8 @@ export function home(chapters, labs) {
     `<div class="hero-band"><div class="wrap hero">
 <div class="hero-copy"><p class="eyebrow">ECE 211 <span>·</span> Kapiʻolani Community College</p>
 <h1>Basic Circuit<br>Analysis</h1>
-<p class="hero-intro">Predict a meter reading, change a circuit and see what happens. Check your reasoning in each chapter, then test it in LTspice.</p>
-<div class="actions">${navLink(route, chapters[0].route, "Read Chapter 1", ' class="button primary"')}${navLink(route, labIndex, "Find a weekly lab", ' class="button secondary"')}</div></div>
+<p class="hero-intro">Start with your week. Watch Circuit Break as you read, try the optional chapter tutor and test your prediction in the lab.</p>
+<div class="actions">${navLink(route, labIndex, "Find my week", ' class="button primary"')}${navLink(route, chapters[0].route, "Read Chapter 1", ' class="button secondary"')}</div></div>
 <figure class="cover home-model" id="walk-preview" hidden>
 <div class="plot-title"><div><p>Series RLC · Chapter 8</p><h2>Where does the energy go?</h2></div></div>
 <p class="preview-question"><b>Predict</b> whether current stops at zero volts. <b>Observe</b> the reading at First zero. <b>Explain</b> what keeps charge moving.</p>
@@ -134,6 +136,7 @@ export function home(chapters, labs) {
     <div class="capstone"><span class="range">Week 16</span>${navLink(route, labs.at(-1).route, "Design a net-zero house with Aladdin →")}</div>
   </section>
   <aside class="resources"><h2>Study materials</h2>
+    <p><a href="${studyRoute}#pat-practice">Learn and study for exams with PAT</a><span>${recommendation}</span></p>
     <p>${navLink(route, studyRoute, "How to study a circuit")}<span>Start with a voltmeter, then try a self-check for each chapter.</span></p>
     <p><a href="${relative(route, chapter(4).route)}#node-voltage-method">Walk through a circuit</a><span>Follow the same sensor through node voltages, mesh currents and equivalent circuits.</span></p>
     <p><a href="${relative(route, chapter(6).route)}#capacitor-voltage-cannot-jump-instantaneously">Explore a capacitor in 3D</a><span>Rotate the plates and follow the voltage as current reverses.</span></p>
@@ -164,7 +167,9 @@ export function directory(kind, items) {
           const description = book
             ? `<p>${esc(chapterDescriptions[item.number - 1])}</p>`
             : `<p>${item.readChapters.length ? esc(item.readChapters.map((n) => "Ch. " + n).join(" · ")) : "Aladdin student workbook"}${isShortLab(item.number) ? ' <span class="short-label">One-page report</span>' : ""}</p>`;
-          return `<li><a class="catalog-row" href="${relative(route, item.route)}"><span class="entry-number">${book ? "Chapter" : "Week"} ${String(item.number).padStart(2, "0")}</span><div><h3>${esc(item.title)}</h3>${description}</div></a></li>`;
+          const when = book ? "" : `<p class="row-deadline">${dueSummary(item.number)}</p>`;
+          const notice = !book && [2,9].includes(item.number) ? `<p class="week-event">${weeks[item.number].extra}</p>` : "";
+          return `<li><a class="catalog-row" href="${relative(route, item.route)}"><span class="entry-number">${book ? "Chapter" : "Week"} ${String(item.number).padStart(2, "0")}</span><div><h3>${esc(item.title)}</h3>${description}${when}</div></a>${notice}</li>`;
         })
         .join("");
       return `<section id="${u.id}" class="catalog-section unit-${i + 1}"><p class="range">${rangeName("Week", u.weeks)}</p><h2>${esc(u.title)}</h2><p class="unit-intro">${esc(u.blurb)}</p><ul class="catalog-list">${rows}</ul></section>`;
@@ -173,17 +178,18 @@ export function directory(kind, items) {
   const jumps = shownUnits
     .map((u) => `<a href="#${u.id}">${esc(u.title)}</a>`)
     .join("");
-  const title = book ? "Textbook" : "Weekly labs";
+  const title = book ? "Textbook" : "Weekly plan and labs";
   return page(
     route,
     title,
     route,
     `<div class="wrap directory"><p class="eyebrow">ECE 211 · ${book ? "Open textbook" : "Lab guide"}</p><h1>${title}</h1>
-<p class="lede">${book ? "Eight chapters, from voltage references to second-order RLC transients. Each chapter links to the labs that use its sections." : "Weeks 1–15 use LTspice. Week 16 uses Aladdin to design a net-zero house. Choose a week for the activity and PDF submission instructions."}</p>
+<p class="lede">${book ? "Some chapters span several weeks. Use the weekly plan to find your sections, Circuit Break stories and recommended PAT practice." : "Spring 2027 · Choose a week for the assigned reading, videos, recommended PAT practice and lab. Allow about 30 minutes for the lab and PDF after studying. Submit in Lamakū."}</p>
+${book ? "" : `<p class="weekly-intro">${recommendation} <a href="../study-guide.html#pat-practice">How to use Learn and Quiz</a></p>`}
 <div class="directory-tools">${book ? navLink(route, items[0].route, "Read Chapter 1", ' class="button primary"') : navLink(route, semester, "Semester outline", ' class="button primary"')}
 ${book ? `<a class="text-link" href="${relative(route, items[0].route)}#book-topic-index">Book topic index</a>` : navLink(route, report, "PDF report instructions", ' class="text-link"')}
 ${book ? fileLink(route, pdfArchive, "All chapter PDFs (ZIP)") : fileLink(route, starterArchive, "All LTspice starters (ZIP)")}</div>
-<div class="catalog-layout"><aside class="catalog-rail"><p class="rail-title">Course units</p><nav aria-label="Course units">${jumps}</nav></aside><div>${groups}</div></div></div>`,
+<div class="catalog-layout"><aside class="catalog-rail"><p class="rail-title">Course units</p><nav aria-label="Course units">${jumps}${book ? "" : '<a href="#finals">Finals week</a>'}</nav></aside><div>${groups}${book ? "" : `<section class="catalog-section" id="finals"><p class="range">Week 17</p><h2>Finals week</h2><p>${finalExam.split(" · ")[1]}</p><p>Try the final sample problem in Lamakū before revealing the solution. Use the <a href="${relative(route, items.at(-1).route)}#final-practice">Week 16 review</a> for PAT practice. Take the exam independently in Lamakū with Honorlock. Close all AI tools first.</p></section>`}</div></div></div>`,
     book
       ? "Browse the eight open textbook chapters by course unit."
       : "Browse fifteen LTspice experiments and the Week 16 Aladdin design workbook.",
@@ -210,7 +216,17 @@ export function studyGuide(chapters, labs) {
       <p class="eyebrow">ECE 211 · Study guide</p>
       <h1>How to study a circuit</h1>
       <p class="lede">Try one small change at a time. If you are new to circuits, a prediction as simple as “the voltage will fall” is a good place to start.</p>
-      <div class="directory-tools"><a class="button primary" href="#practice-by-chapter">Practice by chapter</a><a href="#videos">All videos</a>${navLink(route, labIndex, "Find this week’s lab")}</div>
+      <div class="directory-tools">${navLink(route, labIndex, "Find my week", ' class="button primary"')}<a href="#pat-practice">Learn and Quiz</a><a href="#practice-by-chapter">Practice by chapter</a><a href="#videos">All videos</a></div>
+      <section class="guide-block" id="pat-practice">
+        <h2>Study with PAT</h2>
+        <p>${recommendation} Start with your weekly guide in Lamakū. Watch the first Circuit Break story or read its transcript, pause to predict the result and read the assigned sections with the remaining stories. Explain one result in your own words.</p>
+        <div class="guide-pair"><div><h3>Learn one topic at a time</h3>${practiceTips()}
+        <p>Each tutor covers a full chapter. Work on this week’s topic. You can stop when you can solve a fresh example and explain your answer without a hint.</p></div>
+        <div><h3>Get ready for an exam</h3><p>${formatGuide}</p>
+        <p>Try the sample before revealing its solution. For another problem, try asking PAT Chat, “Give me a medium question on divider loading. Ask for a choice, a number with units and a short explanation. Wait for my answer.” Change the topic to match your week.</p>
+        <p>Use the Honorlock Practice Exam for setup. Close PAT and all other AI tools before a graded exam. For independent practice, cover a worked solution or use a chapter self-check.</p></div></div>
+        <div class="topic-links">${chapters.map(c => `<a href="${c.route}#chapter-tutor">Chapter ${c.number} PAT</a>`).join("")}</div>
+      </section>
       <div class="first-reading">
         <div><p class="eyebrow">Your first measurement</p>
           <h2>What if you swap the leads?</h2>
@@ -312,9 +328,13 @@ export function reader(item, body, chapters, labs) {
       : "";
   const secondary = book ? "Related weekly labs" : "Assigned chapters";
   const chapterTutor = book && chapterTutors[item.number];
-  const tutor = chapterTutor ? `<aside class="chapter-tutor" aria-labelledby="tutor-title">
-    <h2 id="tutor-title">Practice with the Chapter ${item.number} tutor</h2>
-    <p>${esc(chapterTutor.prompt)} Ask PAT for a hint, or try an ungraded quiz.</p>
+  const weeklyLinks = book ? related.map(l => `<a href="${relative(route, l.route)}#week-plan">Week ${l.number}</a>`).join(" · ") : "";
+  const tutor = chapterTutor ? `<aside class="chapter-tutor" id="chapter-tutor" aria-labelledby="tutor-title">
+    <h2 id="tutor-title">Study with the Chapter ${item.number} tutor</h2>
+    <p><strong>Find your sections and videos</strong> · ${weeklyLinks}</p>
+    <p>${recommendation}</p>
+    <p><strong>Learn</strong> one topic, then try <strong>Quiz</strong> without hints. ${esc(chapterTutor.prompt)}</p>
+    <details><summary>Using Learn and Quiz for exam practice</summary>${practiceTips()}<p>${formatGuide} <a href="../study-guide.html#pat-practice">Study tips</a></p></details>
     <p>Opening PAT connects to IFI’s tutor service, which uses Gemini and saves conversations for review. Leave out names, student IDs and other personal details.</p>
     <button type="button" class="button secondary" id="open-chapter-tutor" data-chatbot-id="${chapterTutor.id}" hidden>Open chapter tutor</button>
     <span id="tutor-status" role="status"></span>
@@ -322,11 +342,13 @@ export function reader(item, body, chapters, labs) {
   </aside>` : "";
   const tools = [];
   if (book) {
-    tools.push('<a href="#self-check" class="button primary">Try a self-check</a>');
+    tools.push('<a href="#chapter-tutor" class="button primary">Practice with PAT</a>');
+    tools.push('<a href="#self-check">Try a self-check</a>');
     tools.push(navLink(route, item.pdf, "Chapter PDF"));
     tools.push('<a href="#related">Related labs</a>');
   }
   if (weekly) {
+    tools.push('<a href="#week-plan">This week’s plan</a>');
     tools.push(`<a href="#read-first" class="button primary">${item.bundle ? "Assigned reading" : "Aladdin and workbook"}</a>`);
     if (item.bundle)
       tools.push(fileLink(route, item.bundle, item.bundle.endsWith(".zip") ? "Starter files (ZIP)" : "Starter schematic (.asc)"));
@@ -354,7 +376,7 @@ export function reader(item, body, chapters, labs) {
   <div class="wrap reader-layout"><aside class="reader-rail">
   <div class="desktop-contents"><p class="rail-title">On this page</p><nav aria-label="On this page">${tocLinks}</nav></div>
   <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page">${tocLinks}</nav></details>
-  </aside><div class="read-column">${tutor}<article class="prose">${body}</article>
+  </aside><div class="read-column">${tutor}${weekly ? weeklyPlan(item,chapters,relative,esc) : ""}<article class="prose">${body}</article>
 ${related.length ? `<section id="related" class="related"><div class="section-top"><h2>${secondary}</h2>${navLink(route, context, book ? "All weekly labs" : "All chapters")}</div><div>${relatedLinks}</div></section>` : ""}
 ${previous || next ? `<nav class="pager" aria-label="Reading order">${nav("Previous", previous)}${nav("Next", next)}</nav>` : ""}
   </div></div>`,

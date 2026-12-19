@@ -4,18 +4,18 @@
 
 **Hawaiʻi school monitoring station.** Two sensors measure conditions at different places at the school. Suppose both signals rise equally. The subtractor should tell the team whether the difference between locations changed. Compare its output with a measurement inside the amplifier to explain what that output alone can tell you.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+Allow about **30 minutes** after studying. Use 5 minutes for A, 12 for B, 8 for your caption and readings, and 5 for the PDF and upload. [Open the report template](#pdf-lab-report) first. Fill it in as you go. [Writing options](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
 
-Bloom’s revised taxonomy is a framework for organizing educational goals and learning objectives by **cognitive complexity**, from recalling a circuit law to designing an experiment. My goal is for you to work at the **three highest levels**. You’ll analyze how a circuit works, evaluate a claim against your measurements, and create a test or explanation of your own. Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+Bloom’s revised taxonomy groups learning goals by how much thinking they require. Aim for the top three levels. Analyze the circuit, evaluate your prediction and create an explanation from the evidence. **The prompts below are optional thinking aids.**
 
 ![Six-tier pyramid of Bloom’s revised taxonomy. At the base, Remember brings facts or definitions to mind (recall, recognize, list). Understand puts an idea into your own words (explain, interpret, summarize). Apply uses what you know to solve a problem (use, demonstrate, solve). A bracket marks the upper three tiers. Analyze breaks an idea into parts to find connections (compare, distinguish, relate). Evaluate uses criteria and evidence to judge a claim (check, judge, justify). Create, at the apex, combines ideas to make something new (imagine, design, plan).][blooms-taxonomy-figure]
 
 [Read the pyramid as text](pdf-lab-report-guide.md#text-version-of-blooms-taxonomy-pyramid)
 
 - **Analyze** what happens to the input difference when you raise both source voltages equally.
-- **Evaluate** your explanation against the readings at P and OUT across the two runs. Which voltage moves, and why?
+- **Evaluate** whether the measured output change agrees with the change in the difference between the inputs.
 - **Create** a third input pair on paper that would change P while keeping OUT at the same value. Choose values that keep the amplifier in its linear range.
 
 ## Read first
@@ -34,9 +34,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 *In the chapter N and O are NS and OS on the starter. Follow the two input arrows before interpreting the negative current reading.*
 
-1. In **09-two-inputs.asc**, trace IN1 through 20 kΩ and IN2 through 10 kΩ to NS. The feedback from OS is 40 kΩ. In the difference stage both resistor ratios are 36 kΩ / 12 kΩ. Write an expression for each output, keeping **IN2 minus IN1** as the subtraction order for OD.
-2. Predict both outputs with IN1 = +0.60 V and IN2 = −0.10 V. Run the operating point and read **V(os)**, **V(od)**, **I(RiS)**, **I(Rsecond)** and **I(RfS)**. With the two input references toward NS and the feedback reference toward OS, check $i_1+i_2-i_f=0$ for negligible pin current. Explain the negative reading on the second input resistor.
-3. On paper, hold IN1 fixed and raise IN2 to zero. Use your expressions to predict the *change* in each output. Which resistor ratio sets each change?
+1. In **09-two-inputs.asc**, IN1 is +0.60 V and IN2 is −0.10 V. Trace the two paths to NS. With 40 kΩ feedback, the contributions to the sum are $-2(0.60)$ and $-4(-0.10)$ volts. Add them, keeping both signs.
+2. Run once and read **V(os)** for the sum and **V(od)** for the difference. Check OD against $3(V_{\rm IN2}-V_{\rm IN1})$.
 
 [Interactive figure · Move the two sensor inputs together](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/09-two-input-amplifiers.html#lab-visual)
 
@@ -50,15 +49,21 @@ Choose **File → New Schematic** and save the blank sheet as **w09-build.asc** 
 
 1. Place a **UniversalOpamp2**. As in Week 8, power its supply pins from **VCC** and **VEE** using two grounded voltage sources set to `6` and `-6`. Add two signal sources with negative terminals grounded. Label their positive terminals **IN1** (+0.25 V) and **IN2** (+0.55 V).
 2. Wire **10k** from IN1 to the inverting pin **N** and **20k** from output **OUT** back to N. Wire a second **10k** from IN2 to the noninverting pin **P** and a second **20k** from P to 0. Label P, N and OUT. Trace the feedback resistor all the way from OUT to the minus input before running.
-3. Place `.op`. Use the divider on P to predict its voltage and the matched ratio to predict $v_{\rm out}=2(v_{\rm IN2}-v_{\rm IN1})$. Run and record **V(p)** and **V(out)**. Raise both signal sources by +0.20 V, to +0.45 and +0.75 V respectively. Predict and repeat.
-4. Compare the signed change of P with the change of OUT. The output should be near +0.60 V in both runs. If your result is −0.60 V, trace which source feeds the inverting input.
+3. Place `.op`. Predict OUT using $2(V_{\rm IN2}-V_{\rm IN1})$. Run and record **V(out)**. Change IN1 to **+0.45 V** and IN2 to **+0.75 V**. Repeat. If your sign is reversed, check which source connects to the minus input.
 
 ## PDF lab report
 
-Submit **one PDF** named `ECE211_Lab09_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
+**One page is enough.** Use a second if the image or note needs space. Copy these lines into your document or write them by hand. Replace the bracketed line with **one screenshot** of your own Part B drawing. Show the labels and values. Explain the reading in the caption. If AI helped draft it, mention its role and one decision you made there.
 
-- **Part A.** Show the measured summing-node currents in $i_1+i_2-i_f=0$ and explain the sign of the second input current.
-- **Part B.** Insert a screenshot of your own subtractor showing P, N and OUT. For each input pair, list both input voltages and the predicted and measured P and OUT voltages. Use P and OUT to explain how both sensor signals can rise even when the difference reported by the station stays the same.
+```text
+Name ___    Date ___    Lab 09 · What does an amplifier do with two sensor readings?
+[My labeled Part B schematic]
+A   Contributions ___ V and ___ V. Measured OS ___ V, OD ___ V.
+B   Predicted OUT ___ V. First run ___ V, second run ___ V.
+Caption   Raising both inputs by 0.20 V made OUT ___ because ___.
+```
+
+Export **one PDF** named `ECE211_Lab09_Lastname.pdf` with your last name. Reopen it to check legibility, submit to **Lab 9** in Lamakū and confirm receipt. Keep your schematic. No additional plots, practice logs or video summaries are due.
 
 [Return to the semester outline](00-semester-outline.md)
 

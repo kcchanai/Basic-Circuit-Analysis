@@ -4,11 +4,11 @@
 
 **Hawaiʻi school monitoring station.** The station switches off a branch containing coils. The drive voltage can fall while current still flows. Follow the voltage and current signs at turn-off to tell the school team where the energy stored during the on interval goes.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+Allow about **30 minutes** after studying. Use 5 minutes for A, 12 for B, 8 for your caption and readings, and 5 for the PDF and upload. [Open the report template](#pdf-lab-report) first. Fill it in as you go. [Writing options](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
 
-Bloom’s revised taxonomy is a framework for organizing educational goals and learning objectives by **cognitive complexity**, from recalling a circuit law to designing an experiment. My goal is for you to work at the **three highest levels**. You’ll analyze how a circuit works, evaluate a claim against your measurements, and create a test or explanation of your own. Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+Bloom’s revised taxonomy groups learning goals by how much thinking they require. Aim for the top three levels. Analyze the circuit, evaluate your prediction and create an explanation from the evidence. **The prompts below are optional thinking aids.**
 
 ![Six-tier pyramid of Bloom’s revised taxonomy. At the base, Remember brings facts or definitions to mind (recall, recognize, list). Understand puts an idea into your own words (explain, interpret, summarize). Apply uses what you know to solve a problem (use, demonstrate, solve). A bracket marks the upper three tiers. Analyze breaks an idea into parts to find connections (compare, distinguish, relate). Evaluate uses criteria and evidence to judge a claim (check, judge, justify). Create, at the apex, combines ideas to make something new (imagine, design, plan).][blooms-taxonomy-figure]
 
@@ -20,8 +20,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 ## Read first
 
-- Chapter 6 · [Inductor current cannot jump instantaneously](../Open%20Textbook/06-energy-storage-and-coupling.md#inductor-current-cannot-jump-instantaneously), [Carry the state through a switch](../Open%20Textbook/06-energy-storage-and-coupling.md#carry-the-state-through-a-switch), [Combine elements while keeping track of their state](../Open%20Textbook/06-energy-storage-and-coupling.md#combine-elements-while-keeping-track-of-their-state).
-- Chapter 7 · [RL natural response](../Open%20Textbook/07-first-order-transients.md#rl-natural-response), [RL step response](../Open%20Textbook/07-first-order-transients.md#rl-step-response).
+- Chapter 6 · [Inductors and magnetic-field energy](../Open%20Textbook/06-energy-storage-and-coupling.md#inductors-and-magnetic-field-energy), [Inductor current cannot jump instantaneously](../Open%20Textbook/06-energy-storage-and-coupling.md#inductor-current-cannot-jump-instantaneously), [Carry the state through a switch](../Open%20Textbook/06-energy-storage-and-coupling.md#carry-the-state-through-a-switch), [Combine elements while keeping track of their state](../Open%20Textbook/06-energy-storage-and-coupling.md#combine-elements-while-keeping-track-of-their-state).
+- Chapter 7 · [RL natural response](../Open%20Textbook/07-first-order-transients.md#rl-natural-response), [RL step response](../Open%20Textbook/07-first-order-transients.md#rl-step-response), [Compare the four worked responses](../Open%20Textbook/07-first-order-transients.md#compare-the-four-worked-responses), [General first-order response](../Open%20Textbook/07-first-order-transients.md#general-first-order-response).
 
 ## Starter files
 
@@ -37,9 +37,8 @@ Keep each saved-trace file beside its matching schematic. Open the **.asc** file
 
 *These are the starter’s recorded traces. Use the shared time axis to read current and coil voltage on the same side of a switching edge.*
 
-1. **11-inductor-pulse.asc** has 24 Ω in series with 96 mH. The supply starts at −2.4 V, changes to +12 V at 1 ms and falls to 0 V at 33 ms. Take the coil current from A to 0 and the voltage drop as $V_A-V_0$. Predict the initial and driven steady currents and $\tau=L/R$. Use the clockwise drop sum $-V_S+Ri_L+v_L=0$ to predict $v_L$ just after the rising edge.
-2. Run and align **I(L1)** with **V(A)**. Read the current and voltage on either side of each edge. On the rising and decaying segments measure the elapsed time needed to close 63.2% of the gap to the new final current. Compare each interval with $L/R$.
-3. Just after turn-off, calculate $p_{L,\rm abs}=v_Li_L$ and $w_L=\tfrac12Li_L^2$. Explain how positive current can coexist with negative coil voltage and where the energy goes as the current decays.
+1. Run **11-inductor-pulse.asc**. Trace **I(L1)** from just before 1 ms until the supply turns off at 33 ms. Current points from A to 0. Read it near the end of the rise.
+2. Just after 33 ms, read the signs of **I(L1)** and **V(A)**. Watch the current decay. Which quantity reverses sign at turn-off?
 
 [Interactive figure · Follow the current through turn-off](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/11-rl-switching.html#lab-visual)
 
@@ -52,15 +51,24 @@ Choose **File → New Schematic** and save the blank sheet as **w11-build.asc** 
 *The voltage across both coils is V(A). The individual drops are V(A,M) and V(M), following the marked current reference.*
 
 1. Wire **V1** positive through a **40 Ω** resistor to **A**. Wire one **40m** inductor from A to **M**, then another **40m** inductor from M down to 0. Ground V1’s negative terminal. Use separate, uncoupled inductors and enter **0** for their series resistance. Set V1 to `PULSE(0 4 1m 1u 1u 20m 100m)`. The 20 ms high interval starts after the 1 µs rise. The falling ramp begins at 21.001 ms, shown as 21 ms in the ideal model.
-2. Place `.tran 0 35m 0 5u`. Predict the steady current, $\tau=(L_1+L_2)/R$ and the sign of each coil voltage just after the falling edge near 21 ms. Run. In one pane plot the series current through the lower coil using **I(L2)** with a downward probe reference (negate the trace if the reference points up). In another plot **V(A)** across both coils, **V(A,M)** across the first and **V(M)** across the second.
-3. Read the current and the three voltages just after the falling edge. Check that the two coil drops add to the total. Use the measured current to calculate the total stored magnetic energy. Can a current of roughly +0.100 A persist while each coil has a drop near −2 V?
+2. Place `.tran 0 35m 0 5u`. Before running, predict the current just before turn-off using 4 V / 40 Ω. For the moment after turn-off, predict the sign of the two equal coil drops.
+3. Run. Just after the fall, near **21.01 ms**, read **I(L2)** down, **V(A)** and **V(M)**. Negate a current probe pointing up. The upper coil drop is $V_A-V_M$ and the lower drop is $V_M$. They should add to $V_A$.
+4. Use the same current in amperes for both coils. Stored energy in mJ is $1000(0.080)i^2/2$. A negative product $V_Ai$ means the pair is returning energy.
 
 ## PDF lab report
 
-Submit **one PDF** named `ECE211_Lab11_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
+**One page is enough.** Use a second if the image or note needs space. Copy these lines into your document or write them by hand. Replace the bracketed line with **one screenshot** of your own Part B drawing. Show the labels and values. Explain the reading in the caption. If AI helped draft it, mention its role and one decision you made there.
 
-- **Part A.** Show the signed coil voltage and current immediately after turn-off. Use them to calculate absorbed power and explain its sign.
-- **Part B.** Insert a screenshot of your own two-coil circuit showing A, M and ground. Include the current and voltage traces on aligned time axes and mark turn-off. Give the calculated time constant, measured current, both coil drops and measured total drop. Check that the two drops add to the total, then calculate the stored energy and identify the component that absorbs it after the station drive returns to zero.
+```text
+Name ___    Date ___    Lab 11 · Where does the coil’s energy go when the drive turns off?
+[My labeled Part B schematic]
+A   Current before turn-off ___ A. Afterward, signs of i ___ and v ___.
+B   Predicted current ___ A. Just after turn-off I read ___ A.
+Total ___ V, upper coil ___ V, lower coil ___ V. Stored ___ mJ.
+Caption   The coils are absorbing / returning energy because ___.
+```
+
+Export **one PDF** named `ECE211_Lab11_Lastname.pdf` with your last name. Reopen it to check legibility, submit to **Lab 11** in Lamakū and confirm receipt. Keep your schematic. No additional plots, practice logs or video summaries are due.
 
 [Return to the semester outline](00-semester-outline.md)
 

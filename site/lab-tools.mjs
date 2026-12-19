@@ -16,6 +16,33 @@ import {
 
 const panel = document.querySelector("#lab-visual");
 const week = +panel.dataset.week;
+// Keep each report usable as plain text in Markdown, on paper and without JS.
+for (const block of document.querySelectorAll(".prose pre:has(code.language-text)")) {
+  const report = block.matches("#pdf-lab-report ~ pre");
+  const controls = document.createElement("div");
+  controls.className = "lab-copy";
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.textContent = report ? "Copy report template" : "Copy LTspice directives";
+  const status = document.createElement("span");
+  status.setAttribute("role", "status");
+  controls.append(copy, status);
+  block.before(controls);
+  copy.addEventListener("click", async () => {
+    const text = block.textContent.trimEnd();
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = report ? "Copied. Paste into your document." : "Copied. Paste into a SPICE directive.";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(block);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = "Text selected. Use Copy on your device.";
+    }
+  });
+}
 const ink = "#133843",
   teal = "#006961",
   blue = "#295aaf",
@@ -45,7 +72,7 @@ element(
     ? "Use your own Aladdin totals in the workbook. Entries here stay on this page."
     : week === 1
       ? "Use the starter reading or your LTspice run as directed above."
-      : "Use this ideal model to check a prediction. Collect your report measurements and screenshots in LTspice.",
+      : "Use this ideal model to check a prediction. Use LTspice for your readings and Part B screenshot.",
 );
 function btn(parent, text, fn) {
   const b = element("button", "", parent, text);

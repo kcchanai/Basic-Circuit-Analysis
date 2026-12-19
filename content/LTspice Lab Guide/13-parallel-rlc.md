@@ -1,14 +1,14 @@
 # Week 13 · Why can a sustained current step produce a voltage pulse?
 
-**What you should be able to do.** Distinguish a charged parallel network released with its source disconnected from one driven by a current step. Use KCL to predict its initial slope and its final branch currents.
+**What you should be able to do.** Distinguish natural and driven responses and check the branch currents at a voltage peak.
 
 **Hawaiʻi school monitoring station.** After the station wakes, a voltage pulse can fade even while its current source stays on. If a technician sees nearly zero volts at A, which current reading could distinguish a still-driven branch from one that has finished discharging?
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+Allow about **30 minutes** after studying. Use 5 minutes for A, 12 for B, 8 for your caption and readings, and 5 for the PDF and upload. [Open the report template](#pdf-lab-report) first. Fill it in as you go. [Writing options](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
 
-Bloom’s revised taxonomy is a framework for organizing educational goals and learning objectives by **cognitive complexity**, from recalling a circuit law to designing an experiment. My goal is for you to work at the **three highest levels**. You’ll analyze how a circuit works, evaluate a claim against your measurements, and create a test or explanation of your own. Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+Bloom’s revised taxonomy groups learning goals by how much thinking they require. Aim for the top three levels. Analyze the circuit, evaluate your prediction and create an explanation from the evidence. **The prompts below are optional thinking aids.**
 
 ![Six-tier pyramid of Bloom’s revised taxonomy. At the base, Remember brings facts or definitions to mind (recall, recognize, list). Understand puts an idea into your own words (explain, interpret, summarize). Apply uses what you know to solve a problem (use, demonstrate, solve). A bracket marks the upper three tiers. Analyze breaks an idea into parts to find connections (compare, distinguish, relate). Evaluate uses criteria and evidence to judge a claim (check, judge, justify). Create, at the apex, combines ideas to make something new (imagine, design, plan).][blooms-taxonomy-figure]
 
@@ -37,9 +37,8 @@ Keep each saved-trace file beside its matching schematic. Open the **.asc** file
 
 *Follow the same instant from the upper voltage trace down to the branch currents. At the voltage maximum, the slope of the capacitor voltage is zero.*
 
-1. Open **13a-parallel-release.asc**. A 40 Ω resistor, 1 H coil and 100 µF capacitor share A and 0. The source branch is open, $v_C(0)=+2.00$ V and $i_L(0)=0$. Reference all three currents down from A. Use $-i_R-i_L-i_C=0$ and $i_C=C\,dv/dt$ to predict the initial voltage slope. Calculate $\alpha=1/(2RC)$ and $\omega_0=1/\sqrt{LC}$ to classify the roots. Run and locate the first zero of **V(A)**.
-2. Open **13b-parallel-drive.asc**. R is now 50 Ω. Both states start at zero and the input rises to 20 mA into A. Predict which branch carries the current immediately after an ideal step and which carries it at steady DC. Run. Locate the maximum of **V(A)** and read **I(R1)**, **I(L1)** and **I(C1)** at that time. Use $I_s-i_R-i_L-i_C=0$ and explain how you could identify the zero capacitor current from the voltage plot alone.
-3. Set the two starter plots side by side. In each circuit the three elements share two nodes. What supplies the energy after switching? In your notes label each run **parallel natural** or **parallel step**. At steady DC the ideal inductor has zero voltage and the capacitor carries zero current. Predict the late **V(A)** in the release and the late downward **I(L1)** in the step. Check both at **170 ms**, near the end of the runs. The node voltage can return to zero in both runs. Which current reading tells you the source is still on?
+1. Open **13a-parallel-release.asc**. The charged capacitor supplies the network after the source disconnects. Run and read **V(A)** at **170 ms**. Mark it “parallel natural.”
+2. Open **13b-parallel-drive.asc**. The 20 mA source stays on. Run and read **I(L1)** downward at **170 ms**. Mark it “parallel step.” At steady DC, a coil can carry current even when its voltage is zero.
 
 [Interactive figure · Follow the three branch currents to the peak](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/13-parallel-rlc.html#lab-visual)
 
@@ -52,15 +51,24 @@ Choose **File → New Schematic** and save the blank sheet as **w13-build.asc** 
 *All four elements share the same two nodes. Look for the time when the capacitor branch current changes sign.*
 
 1. Place four vertical branches between a common top node **A** and ground. Set the resistor to **100 Ω**, the inductor to **1 H** with **0 Ω** series resistance, and the capacitor to **25u**. Point the independent current source **up into A**, with value `PULSE(0 8m 0 1u 1u 200m 400m)`. Both storage elements start unenergized.
-2. Place `.tran 0 60m 0 10u`. Predict the damping class from $\alpha$ and $\omega_0$, the initial voltage slope from incoming-positive KCL and the final inductor current. For this repeated root, write $v(t)=Kt e^{-\alpha t}$ with $t$ in seconds from the step. Use the initial slope for $K$, then set $dv/dt=0$ to predict the peak time and voltage. Run. Plot **V(A)** above the three branch currents, each measured from A to 0.
-3. Find the peak of the voltage trace. At that time record voltage and all three currents. Check $I_s-i_R-i_L-i_C=0$ and identify which current is near zero. Then inspect the right edge of the plot. A peak near 0.59 V at 5 ms is a useful time and amplitude check.
+2. Place `.tran 0 60m 0 10u`. Predict the final coil current. Run and plot **V(A)** and **I(L1)**, positive from A to ground. Use `-I(L1)` if its arrow points up.
+3. At the first voltage peak (near **5 ms**), read voltage and coil current. In mA the resistor current is $1000V_A/100$. At a smooth peak, $i_C=C\,dv/dt$ is nearly zero. Check $8-i_R-i_L-i_C=0$ in mA, allowing for cursor rounding.
+4. Check the coil current near **60 ms**. At steady DC the resistor and capacitor currents approach zero. Save the readings for Week 15.
 
 ## PDF lab report
 
-Submit **one PDF** named `ECE211_Lab13_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
+**One page is enough.** Use a second if the image or note needs space. Copy these lines into your document or write them by hand. Replace the bracketed line with **one screenshot** of your own Part B drawing. Show the labels and values. Explain the reading in the caption. If AI helped draft it, mention its role and one decision you made there.
 
-- **Part A.** Give the initial voltage slope and damping class for the source-free starter. Support the slope with the initial signed branch-current balance. Label the two starter runs by source history and give your predicted and measured late voltage (release) and inductor current (step). Keep those two readings for Week 15.
-- **Part B.** Insert a screenshot of your own parallel circuit with the source arrow visible. Include the voltage and branch-current plots on aligned axes. Compare predicted and measured peak time, peak voltage and final inductor current. At the voltage peak, substitute the four measured signed currents into $I_s-i_R-i_L-i_C=0$. Explain why capacitor current crosses zero there. Use your final inductor-current reading to tell the technician whether the source is still on.
+```text
+Name ___    Date ___    Lab 13 · Why can a sustained current step produce a voltage pulse?
+[My labeled Part B schematic]
+A   At 170 ms, natural V(A) ___ V, step I(L1) ___ mA.
+B   Final coil current predicted ___ mA, measured ___ mA.
+Peak at ___ ms, V(A) ___ V. KCL in mA   8 − ___ − ___ − 0 ≈ 0.
+Caption   At the peak, capacitor current is near zero because ___.
+```
+
+Export **one PDF** named `ECE211_Lab13_Lastname.pdf` with your last name. Reopen it to check legibility, submit to **Lab 13** in Lamakū and confirm receipt. Keep your schematic. No additional plots, practice logs or video summaries are due.
 
 [Return to the semester outline](00-semester-outline.md)
 

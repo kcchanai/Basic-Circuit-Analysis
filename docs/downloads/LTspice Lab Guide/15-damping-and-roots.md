@@ -1,14 +1,14 @@
 # Week 15 · Does adding resistance always suppress ringing?
 
-**What you should be able to do.** Identify the four combinations of topology and excitation. Use characteristic roots and measured peaks to distinguish damping, then test how a resistance choice affects settling and energy loss.
+**What you should be able to do.** Recognize four RLC responses, classify damping and choose a resistor using settling time and startup loss.
 
 **Hawaiʻi school monitoring station.** The school wants a repeatable reading after each wake-up. Changing the damping resistor affects when that reading settles and how much heat the resistor dissipates during startup. Use two traces from your sweep to recommend a resistance.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+Allow about **30 minutes** after studying. Use 4 minutes for A, 11 for B, 10 for the note and 5 for the PDF and upload. [Open the report template](#pdf-lab-report) first. Fill it in as you go. [Writing options](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
 
-Bloom’s revised taxonomy is a framework for organizing educational goals and learning objectives by **cognitive complexity**, from recalling a circuit law to designing an experiment. My goal is for you to work at the **three highest levels**. You’ll analyze how a circuit works, evaluate a claim against your measurements, and create a test or explanation of your own. Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+Bloom’s revised taxonomy groups learning goals by how much thinking they require. Aim for the top three levels. Analyze the circuit, evaluate your prediction and create an explanation from the evidence. **The prompts below are optional thinking aids.**
 
 ![Six-tier pyramid of Bloom’s revised taxonomy. At the base, Remember brings facts or definitions to mind (recall, recognize, list). Understand puts an idea into your own words (explain, interpret, summarize). Apply uses what you know to solve a problem (use, demonstrate, solve). A bracket marks the upper three tiers. Analyze breaks an idea into parts to find connections (compare, distinguish, relate). Evaluate uses criteria and evidence to judge a claim (check, judge, justify). Create, at the apex, combines ideas to make something new (imagine, design, plan).][blooms-taxonomy-figure]
 
@@ -16,17 +16,17 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 - **Analyze** how a change in resistance affects damping in the series and parallel circuits.
 - **Evaluate** your predicted damping classes against the three labeled inductor-current traces in Part B.
-- **Create** a settling criterion for the overlay. Choose a tolerance around the final current. Which trace enters that band first and stays inside for the rest of the plot?
+- **Create** a decision rule. Would you favor the quickest settling time or the smallest heat loss?
 
 ## Read first
 
-- Chapter 8 · [Predict the waveform from the roots](../Open%20Textbook/08-second-order-transients.md#predict-the-waveform-from-the-roots), [What changes when only the series resistance changes?](../Open%20Textbook/08-second-order-transients.md#what-changes-when-only-the-series-resistance-changes), [Estimate frequency and damping from two peaks](../Open%20Textbook/08-second-order-transients.md#estimate-frequency-and-damping-from-two-peaks), [Compare the four worked responses](../Open%20Textbook/08-second-order-transients.md#compare-the-four-worked-responses).
+- Chapter 8 · [Predict the waveform from the roots](../Open%20Textbook/08-second-order-transients.md#predict-the-waveform-from-the-roots), [What changes when only the series resistance changes?](../Open%20Textbook/08-second-order-transients.md#what-changes-when-only-the-series-resistance-changes), [Estimate frequency and damping from two peaks](../Open%20Textbook/08-second-order-transients.md#estimate-frequency-and-damping-from-two-peaks), [Compare the four worked responses](../Open%20Textbook/08-second-order-transients.md#compare-the-four-worked-responses), [Choose parallel RLC damping](../Open%20Textbook/08-second-order-transients.md#choose-parallel-rlc-damping-from-a-performance-requirement), [Choose R, L and C for a target response](../Open%20Textbook/08-second-order-transients.md#choose-r-l-and-c-for-a-target-response).
 - For the design note, use the syllabus reading on sinusoidal steady state and impedance. [MIT OpenCourseWare lecture notes](https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/)
 
 ## Starter files
 
 - [15a-series-damping.asc](starters/15a-series-damping.asc) · [saved traces](starters/15a-series-damping.plt)
-- [15b-parallel-damping.asc](starters/15b-parallel-damping.asc) · [saved traces](starters/15b-parallel-damping.plt)
+- Optional example · [15b-parallel-damping.asc](starters/15b-parallel-damping.asc) · [saved traces](starters/15b-parallel-damping.plt)
 
 Keep each saved-trace file beside its matching schematic. Open the **.asc** file in LTspice and select **Simulate → Run**. Click a trace name to attach a reading cursor.
 
@@ -45,7 +45,7 @@ Use the four recordings below and your readings from Weeks 13 and 14. For each l
 | C | A source steps to +5 V across one RLC path. Both storage elements start unenergized. |
 | D | A capacitor initially at +2 V is one of three parallel branches. It supplies the resistor and inductor after the source branch opens. |
 
-Check one of the two driven cases against the endpoint you measured in [Week 13](13-parallel-rlc.md) or [Week 14](14-series-rlc.md). If you need a fresh reading, use the [parallel step starter](starters/13b-parallel-drive.asc) or the [series step starter](starters/14b-series-drive.asc). Then compare the resistance sweeps below. Which features change when only R changes, and which final value is set by the source and the DC circuit?
+**Optional review.** Compare the [Week 13](13-parallel-rlc.md) or [Week 14](14-series-rlc.md) results with these recordings. You can reopen the [parallel step starter](starters/13b-parallel-drive.asc) or [series step starter](starters/14b-series-drive.asc).
 
 ## Part A · Investigate the starter
 
@@ -55,9 +55,8 @@ Check one of the two driven cases against the endpoint you measured in [Week 13]
 
 *Each resistance in the series sweep has its own root pair and voltage trace. Use the root locations to distinguish the two curves that approach 1 V monotonically.*
 
-1. Run **15a-series-damping.asc**. L = 0.25 H and C = 100 µF. For R = 20, 100 and 250 Ω, compare $\alpha=R/(2L)$ with $\omega_0=1/\sqrt{LC}$. Predict each class. Identify the corresponding **V(A)** curves. With a cursor attached, the up/down arrows select a run. Inspect the cursor’s step information or display a step legend. [Analog Devices’ illustrated sweep example](https://www.analog.com/en/resources/technical-articles/ltspice-using-the-step-command-to-perform-repeated-analysis.html)
-2. On the 20 Ω curve, read the times and voltages of two successive upper peaks. Subtract the 1 V final level from each voltage to obtain $A_1$ and $A_2$. Calculate $T_d=t_2-t_1$, $f_d=1/T_d$ and $\alpha_{\rm meas}=\ln(A_1/A_2)/T_d$. Compare with the roots. Use seconds in these calculations.
-3. Run **15b-parallel-damping.asc** for 25, 50 and 100 Ω with 1 H and 100 µF. Compare $\alpha=1/(2RC)$ with $\omega_0$ and identify which **I(L1)** curve rings. Which way must R move to increase damping in this topology?
+1. Use the four recordings above to label A–D. Choose **series** or **parallel** and **natural** or **step** for each. No reruns of Week 13 or 14 are needed.
+2. Run **15a-series-damping.asc**. Identify which resistance rings above 1 V. Use the legend or attach a cursor and use the up/down arrows to move between runs. The second starter is optional. You will make your own parallel sweep in B.
 
 [Interactive figure · Compare three damping resistors on one time axis](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/15-damping-and-roots.html#lab-visual)
 
@@ -70,28 +69,47 @@ Choose **File → New Schematic** and save the blank sheet as **w15-build.asc** 
 *Leave L and C fixed and let LTspice substitute three values for RD. Compare the three inductor currents on one set of axes.*
 
 1. Build four branches from a common node **A** to ground. Point an independent current source upward from 0 into A and set it to `PULSE(0 12m 0 1u 1u 80m 160m)`. Use a **64m** inductor with **0 Ω** series resistance, a **10u** capacitor and a resistor whose value is the literal expression `{RD}`.
-2. Solve $1/(2R_{\rm crit}C)=1/\sqrt{LC}$ for $R_{\rm crit}$. Place two directives, `.step param RD list 20 40 80` and `.tran 0 30m 0 2u`. In your notes give each resistance a damping class and predict which run, if any, overshoots its final inductor current.
-3. Run and plot **I(L1)** referenced from A down to 0. Identify the three step values from the cursor step information. Label the traces with resistance and class. Use final DC to predict why all three head toward the same level. Explain how the critical and overdamped traces differ even though both approach that level from below.
+2. Label the top wire **A**. Use **L1** with its positive current pointing down. If you used a different coil name or reversed the pins, correct the name or orientation before running. The critical value is $R_{\rm crit}=\sqrt{L/C}/2=40\,\Omega$. Predict which side of 40 Ω will ring. In parallel, larger R gives **less** damping.
+3. Add these four SPICE directives to the drawing, one per line. The last two do the timing and energy measurements for you.
+
+```text
+.step param RD list 20 40 80
+.tran 0 30m 0 2u
+.meas TRAN Eheat INTEG V(A)*V(A)/{RD} FROM 0 TO 4m
+.meas TRAN tSet WHEN abs(I(L1)-12m)=240u CROSS=LAST
+```
+
+4. Run and plot **I(L1)**. All curves should approach +12 mA. Match steps 1, 2, 3 to 20, 40, 80 Ω. Classify each curve as overdamped (slow, no overshoot), critical (fastest without overshoot here) or underdamped (rings).
+5. Open **View → SPICE Error Log** or **SPICE Output Log**. Use **steps 1 and 2** for the suggested comparison. If a timing row is missing, check that I(L1) approaches positive 12 mA and that the node label is A.
 
 ## Sustainability design note · Damping and loss
 
-**What would change for the school?** Label one of your two runs as the current plan and the other as your proposed change. Keep the source, starting conditions and settling criterion the same. In your recommendation, compare the first 4 ms of resistor energy as planned loss minus alternative loss in µJ. A negative difference means the alternative dissipates more during that interval. Explain what evidence you would still need to claim a whole-day saving.
+Choose two resistances from the same run. For a quick comparison use **20 Ω** as the plan and **40 Ω** as the alternative. If you choose a different pair, change the row labels and step numbers in the template. Choose a priority first, for example settling within **6 ms** or losing **at most 4.4 µJ** in the first 4 ms.
 
-Choose a damping resistor for the school station’s wake-up circuit using the same Part B sweep. Choose two resistances and use the same settling band around 12 mA for both. For example, a 2% band runs from 11.76 to 12.24 mA. Read when each curve enters the band and stays there.
+1. **Read the log.** Multiply **tSet** in seconds by 1,000 for ms. This is the last crossing into the 2% band, 11.76 to 12.24 mA. Check that the trace stays in the band. Multiply **Eheat** in joules by 1,000,000 for µJ. The command integrated $V_A^2/R$ over the first 4 ms. For example, `3.8e-6` J is 3.8 µJ.
+2. **Compare.** Subtract alternative heat from planned heat. A negative result means the alternative loses more energy during startup. Use both the timing and loss to decide. To extend the result to a whole day, what would you need to measure?
+3. **Find resonance once for both designs.** With sinusoidal drive, the parallel admittance is $Y=1/R+j(\omega C-1/(\omega L))$. At resonance the terms in parentheses cancel. Thus $\omega^2=1/(LC)$. Divide $\omega$ by $2\pi$ to get $f=1/(2\pi\sqrt{0.064\times0.000010})$ Hz. Only the real term $1/R$ changes between runs. Use the step traces for settling time.
 
-1. Compare heat dissipated in the two resistors over the **first 4 ms**. The node voltage is the drop across R and its instantaneous absorbed power is $v_A^2/R$. Add the directive below to your schematic and rerun. In the **SPICE Error Log**, match each step number to its resistance. The integral is energy in joules. Report both values in µJ.
-
-   `.meas TRAN Eheat INTEG V(A)*V(A)/{RD} FROM 0 TO 4m`
-
-2. For a sinusoidal current at angular frequency $\omega$, the parallel branch admittances add. Write $Y=1/R+1/(j\omega L)+j\omega C$. Admittance is the ratio of sinusoidal current to voltage. Here $j^2=-1$, so $1/j=-j$. Collect the terms containing $j$ and set their sum to zero. Solve for the positive angular frequency $\omega$ in radians per second, then use $f=\omega/(2\pi)$ to find the frequency in hertz. This cancellation describes sinusoidal operation. Use your step traces for the settling comparison. Which term changes between your two runs?
-3. Set a settling-time or startup heat-loss target for the school. Report both settling times and both 4 ms energies, calculate the difference for one of those quantities with units, and explain the trade-off. Recommend a resistance and name one limit of applying this model to a whole station. Include the note in your Lab 15 PDF. It earns one point each for the criterion, measured evidence, calculated comparison with units, trade-off and justified recommendation (5% of the course grade).
+**Grading.** Put this note in the same lab PDF. It is worth 5% of your course grade. Earn one point each for a criterion, measured evidence, a calculated comparison with units, a trade-off and a justified recommendation.
 
 ## PDF lab report
 
-Submit **one PDF** named `ECE211_Lab15_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
+**One page is enough.** Use a second if the image or note needs space. Copy these lines into your document or write them by hand. Replace the bracketed line with **one screenshot** of your own Part B drawing. Show the labels and values. The design note below serves as your caption. If AI helped draft it, mention its role and one decision you made there.
 
-- **Part A.** Give the times and voltages at two successive upper peaks on the series 20 Ω trace. Show the peak heights above the 1 V final level, then use them to calculate damped frequency and decay rate with units. Beside your peak readings, label cases A–D and compare one predicted driven endpoint with your earlier measurement and its units.
-- **Part B.** Insert a screenshot of your own parallel RLC circuit showing the resistor parameter and the three sweep values. Include your inductor-current overlay, labeling each trace with its resistance and damping class. Give the calculated critical resistance and compare the predicted final current with the right-hand end of the curves. Attach the damping-and-loss design note to this PDF using the two runs you chose.
+```text
+Name ___    Date ___    Lab 15 · Does adding resistance always suppress ringing?
+[My labeled Part B schematic]
+A   A ___, B ___, C ___, D ___. Series ringing at ___ Ω.
+B   I predicted ___ Ω would ring. Classes at 20 / 40 / 80 Ω   ___ / ___ / ___.
+Plan 20 Ω     Settled ___ ms, heat by 4 ms ___ µJ
+Other 40 Ω    Settled ___ ms, heat by 4 ms ___ µJ
+Plan minus other ___ µJ. Resonance from ω² = ___ gives f = ___ Hz.
+My priority was ___. I recommend ___ based on ___.
+The school gains ___ but gives up ___.
+Before claiming a daily saving I would measure ___.
+```
+
+Export **one PDF** named `ECE211_Lab15_Lastname.pdf` with your last name. Reopen it to check legibility, submit to **Lab 15** in Lamakū and confirm receipt. Keep your schematic. No additional plots, practice logs or video summaries are due.
 
 [Return to the semester outline](00-semester-outline.md)
 

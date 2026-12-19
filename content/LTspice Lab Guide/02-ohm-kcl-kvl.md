@@ -4,11 +4,11 @@
 
 **Hawaiʻi school monitoring station.** Two loads share the station’s supply. Trace the current from the battery to the junction and back through both branches. Can you account for every milliamp and every volt using the same readings?
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+Allow about **30 minutes** after studying. Use 5 minutes for A, 12 for B, 8 for your caption and readings, and 5 for the PDF and upload. [Open the report template](#pdf-lab-report) first. Fill it in as you go. [Writing options](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
 
-Bloom’s revised taxonomy is a framework for organizing educational goals and learning objectives by **cognitive complexity**, from recalling a circuit law to designing an experiment. My goal is for you to work at the **three highest levels**. You’ll analyze how a circuit works, evaluate a claim against your measurements, and create a test or explanation of your own. Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+Bloom’s revised taxonomy groups learning goals by how much thinking they require. Aim for the top three levels. Analyze the circuit, evaluate your prediction and create an explanation from the evidence. **The prompts below are optional thinking aids.**
 
 ![Six-tier pyramid of Bloom’s revised taxonomy. At the base, Remember brings facts or definitions to mind (recall, recognize, list). Understand puts an idea into your own words (explain, interpret, summarize). Apply uses what you know to solve a problem (use, demonstrate, solve). A bracket marks the upper three tiers. Analyze breaks an idea into parts to find connections (compare, distinguish, relate). Evaluate uses criteria and evidence to judge a claim (check, judge, justify). Create, at the apex, combines ideas to make something new (imagine, design, plan).][blooms-taxonomy-figure]
 
@@ -21,7 +21,7 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 ## Read first
 
 - Chapter 1 · [The passive sign convention and absorbed power](../Open%20Textbook/01-circuit-variables.md#the-passive-sign-convention-and-absorbed-power).
-- Chapter 2 · [Ohm's law](../Open%20Textbook/02-elements-and-circuit-laws.md#ohms-law), [Kirchhoff's current law (KCL)](../Open%20Textbook/02-elements-and-circuit-laws.md#kirchhoffs-current-law-kcl), [Kirchhoff's voltage law (KVL)](../Open%20Textbook/02-elements-and-circuit-laws.md#kirchhoffs-voltage-law-kvl).
+- Chapter 2 · [Read the connections](../Open%20Textbook/02-elements-and-circuit-laws.md#read-the-connections-before-choosing-the-equations), [What each element controls](../Open%20Textbook/02-elements-and-circuit-laws.md#describe-what-each-element-controls), [Ohm's law](../Open%20Textbook/02-elements-and-circuit-laws.md#ohms-law), [Independent voltage and current sources](../Open%20Textbook/02-elements-and-circuit-laws.md#independent-voltage-and-current-sources), [Kirchhoff's current law (KCL)](../Open%20Textbook/02-elements-and-circuit-laws.md#kirchhoffs-current-law-kcl), [Kirchhoff's voltage law (KVL)](../Open%20Textbook/02-elements-and-circuit-laws.md#kirchhoffs-voltage-law-kvl).
 
 ## Starter files
 
@@ -35,9 +35,8 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 *Trace one arrow into A and two out. In a clockwise loop through either return, crossing the source from minus to plus contributes a negative drop.*
 
-1. Before running **02-three-laws.asc**, use the arrows in the figure to mark each resistor $+$ where the reference current enters. Express $i_{\rm feed}$, $i_3$ and $i_6$ using Ohm’s law. With currents into A positive, write $i_{\rm feed}-i_3-i_6=0$ and predict $V_A$.
-2. Run the DC operating point. Read **V(s)**, **V(a)**, **I(Rfeed)**, **I(R3)** and **I(R6)**. Substitute the readings into the node sum. Walk clockwise from 0 through the source, feed and 3 kΩ return. Count each rise as negative and each drop as positive. Your loop should give $-9\,\mathrm V+(V_S-V_A)+V_A=0$.
-3. Read **I(VS)**. Its reference points into the positive source terminal. Use $p_{\rm abs}=vi$ for the source and for R3. Explain why the two powers have different signs. At a 6 V node, the 3 kΩ resistor alone absorbs 12 mW.
+1. Run **02-three-laws.asc**. Find **V(a)** and **I(VS)** in the operating-point list. Keep the sign on the current. LTspice references it into the positive source terminal.
+2. Convert that reading to mA. Multiply it by 9 V to get the source’s absorbed power in mW. A negative result means the source delivers power.
 
 [Interactive figure · Trace both returns from node A](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/02-ohm-kcl-kvl.html#lab-visual)
 
@@ -50,15 +49,24 @@ Choose **File → New Schematic** and save the blank sheet as **w02-build.asc** 
 *Run one operating point and use the same readings to check the incoming-positive node sum and the clockwise drop sum.*
 
 1. Place a DC voltage source (**10 V**) with its negative pin grounded and its positive pin labeled **S**. Place R1 = **1k** from S to **A**. Wire R2 = **2k** and R3 = **2k** separately from A to ground. Both return resistors must share both endpoints.
-2. Place `.op`. Before running, predict A using the parallel resistance. Point $i_1$ from S to A and $i_2,i_3$ down from A to 0. Run and record **V(a)** and the three signed resistor currents. Check LTspice’s probe direction against each arrow. Alternatively obtain the signed currents from the labeled voltage drops divided by their resistances.
-3. Substitute the readings into $i_1-i_2-i_3=0$ and into the clockwise drop sum $-10\,\mathrm V+v_{R1}+v_{R2}=0$. A useful wiring check is $V_A$ near 5 V with equal return currents.
+2. Place `.op`. Predict **V(a)** using $2\,\mathrm{k}\Omega\parallel2\,\mathrm{k}\Omega=1\,\mathrm{k}\Omega$. Run once and call the measured voltage $a$.
+3. Use volts and kΩ to get mA. Into A, $i_1=(10-a)/1$. Out of A, $i_2=i_3=a/2$. Substitute in $i_1-i_2-i_3=0$. Walk clockwise through the source, R1 and R2. The rise contributes −10 V. Check $-10+(10-a)+a=0$.
 
 ## PDF lab report
 
-Submit **one PDF** named `ECE211_Lab02_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
+**One page is enough.** Use a second if the image or note needs space. Copy these lines into your document or write them by hand. Replace the bracketed line with **one screenshot** of your own Part B drawing. Show the labels and values. Explain the reading in the caption. If AI helped draft it, mention its role and one decision you made there.
 
-- **Part A.** Give the signed absorbed power of VS and R3. Show which measured current you used for each and identify the element delivering power.
-- **Part B.** Insert a screenshot of your own circuit with node A, the three current arrows and the clockwise loop direction marked. Give predicted and measured $V_A$. Use your readings in $i_1-i_2-i_3=0$ and $-10\,\mathrm V+v_{R1}+v_{R2}=0$. Include units. Use the incoming current as the station’s total supply draw and identify any probe sign you reversed.
+```text
+Name ___    Date ___    Lab 02 · Check three circuit laws with one set of readings
+[My labeled Part B schematic]
+A   V(a) = ___ V. I(VS) = ___ mA. Source power = ___ mW.
+B   V(a) predicted ___ V, measured ___ V.
+KCL in mA   ___ − ___ − ___ = 0
+KVL in V    −10 + ___ + ___ = 0
+Caption   The two return currents are ___ because ___.
+```
+
+Export **one PDF** named `ECE211_Lab02_Lastname.pdf` with your last name. Reopen it to check legibility, submit to **Lab 2** in Lamakū and confirm receipt. Keep your schematic. No additional plots, practice logs or video summaries are due.
 
 [Return to the semester outline](00-semester-outline.md)
 

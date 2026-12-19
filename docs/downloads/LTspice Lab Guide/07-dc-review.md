@@ -4,11 +4,11 @@
 
 **Hawaiʻi school monitoring station.** A replacement sensor presents a smaller load resistance. Before the review run, tell the school team whether its terminal voltage should rise or fall. Use the caption already requested on your one-page report to check that prediction.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+Allow about **20 minutes** after setup. Spend 10–15 minutes on both parts and use the rest for your PDF and upload. [Open the report template](#pdf-lab-report) first. Fill it in as you go. [Writing options](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
 
-Bloom’s revised taxonomy is a framework for organizing educational goals and learning objectives by **cognitive complexity**, from recalling a circuit law to designing an experiment. My goal is for you to work at the **three highest levels**. You’ll analyze how a circuit works, evaluate a claim against your measurements, and create a test or explanation of your own. Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+Bloom’s revised taxonomy groups learning goals by how much thinking they require. Aim for the top three levels. Analyze the circuit, evaluate your prediction and create an explanation from the evidence. **The prompts below are optional thinking aids.**
 
 ![Six-tier pyramid of Bloom’s revised taxonomy. At the base, Remember brings facts or definitions to mind (recall, recognize, list). Understand puts an idea into your own words (explain, interpret, summarize). Apply uses what you know to solve a problem (use, demonstrate, solve). A bracket marks the upper three tiers. Analyze breaks an idea into parts to find connections (compare, distinguish, relate). Evaluate uses criteria and evidence to judge a claim (check, judge, justify). Create, at the apex, combines ideas to make something new (imagine, design, plan).][blooms-taxonomy-figure]
 
@@ -53,10 +53,17 @@ Choose **File → New Schematic** and save the blank sheet as **w07-build.asc** 
 
 ## PDF lab report
 
-Submit **one PDF** named `ECE211_Lab07_Lastname.pdf`, replacing `Lastname` with your last name. Use the [one-page report format](pdf-lab-report-guide.md#one-page-report) to keep this load-voltage review brief and leave time to study for Exam 1.
+Use **one page**. Copy these lines into your document or write them by hand. Replace the bracketed line with **one screenshot** of your own Part B drawing. Show the labels and values. Explain the reading in the caption. If AI helped draft it, mention its role and one decision you made there.
 
-- **Part A.** Put the signed PO and PT readings for the two 4 kΩ loads on one line.
-- **Part B.** Insert a screenshot of your own 1 kΩ load circuit showing T. In its caption give the predicted and measured load voltage and say how the lower-resistance replacement sensor changed the terminal voltage.
+```text
+Name ___    Date ___    Lab 07 · Exam 1 review · One load check
+[My labeled Part B schematic]
+A   At 4 kΩ, V(po) ___ V and V(pt) ___ V.
+B   At 1 kΩ, I predicted ___ V and measured ___ V at T.
+Caption   A smaller load resistance made the load voltage ___ because ___.
+```
+
+Export **one PDF** named `ECE211_Lab07_Lastname.pdf` with your last name. Reopen it to check legibility, submit to **Lab 7** in Lamakū and confirm receipt. Keep your schematic. No additional plots, practice logs or video summaries are due.
 
 [Return to the semester outline](00-semester-outline.md)
 

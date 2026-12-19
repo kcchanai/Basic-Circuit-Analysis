@@ -4,11 +4,11 @@
 
 **Hawaiʻi school monitoring station.** The station reads a sensor between A and B, but a technician may also probe each lead relative to ground. Use the controlled source in Part B to tell the technician which voltage changes with the control setting and how to reconstruct that reading from two ground-referenced probes.
 
-**Deliverable** · [PDF lab report and required evidence](#pdf-lab-report) · [Handwrite, type, or direct AI through drafts](pdf-lab-report-guide.md#choose-how-to-write-your-report)
+Allow about **30 minutes** after studying. Use 5 minutes for A, 12 for B, 8 for your caption and readings, and 5 for the PDF and upload. [Open the report template](#pdf-lab-report) first. Fill it in as you go. [Writing options](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
 ## Bloom’s Taxonomy in this lab
 
-Bloom’s revised taxonomy is a framework for organizing educational goals and learning objectives by **cognitive complexity**, from recalling a circuit law to designing an experiment. My goal is for you to work at the **three highest levels**. You’ll analyze how a circuit works, evaluate a claim against your measurements, and create a test or explanation of your own. Try these yourself or [ask an AI tutor to guide you one question at a time](pdf-lab-report-guide.md#teach-yourself-a-new-circuit).
+Bloom’s revised taxonomy groups learning goals by how much thinking they require. Aim for the top three levels. Analyze the circuit, evaluate your prediction and create an explanation from the evidence. **The prompts below are optional thinking aids.**
 
 ![Six-tier pyramid of Bloom’s revised taxonomy. At the base, Remember brings facts or definitions to mind (recall, recognize, list). Understand puts an idea into your own words (explain, interpret, summarize). Apply uses what you know to solve a problem (use, demonstrate, solve). A bracket marks the upper three tiers. Analyze breaks an idea into parts to find connections (compare, distinguish, relate). Evaluate uses criteria and evidence to judge a claim (check, judge, justify). Create, at the apex, combines ideas to make something new (imagine, design, plan).][blooms-taxonomy-figure]
 
@@ -21,24 +21,23 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 ## Read first
 
 - Chapter 2 · [Dependent sources and their four types](../Open%20Textbook/02-elements-and-circuit-laws.md#dependent-sources-and-their-four-types).
-- Chapter 4 · [Node-voltage method](../Open%20Textbook/04-dc-analysis-methods.md#node-voltage-method), [Dependent sources in node-voltage equations](../Open%20Textbook/04-dc-analysis-methods.md#dependent-sources-in-node-voltage-equations), [Known node voltages and supernodes](../Open%20Textbook/04-dc-analysis-methods.md#known-node-voltages-and-supernodes).
+- Chapter 4 · [Choose the unknowns](../Open%20Textbook/04-dc-analysis-methods.md#choose-the-unknowns-that-match-the-circuit), [Nodes, essential nodes and branches](../Open%20Textbook/04-dc-analysis-methods.md#nodes-essential-nodes-and-branches), [Node-voltage method](../Open%20Textbook/04-dc-analysis-methods.md#node-voltage-method), [Dependent sources in node-voltage equations](../Open%20Textbook/04-dc-analysis-methods.md#dependent-sources-in-node-voltage-equations), [Known node voltages and supernodes](../Open%20Textbook/04-dc-analysis-methods.md#known-node-voltages-and-supernodes).
 
 ## Starter files
 
 - [04a-dc-network.asc](starters/04a-dc-network.asc)
-- [04b-supernode.asc](starters/04b-supernode.asc)
+- Optional example · [04b-supernode.asc](starters/04b-supernode.asc)
 
 ## Part A · Investigate the starter
 
-**Draw a boundary on your scratch paper.** Enclose A, B and the voltage source between them. Mark each wire that crosses the boundary. Current through the enclosed source leaves one node and enters the other, so it cancels when you add the two node equations. Use the source polarity for the second equation.
+**Start with the two ordinary nodes in 04a.** Each one gets its own current sum. For Part B, imagine a boundary around A, B and the controlled source. Only currents crossing that boundary enter the supernode sum.
 
 ![The 3 V source has plus at A and minus at B. A 3 mA source feeds A upward. A returns to 0 through 2 kΩ and B returns through 1 kΩ. A and B form the supernode.][a04]
 
 *Trace the outer boundary around A and B. At its starting control value the starter’s dependent source imposes the same A-to-B drop as the 3 V source in this chapter figure.*
 
-1. In **04a-dc-network.asc**, S is at 12 V. Use volts, kilohms and milliamperes. Call the unknowns $a=V_A$ and $b=V_B$. At A, $(12-a)/2-a/4-(a-b)/2=0$. At B, include the current from A and the current through B’s 2 kΩ return. Write the second incoming-positive KCL sum, solve and run. Check **V(a)**, **V(b)** and the sign of **I(Rlink)** from A to B.
-2. Open **04b-supernode.asc**. Follow Eab’s two sensing pins to X and 0 and its output pins to A and B. Classify Eab by its controlling and output quantities. With the control at 1.50 V, it imposes the same 3 V difference shown in the figure. Enclose A, B and the output branch. Which currents actually cross that boundary?
-3. Predict A and B using $3-a/2-b/1=0$ in mA and $a-b=2V_X$ in volts. Run and read **V(x)**, **V(a)** and **V(b)**. Explain why the internal Eab current cancels from the boundary equation. Use the Chapter 2 table to name what would change in the source symbol or controlling quantity for a VCCS, CCVS or CCCS.
+1. Use **04a-dc-network.asc**. Ground is 0 and S is +12 V. Two unknowns, $a=V_A$ and $b=V_B$, need two independent equations. Count current into each node as positive. In mA, A gives $(12-a)/2-a/4-(a-b)/2=0$. B gives $(a-b)/2-b/2=0$.
+2. B gives $a=2b$. Substitute in A, then run and compare **V(a)** and **V(b)**. The figure above previews the **optional 04b** supernode. Use its pin layout if you get stuck in B.
 
 [Interactive figure · Follow the four pins of the controlled source](https://kcchanai.github.io/Basic-Circuit-Analysis/labs/04-nodes-and-supernodes.html#lab-visual)
 
@@ -52,14 +51,24 @@ Choose **File → New Schematic** and save the blank sheet as **w04-build.asc** 
 
 1. Place a **3m** independent current source from ground **up into A**. Wire a **3k** resistor from A to 0 and a **1.5k** resistor from a separate node **B** to 0. Place a **1 V** independent voltage source with its positive terminal at **X** and its negative terminal grounded.
 2. In **Place Component**, search for **e**, the four-pin voltage-dependent voltage source. Set its gain to **3**. Wire its output $+$ to A and its output $-$ to B. Wire its control $+$ to X and its control $-$ to 0. Matching net labels make these connections even if components are far apart. A and B must remain distinct.
-3. Place `.op`. With $a,b$ in volts, use $3-a/3-b/1.5=0$ in mA and $a-b=3V_X$ in volts to predict A and B. Run and check **V(a)**, **V(b)** and **V(x)**. Lower the control source to **0.50 V**, predict the new pair and rerun. A quick pin check is that the measured A-to-B drop changes from 3.00 V to 1.50 V.
+3. Place `.op`. Treat A and B together. Their incoming-positive equation is $3-a/3-b/1.5=0$ in mA. The source sets $a-b=3V_X$. Predict the **difference** at 1 V, then run and read **V(a)** and **V(b)**.
+4. Change only X to **0.50 V** and repeat. Subtract B from A for each run. If the sign is reversed, check both pairs of + and − pins.
 
 ## PDF lab report
 
-Submit **one PDF** named `ECE211_Lab04_Lastname.pdf`, replacing `Lastname` with your last name. Use the [report guide and comparison table](pdf-lab-report-guide.md).
+**One page is enough.** Use a second if the image or note needs space. Copy these lines into your document or write them by hand. Replace the bracketed line with **one screenshot** of your own Part B drawing. Show the labels and values. Explain the reading in the caption. If AI helped draft it, mention its role and one decision you made there.
 
-- **Part A.** Write the incoming-positive KCL sums at A and B for the ordinary network. Compare your solved node voltages with the operating-point readings.
-- **Part B.** Insert a screenshot of your own supernode circuit that shows A, B, X and the controlled source’s four connections. Use one table row per control setting, 1.00 V and 0.50 V. Give predicted and measured A and B in each row. For one row, show the signed boundary-current sum equal to zero and use your two node readings to check the sensor’s A-to-B voltage against the source constraint.
+```text
+Name ___    Date ___    Lab 04 · Find node voltages and handle a floating source
+[My labeled Part B schematic]
+A   Predicted A ___ V, B ___ V. Measured A ___ V, B ___ V.
+B   At X = 1 V I predict A minus B = ___ V.
+X = 1.00 V    A ___ V, B ___ V, difference ___ V
+X = 0.50 V    A ___ V, B ___ V, difference ___ V
+Caption   Halving the control voltage changed the difference by ___.
+```
+
+Export **one PDF** named `ECE211_Lab04_Lastname.pdf` with your last name. Reopen it to check legibility, submit to **Lab 4** in Lamakū and confirm receipt. Keep your schematic. No additional plots, practice logs or video summaries are due.
 
 [Return to the semester outline](00-semester-outline.md)
 

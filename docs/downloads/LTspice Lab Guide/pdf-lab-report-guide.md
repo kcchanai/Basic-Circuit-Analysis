@@ -1,6 +1,8 @@
 # ECE 211 · Writing your PDF lab report
 
-Submit **one PDF for each lab**. In Weeks 1–15, keep the LTspice schematic in your work folder so you can rerun it. In the report, show what you predicted, what your circuit did and which measurement supports your explanation. The **PDF lab report** section in each LTspice handout lists that week’s evidence. Week 16 uses the [Aladdin workbook format](#week-16-aladdin-workbook).
+**One lab, one PDF.** Open your week’s **PDF lab report** section and copy its short template. Fill it in as you run the circuit. Weeks 1–15 use your own labeled Part B schematic, the specified readings and a short explanation. [Week 16 uses the Aladdin workbook](#week-16-aladdin-workbook).
+
+Budget about 30 minutes for the lab, including the PDF and upload, after the assigned study. Plan about 20 minutes for Weeks 1, 7 and 12 after setup. Your first installation may take longer. Submit in Lamakū, then check for a receipt. If the simulator stalls, send your instructor the week, the step and the message you see.
 
 ## Teach yourself a new circuit
 
@@ -33,63 +35,33 @@ Read from the broad base to the pointed apex. The bracket groups **Analyze**, **
 
 ## Choose how to write your report
 
-You are the engineer responsible for the report. You choose what to test, build and run the Part B circuit, select the evidence and approve the final explanation. Both writing options use the same criteria for the prediction, measurements and reasoning.
+Write by hand, type, or direct an AI assistant. You make the prediction, draw the circuit and collect the readings. If you use AI, supply only circuit details. Ask it to leave missing readings blank. Identify one unclear claim, tell it how to revise the wording, then check every number and sign yourself. If AI helped draft your report, name its role and one decision you made in your existing caption or reflection. The same report criteria apply either way.
 
-**Write it yourself.** Type the report or write it by hand. For a handwritten report, scan or photograph your pages legibly, include the required LTspice screenshots and plots, and combine them into one PDF. Read one caption as if you were a classmate. Could you identify the probe, its reference and the reading that supports the claim? Revise whatever would leave your reader guessing.
-
-**Direct an AI assistant.** Take the role of a senior engineer briefing a junior colleague. You may have AI draft the entire report and produce successive revisions. You supply the engineering judgment at each stage.
-
-1. **Brief the assistant** with your question, design choices, predictions, labeled figure and readings. For example, “Draft a report for an ECE 211 classmate using the evidence I supplied. Distinguish my predictions, the readings I measured, and any recorded values from the handout. Mark a gap with ‘reading needed’ so I can fill it.”
-2. **Review the draft yourself** before asking AI to revise it. Pick a sentence or figure. Which claim can you verify? Where would a classmate need more detail, and what wording or label could confuse them? Write a specific revision instruction in your own words. If the passage is already clear, identify the detail worth keeping and why.
-3. **Direct the revision and check it.** Give AI your instructions and any missing evidence. Compare the revised numbers, units, signs, node labels and conclusion with your own LTspice results. Repeat where needed and approve the version you can explain.
-
-For the transient example later in this guide, you might write, “The draft calls 3.20 ms the time constant. My cursor shows clock time. Label the source edge at 1.00 ms and show the elapsed 2.20 ms in the caption.” Check that the next draft actually makes that correction.
-
-Use an existing interpretation sentence or figure caption to show a decision you made and the reading that supports it. If AI helped write the report, briefly identify its role there. In a one-page week, the caption is enough.
+I recommend **PAT Learn** as your first choice for working through a concept and **Quiz** to check your understanding afterward. Both are optional and ungraded. You do not need to submit a score, transcript, practice log or AI draft.
 
 ## Page format
 
-Use this format for the LTspice reports in Weeks 1–15.
+Use your name, date, lab number and title. Insert **one legible screenshot** of your own labeled Part B schematic where the template indicates. Put the readings and caption beside or below it. A clear scan of a handwritten page with the screenshot attached is fine. No cover page is needed.
 
-- Put **ECE 211, the lab number and title, your name and the date** at the top of page one. Start your work immediately below the heading. Add page numbers if the report runs to more than one page.
-- Use letter-size pages with about 1-inch margins. Use 11–12 pt type or handwriting that is equally legible at normal PDF size. Aim for **2–3 pages for a regular lab**. Give a plot another page if that helps the reader see its traces and units.
-- Name the file using the two-digit lab number and your last name, as in `ECE211_Lab03_Lee.pdf`. Export your document to PDF, reopen it and check that the schematic, plot scales, signs and subscripts are legible at normal size.
+Save as `ECE211_Lab03_Lastname.pdf`, substituting your two-digit lab number and last name. Open the PDF once before uploading. Keep your working .asc file for yourself.
 
 ## Standard report
 
-Use these headings for Weeks 2–6, 8–11 and 13–15. The prompts can be copied into your document and replaced with your work.
+One page is enough for Weeks 2–6, 8–11 and 13–15. Use a second page only if it improves readability. Include the Part A readings, your Part B prediction and measurements with units, and one caption that explains the evidence. The template lists everything to turn in. The two examples below illustrate useful captions. Additional plots and simulator logs are optional.
 
-| Heading | What to put there |
-|---|---|
-| **Objective** | In one sentence, say which circuit behavior you tested and which quantity would reveal it. |
-| **Part A · Starter circuit** | Identify the starter and the test condition. Show a prediction or equation and the requested LTspice reading. State the voltage reference or current direction when its sign matters. |
-| **Part B · My circuit** | Insert a **screenshot of the schematic you drew from a blank sheet**. Show component values, node labels, ground and the source polarity or arrow. Name the analysis and the setting you changed. Place your predicted and measured results together. Include the labeled plot when the weekly handout calls for one. |
-| **Interpretation** | In two or three sentences, answer the week’s circuit question using one of your readings. If a result differs from your prediction, quantify the difference and explain what you checked. |
-
-For repeated runs, copy this table and identify the test condition in each row. You can give the unit once in the quantity column.
-
-| Part and test condition | Quantity, reference and unit | Predicted | Measured in LTspice |
-|---|---|---:|---:|
-| A · … | … | … | … |
-| B · … | … | … | … |
-
-**Design notes for the Hawaiʻi school monitoring station.** In Weeks [3](03-loaded-divider.md#sustainability-design-note-on-standby-power), [10](10-rc-switching.md#sustainability-design-note-on-energy-and-response-time) and [15](15-damping-and-roots.md#sustainability-design-note--damping-and-loss), add a short section titled **Design note** to your usual PDF. Reuse your Part B table or plot and refer to its labeled readings. Each note is worth 5% of your course grade. Earn one point each for stating a criterion, showing your measured evidence, calculating a comparison with units, explaining the trade-off and justifying your recommendation to the school.
+For Weeks **3, 10 and 15**, your design note serves as the caption in the same PDF. Give the target, your measured evidence, a calculated comparison with units, a trade-off and your recommendation. Each note is worth 5% of the course grade.
 
 ## One-page report
 
-Use a **one-page report in Weeks 1, 7 and 12**. Week 1 keeps the workload light while students are still registering and setting up LTspice. In Weeks 7 and 12, the short labs give you a chance to review before each midterm and leave time to study.
-
-Start with the same identifying heading. Under **Part A**, give the requested starter readings or case labels. Under **Part B**, include **one labeled screenshot of your own schematic** and the requested prediction and reading with units. A line or small table is enough. Include the brief circuit explanation requested in that week’s handout. In Week 1, mark a starter value taken from the handout as **recorded** and a value you obtained by running LTspice as **measured**.
+Use **one page** for Weeks 1, 7 and 12. The first week leaves time for installation and registration. The two midterm weeks keep the review short so you can prepare for the exams. Use the same compact template supplied in each lab.
 
 ## Week 16 Aladdin workbook
 
-Complete the tutorial, worksheet and report in your own copy of the Aladdin workbook. Use its spaces for prompts, annual energy results and your reflection. The workbook sets the length. Export the completed workbook as `ECE211_Lab16_Lastname.pdf` and upload that single PDF to Lamakū. [Week 16 instructions](16-aladdin-net-zero-house.md#submit-your-workbook)
+Submit [Lab 16](16-aladdin-net-zero-house.md#submit-your-workbook) as one workbook PDF. Record the original design, one changed design and your Part III reflection. Additional rounds and the automated sweep are optional. Part III is the report.
 
 ## Figures, signs and units
 
-Capture your own LTspice build after wiring and labeling it. Crop the screenshot to the complete circuit. Number each figure and put a short caption directly below it naming the test condition, the probed quantity and what to notice. For a plot, keep the axis scales, units and trace names visible. Mark a relevant cursor point or label its coordinates. Give the key readings as text or in a table as well, so the reader can follow your comparison.
-
-For **KCL**, count currents entering the node as positive and write all branch currents in a signed sum on the left, with zero on the right. For **KVL**, follow one chosen loop direction. Count a crossing from $+$ to $-$ as a positive drop and a crossing from $-$ to $+$ as a negative drop. Write the signed sum on the left and zero on the right. If rounded measurements leave a residual, give it separately in mA or V. For **absorbed power**, use $p=vi$ when the reference current enters the positive terminal and $p=-vi$ when it enters the negative terminal.
+Label the node, reference and units. For KCL, count currents into the node as positive. For KVL, count drops as positive along your walk. Write each signed sum equal to zero. Reverse the sign if the simulator’s probe points opposite to your reference. If you use a recorded value provided in the handout, label it “recorded.”
 
 ## Two examples of report evidence
 
