@@ -1679,6 +1679,42 @@ body:has(.figure-viewer[open]) {overflow:hidden;}
 .week-plan summary, .chapter-tutor summary { cursor: pointer; font-weight: 660; color: var(--teal); }
 .week-plan summary:hover, .chapter-tutor summary:hover { text-decoration: underline; }
 .week-plan, #chapter-tutor, #final-practice, #pat-practice { scroll-margin-top: 1rem; }
+.pat-week, #pat-weeks { scroll-margin-top: 1rem; }
+.pat-week {
+  margin-block: .8rem;
+  padding: .75rem .95rem;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--teal);
+  border-radius: .4rem;
+}
+.pat-week .pat-start { margin: 0; }
+.pat-start strong { color: var(--teal-dark); }
+.pat-formula { display: inline-block; max-width: 100%; font: 1.06em/1.4 var(--serif); }
+.pat-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.pat-unit, .pat-list[open] {
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: white;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.pat-unit { border-top: 4px solid var(--teal); font-size: 1rem; }
+.pat-unit h3 { margin: 0 0 .45rem; }
+.pat-unit .pat-row, .pat-list .pat-row { border-top: 1px solid var(--line); margin: 0; }
+.pat-row summary { cursor: pointer; padding-block: .7rem; color: var(--teal); font-weight: 660; }
+.pat-row summary:hover { text-decoration: underline; }
+.pat-row summary span { display: block; margin-top: .14rem; color: var(--muted); font-size: .93rem; font-weight: 500; }
+.pat-row[open] summary span { display: none; }
+.pat-row > div { padding-bottom: 1rem; }
+.pat-row p { margin: 0 0 .65rem; }
+.pat-extra { padding: .45rem .7rem; background: var(--pale); border-radius: .3rem; }
 .prose pre:has(.language-text), .prose pre code.language-text {
   white-space: pre-wrap;
   overflow-wrap: anywhere;

@@ -2,6 +2,7 @@ import path from "node:path";
 import { labModes } from "./lab-scenes.mjs";
 import { attachVideos, videoDirectory, videos } from "./videos.mjs";
 import { dueSummary, planIncludes, practiceTips, weeklyPlan } from "./weekly-plan.mjs";
+import { chapterQuestions, questionDirectory } from "./pat-study.mjs";
 import { finalExam, formatGuide, recommendation, weeks } from "./weeks.mjs";
 import {
   units,
@@ -136,7 +137,7 @@ export function home(chapters, labs) {
     <div class="capstone"><span class="range">Week 16</span>${navLink(route, labs.at(-1).route, "Design a net-zero house with Aladdin →")}</div>
   </section>
   <aside class="resources"><h2>Study materials</h2>
-    <p><a href="${studyRoute}#pat-practice">Learn and study for exams with PAT</a><span>${recommendation}</span></p>
+    <p><a href="${studyRoute}#pat-weeks">PAT quiz priorities by week</a><span>${recommendation}</span></p>
     <p>${navLink(route, studyRoute, "How to study a circuit")}<span>Start with a voltmeter, then try a self-check for each chapter.</span></p>
     <p><a href="${relative(route, chapter(4).route)}#node-voltage-method">Walk through a circuit</a><span>Follow the same sensor through node voltages, mesh currents and equivalent circuits.</span></p>
     <p><a href="${relative(route, chapter(6).route)}#capacitor-voltage-cannot-jump-instantaneously">Explore a capacitor in 3D</a><span>Rotate the plates and follow the voltage as current reverses.</span></p>
@@ -185,7 +186,7 @@ export function directory(kind, items) {
     route,
     `<div class="wrap directory"><p class="eyebrow">ECE 211 · ${book ? "Open textbook" : "Lab guide"}</p><h1>${title}</h1>
 <p class="lede">${book ? "Some chapters span several weeks. Use the weekly plan to find your sections, Circuit Break stories and recommended PAT practice." : "Spring 2027 · Choose a week for the assigned reading, videos, recommended PAT practice and lab. Allow about 30 minutes for the lab and PDF after studying. Submit in Lamakū."}</p>
-${book ? "" : `<p class="weekly-intro">${recommendation} <a href="../study-guide.html#pat-practice">How to use Learn and Quiz</a></p>`}
+<p class="weekly-intro">${recommendation} <a href="../study-guide.html#pat-weeks">Find your weekly PAT questions</a> or <a href="../study-guide.html#pat-practice">see how to use Learn and Quiz</a>.</p>
 <div class="directory-tools">${book ? navLink(route, items[0].route, "Read Chapter 1", ' class="button primary"') : navLink(route, semester, "Semester outline", ' class="button primary"')}
 ${book ? `<a class="text-link" href="${relative(route, items[0].route)}#book-topic-index">Book topic index</a>` : navLink(route, report, "PDF report instructions", ' class="text-link"')}
 ${book ? fileLink(route, pdfArchive, "All chapter PDFs (ZIP)") : fileLink(route, starterArchive, "All LTspice starters (ZIP)")}</div>
@@ -216,7 +217,7 @@ export function studyGuide(chapters, labs) {
       <p class="eyebrow">ECE 211 · Study guide</p>
       <h1>How to study a circuit</h1>
       <p class="lede">Try one small change at a time. If you are new to circuits, a prediction as simple as “the voltage will fall” is a good place to start.</p>
-      <div class="directory-tools">${navLink(route, labIndex, "Find my week", ' class="button primary"')}<a href="#pat-practice">Learn and Quiz</a><a href="#practice-by-chapter">Practice by chapter</a><a href="#videos">All videos</a></div>
+      <div class="directory-tools">${navLink(route, labIndex, "Find my week", ' class="button primary"')}<a href="#pat-weeks">Weekly PAT questions</a><a href="#pat-practice">Learn and Quiz</a><a href="#practice-by-chapter">Practice by chapter</a><a href="#videos">All videos</a></div>
       <section class="guide-block" id="pat-practice">
         <h2>Study with PAT</h2>
         <p>${recommendation} Start with your weekly guide in Lamakū. Watch the first Circuit Break story or read its transcript, pause to predict the result and read the assigned sections with the remaining stories. Explain one result in your own words.</p>
@@ -227,6 +228,7 @@ export function studyGuide(chapters, labs) {
         <p>Use the Honorlock Practice Exam for setup. Close PAT and all other AI tools before a graded exam. For independent practice, cover a worked solution or use a chapter self-check.</p></div></div>
         <div class="topic-links">${chapters.map(c => `<a href="${c.route}#chapter-tutor">Chapter ${c.number} PAT</a>`).join("")}</div>
       </section>
+      ${questionDirectory(chapters, labs, esc)}
       <div class="first-reading">
         <div><p class="eyebrow">Your first measurement</p>
           <h2>What if you swap the leads?</h2>
@@ -334,6 +336,7 @@ export function reader(item, body, chapters, labs) {
     <p><strong>Find your sections and videos</strong> · ${weeklyLinks}</p>
     <p>${recommendation}</p>
     <p><strong>Learn</strong> one topic, then try <strong>Quiz</strong> without hints. ${esc(chapterTutor.prompt)}</p>
+    ${chapterQuestions(item.number, ch => (ch === item.number ? "" : relative(route, chapters[ch - 1].route)) + "#chapter-tutor", n => relative(route, labs[n - 1].route), esc)}
     <details><summary>Using Learn and Quiz for exam practice</summary>${practiceTips()}<p>${formatGuide} <a href="../study-guide.html#pat-practice">Study tips</a></p></details>
     <p>Opening PAT connects to IFI’s tutor service, which uses Gemini and saves conversations for review. Leave out names, student IDs and other personal details.</p>
     <button type="button" class="button secondary" id="open-chapter-tutor" data-chatbot-id="${chapterTutor.id}" hidden>Open chapter tutor</button>

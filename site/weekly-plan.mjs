@@ -1,6 +1,7 @@
 import { weeks, deadline, finalExam, formatGuide, survey, recommendation } from "./weeks.mjs";
 import { isShortLab } from "./course.mjs";
 import { videos } from "./videos.mjs";
+import { weeklyQuestions } from "./pat-study.mjs";
 
 // Each story has one first viewing, even when a chapter spans several weeks.
 const assigned = weeks.slice(1).flatMap(w => w.films);
@@ -23,7 +24,7 @@ export function dueSummary(n) {
 
 export function practiceTips() {
   return `<p>Choose <strong>Open chapter tutor</strong>, then <strong>Learn</strong>. Pick your level, put this week’s topic or question in the optional box and choose <strong>Start Learning</strong>. Try each step before asking for a hint.</p>
-  <p>Switch to <strong>Quiz → Start quiz</strong>. Answer in your own words before reading feedback. Try two or three relevant questions, skipping later topics. If you guessed or missed one, check the worked example, then change a value and try again without help.</p>`;
+  <p>Switch to <strong>Quiz → Start quiz</strong>. Try two or three priority questions total across the listed chapters. Use <strong>Skip</strong> to reach them. If the numbering changes, follow the topics. If you guessed or missed one, check the worked example, then change a value and try again without help.</p>`;
 }
 
 export function weeklyPlan(lab, chapters, relative, esc) {
@@ -48,10 +49,11 @@ export function weeklyPlan(lab, chapters, relative, esc) {
   const otherTutors = review.map(ch => link(chapter(ch) + "#chapter-tutor", "Chapter " + ch)).join(" · ");
   const practice = `${link(chapter(w.tutor) + "#chapter-tutor", "Chapter " + w.tutor + " PAT")} · ${esc(w.focus)}.
     <p class="week-question">“${esc(w.question)}”</p>
-    <p>Start in <strong>Learn</strong> with this question. Then try two or three <strong>Quiz</strong> questions on this topic without hints. Explain any correction. Skip topics you haven’t studied yet.</p>
+    <p>Try this in <strong>Learn</strong>. Then select <strong>Quiz → Start quiz</strong>. Try two or three questions total without hints. Use <strong>Skip</strong> to reach them. Explain any correction in your own words.</p>
+    ${weeklyQuestions(n, ch => chapter(ch) + "#chapter-tutor", esc)}
     <details><summary>How to use Learn and Quiz</summary>${practiceTips()}${otherTutors ? `<p>For a different topic, switch to the relevant tutor. ${otherTutors}</p>` : ""}
     <p>Use only circuit details. Leave out personal information. You can also cover a worked solution and solve it on paper or try the ${link(chapter(w.tutor) + "#self-check","chapter self-check")}.</p>
-    <p>${formatGuide}</p></details>`;
+    <p>${formatGuide} <a href="../study-guide.html#pat-weeks">See all weekly quiz priorities</a>.</p></details>`;
   const pat = action(house ? "Optional final practice." : "Recommended practice (optional).", practice, house ? "final-practice" : "");
   const actions = [];
   if (house) {

@@ -8,7 +8,7 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 **Start with this week’s page.** Watch the first assigned Circuit Break story. Pause and predict, then read the sections under **Read first** with the other assigned stories or transcripts. Use the week’s list to see where to stop. Review weeks have no new stories.
 
-**My first choice for study and exam preparation is PAT.** Choose **Open chapter tutor → Learn**, select a level and try the week’s question. Use **Quiz** for two or three relevant questions without hints. If you miss one, explain your correction and try again with a new value. PAT is optional and ungraded. Leave personal details out. You can also use a chapter self-check.
+**My first choice for study and exam preparation is PAT.** Choose **Open chapter tutor → Learn**, select a level and try the week’s question. In **Quiz → Start quiz**, try two or three [weekly priority questions](https://kcchanai.github.io/Basic-Circuit-Analysis/study-guide.html#pat-weeks) total without hints. Select **Skip** to reach them. Check the study tips, explain any correction and try a new value. Enrichment is for an extra challenge. PAT is optional and ungraded. No scores, screenshots or practice logs are due. Leave personal details out. You can also use a chapter self-check.
 
 **After studying, allow about 30 minutes for the lab, PDF and upload.** In Weeks 1–15, open the report template, run Part A, then draw Part B from a blank LTspice sheet and test your prediction. Include one labeled screenshot of your own Part B schematic. Use a short caption or the assigned design note. One page is enough, with a second available for legibility on standard weeks. [PDF guide and examples](pdf-lab-report-guide.md#standard-report)
 

@@ -33,6 +33,7 @@ Each of the 15 chapter figures and 16 lab figures has an optional **Predict → 
 - [Graph sources](scripts/make-plots.mjs) generate the vector plots, GIFs and matching embedded PNGs. Run `npm run figures` when changing the graph functions. Check axis labels and the marked values before rebuilding the PDFs and running `npm run build`. Normal builds use the committed images.
 - [Video placements](site/videos.mjs) pair each player with a chapter heading or lab step. Keep the YouTube ID, poster, English WebVTT captions and timing data in [the video folder](site/assets/videos/). Store video masters outside the repository. Test with `python scripts/check-videos.py` after building. Use an HTTP server to preview embedded videos. When opened as local files, video controls link directly to YouTube.
 - [Practice cases](site/practice.mjs) define the questions, hints, worked answers and reading targets. [Browser behavior](site/practice.js) checks predictions and draws the transient plots. These activities supplement the source chapters on the website.
+- [PAT quiz priorities](site/pat-study.mjs) supply the chapter tutors, [weekly study guide](https://kcchanai.github.io/Basic-Circuit-Analysis/study-guide.html#pat-weeks) and all 16 lab plans. After regenerating a PAT quiz, check its question numbers against the weekly Lamakū instructions and update this file. Keep the lab page anchors `#pat-week-1` through `#pat-week-16` stable for the Spring 2027 syllabus.
 
 After changing the Markdown or layout, use Node.js 22 or newer to rebuild the reader.
 
