@@ -29,21 +29,21 @@ A positive current into the plus-labeled terminal increases the referenced volta
 
 ### Displacement current in the capacitor gap
 
-During charging, conduction current travels along the metal leads. The dielectric between the plates insulates them. How can an ammeter read the same current on either side? When positive charge accumulates on the upper plate, an equal amount of negative charge accumulates on the lower plate. The changing electric field in the dielectric accounts for the current across a surface drawn through the gap. This field contribution is called **displacement current**.
+Why do ammeters in both leads read the same current when an insulator separates the plates? As the capacitor charges, opposite charges build up on the two plates. Moving charge in the leads produces **conduction current**. The changing electric field in the gap produces **displacement current**.
 
 ![A capacitor has a positive upper plate and negative lower plate. Downward arrows in both leads show conduction current. Between the plates, the downward electric field strengthens during charging. A surface across the upper lead and a surface across the gap give the same total current.][fig-displacement-current]
 
-**Figure 6.1a.** Look at the upper lead and the gap at the same instant. Charge flows through a cross-section of the metal. Across a section of the dielectric, the increasing field gives the same signed current.
+**Figure 6.1a.** The dashed lines mark two places to compare the **same branch current**. Downward is positive in both places. No charge crosses the insulating gap.
 
-For parallel plates of area $A$ and spacing $d$ filled by a linear dielectric of permittivity $\varepsilon$, neglect edge effects and leakage. Define $v$ as upper-plate potential minus lower-plate potential and take downward as positive. The field is $E=v/d$. The upper plate's free charge is $q=\varepsilon AE$. Differentiating gives
+**Worked example.** Measure $v_C$ from the upper plate to the lower plate and point $i_C$ into the upper plate. If $v_C$ rises steadily by 1.20 V in 3.00 µs, a 5.0 nF capacitor draws
 
 $$
-i_{\rm gap}=\varepsilon A\frac{dE}{dt}
-=\frac{\varepsilon A}{d}\frac{dv}{dt}
-=C\frac{dv}{dt}.
+i_C=C\frac{\Delta v_C}{\Delta t}
+=(5.0\,\mathrm{nF})\frac{1.20\,\mathrm V}{3.00\,\mathrm{µs}}
+=+2.0\,\mathrm{mA}.
 $$
 
-**Worked example.** A 5.0 nF capacitor's voltage rises by 1.20 V in 3.00 µs at a constant rate. Its current referenced into the upper plate is $+2.0$ mA. A lead cross-section carries 2.0 mA of conduction current and a gap cross-section accounts for 2.0 mA of displacement current. These are two descriptions of the **same branch current**, measured at different places. The upper plate gains $2.0\,\mathrm{mA}\times3.00\,\mathrm{µs}=6.0$ nC. If the voltage then holds steady, the field remains and its rate of change falls to zero, so the ideal ammeter reads zero. A falling positive voltage gives a negative current on the same arrow.
+Both meters read +2.0 mA in the downward direction. When the voltage holds steady, the field stops changing and both meters read zero.
 
 ### Capacitor voltage cannot jump instantaneously
 
@@ -160,7 +160,7 @@ For a circuit that settles to DC after switching, take the long-time limit separ
 
 **Figure 6.7.** Read across each row. At the switching instant, use the stored capacitor voltage or inductor current with its original reference to solve the new circuit. For a settled DC state, use an open for the capacitor and a wire for the inductor.
 
-In an ideal mathematical model, an instantaneous voltage jump $\Delta v_C$ would require a current impulse with area $C\Delta v_C$. An instantaneous current jump $\Delta i_L$ would require a voltage impulse with area $L\Delta i_L$. The ordinary finite sources and pulses in these worked examples preserve continuity.
+**Optional enrichment.** An instantaneous jump in capacitor voltage would require an ideal current impulse. A jump in inductor current would require an ideal voltage impulse.
 
 | Element | State carried through an ordinary switch | Slope after switching | DC steady-state condition | Stored energy |
 |---|---|---|---|---|

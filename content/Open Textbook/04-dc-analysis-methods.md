@@ -74,7 +74,7 @@ A **planar circuit** admits at least one drawing in which branches meet only at 
 
 **A crossing that can be removed.** Follow A–B–C–D–A in the first drawing. In the second, B and C have moved on the page, but the list of branch endpoints is identical. The four branches enclose one mesh. Either drawing represents the same planar circuit.
 
-**A crossing that cannot be removed.** On the right, each of A, B, and C connects separately to each of X, Y, and Z. There are six nodes and nine branches. To see why redrawing cannot fix this one, suppose it were planar. Euler's counting rule for a connected planar drawing would give $2-6+9=5$ regions, including the outside. Each trip around a region must alternate left and right node sets. In this network it takes at least four branches to get back to the start. Five boundaries would therefore need at least 20 branch sides. Nine branches offer just 18 sides, even counting each twice. Use node voltages for this network. KCL at its nodes works with exactly the connections you can trace.
+**A crossing that cannot be removed.** In the right panel, each of A, B, and C connects to all three nodes X, Y, and Z. No redraw can remove every crossing while keeping those connections. This circuit is **nonplanar**, so use the node-voltage method. At A, for example, include the three branches to X, Y, and Z in your KCL equation.
 
 ### Node-voltage method
 

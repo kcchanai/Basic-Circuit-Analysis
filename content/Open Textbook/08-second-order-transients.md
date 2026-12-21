@@ -54,16 +54,18 @@ $$
 y''+2\alpha y'+\omega_0^2 y=0,\qquad \omega_0=\frac{1}{\sqrt{LC}}.
 $$
 
-The undamped angular frequency $\omega_0$ is expressed in radians per second. The damping coefficient $\alpha$ is expressed in inverse seconds. Trying $y=e^{st}$ turns the derivatives into factors of $s$, giving the characteristic roots $s_{1,2}=-\alpha\pm\sqrt{\alpha^2-\omega_0^2}$. The ratio $\zeta=\alpha/\omega_0$ is the dimensionless damping ratio.
+The undamped angular frequency $\omega_0$ is measured in radians per second. The damping coefficient $\alpha$ is measured in inverse seconds. Compare them to predict the waveform.
 
-**Read the primes aloud.** $y'$ means the slope of $y$ versus time. $y''$ tells how that slope is changing. Try $y=e^{st}$, whose first and second derivatives are $se^{st}$ and $s^2e^{st}$. Every term contains $e^{st}$, so dividing it out leaves $s^2+2\alpha s+\omega_0^2=0$. Solving this ordinary quadratic gives the two roots. They tell you the possible shapes of the motion. The starting height and slope determine how much of each shape appears.
+**Read the primes aloud.** $y'$ is the slope of $y$ versus time. $y''$ tells how that slope changes. Try $y=e^{st}$. Its derivatives are $se^{st}$ and $s^2e^{st}$. Divide out $e^{st}$ to get $s^2+2\alpha s+\omega_0^2=0$. The roots $s_{1,2}=-\alpha\pm\sqrt{\alpha^2-\omega_0^2}$ determine the waveform’s shape. The starting value and slope set the coefficients.
 
 | Connection | Damping coefficient | Critical resistance | Direction of increased damping for fixed L and C |
 |---|---|---|---|
 | Series RLC | $\alpha=R/(2L)$ | $2\sqrt{L/C}$ | Increase R |
 | Parallel RLC | $\alpha=1/(2RC)$ | $\tfrac12\sqrt{L/C}$ | Decrease R |
 
-For a given series current the resistor removes power $Ri^2$. For a given parallel voltage it removes $v^2/R$. The complementary resistance trends in the table reflect these two different ways of dissipating energy.
+Increasing $R$ increases the power $Ri^2$ dissipated at a given series current. Decreasing $R$ increases the power $v^2/R$ dissipated at a given parallel voltage.
+
+**Optional enrichment.** The dimensionless damping ratio is $\zeta=\alpha/\omega_0$.
 
 In the underdamped case two time scales appear in the same measurement. The separation of successive **same-polarity** peaks is the damped period $T_d=2\pi/\omega_d$. The envelope scales the distance from the final level by $e^{-\alpha T_d}$ each cycle. A large $\alpha T_d$ can make the next peak hard to see even when the roots are complex. Subtract the final level before comparing peak heights in a step response.
 
