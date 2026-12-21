@@ -66,7 +66,7 @@ export function weeklyPlan(lab, chapters, relative, esc) {
       actions.push(action("Review only.", `No new chapter or video. Review ${w.scope}. Use ${reading} for the lab topics. Try the ungraded Exam ${midterm} sample problem in Lamakū before revealing its solution.`));
     } else {
       actions.push(action("Watch and read.", `Start with the first Circuit Break story or its transcript. Pause and predict the outcome. Read the sections under ${reading} and use the other listed stories as you go. Each story counts once. Save other sections for later.
-        <ul class="week-stories">${stories}</ul>${n === 3 ? `<p>${w.extra}</p>` : ""}${n === 14 ? '<p>Also review the <a href="https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/">sinusoidal steady-state and impedance notes</a> for Week 15.</p>' : ""}`));
+        <ul class="week-stories">${stories}</ul>${n === 3 ? `<p>${w.extra}</p>` : ""}`));
     }
     actions.push(pat);
     actions.push(action("Test your prediction in LTspice.", `Get the ${link("#starter-files", "starter files")}, follow ${section("part-a--", "Part A")} and draw ${section("part-b--", "Part B")} from scratch. ${esc(w.lab)}`));

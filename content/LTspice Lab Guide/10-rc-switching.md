@@ -1,8 +1,8 @@
 # Week 10 · What stays continuous at a capacitor?
 
-**What you should be able to do.** Recognize continuous capacitor voltage and compare two filters by rise time, attenuation and stored energy.
+**What you should be able to do.** Explain why capacitor voltage stays continuous, measure an RC time constant and compare stored energy for two capacitors.
 
-**Hawaiʻi school monitoring station.** A capacitor filters a voltage before the station records it. A stronger low-pass filter can suppress interference, but the next sample may arrive before the output has responded to a real change. Use the same pulse for two capacitor values to choose which trade-off suits the school.
+**Hawaiʻi school monitoring station.** A sensor must follow a real temperature change without reacting too strongly to a brief voltage pulse. Compare two capacitors in the same circuit. Which one would you choose for the school?
 
 Allow about **30 minutes** after studying. Use 4 minutes for A, 11 for B, 10 for the note and 5 for the PDF and upload. [Open the report template](#pdf-lab-report) first. Fill it in as you go. [Writing options](pdf-lab-report-guide.md#choose-how-to-write-your-report)
 
@@ -23,8 +23,6 @@ Bloom’s revised taxonomy groups learning goals by how much thinking they requi
 - Chapter 6 · [Capacitors and electric-field energy](../Open%20Textbook/06-energy-storage-and-coupling.md#capacitors-and-electric-field-energy), [Capacitor voltage cannot jump instantaneously](../Open%20Textbook/06-energy-storage-and-coupling.md#capacitor-voltage-cannot-jump-instantaneously).
 - Chapter 7 · [First-order RC and RL circuits](../Open%20Textbook/07-first-order-transients.md#first-order-rc-and-rl-circuits), [RC natural response](../Open%20Textbook/07-first-order-transients.md#rc-natural-response), [RC step response](../Open%20Textbook/07-first-order-transients.md#rc-step-response), [Measure the time constant on the voltage trace](../Open%20Textbook/07-first-order-transients.md#measure-the-time-constant-on-the-voltage-trace).
 - Chapter 1 · [Work with a waveform](../Open%20Textbook/01-circuit-variables.md#work-with-a-waveform).
-
-- For the design note, review the Laplace step response and the first-order filter’s frequency response. [MIT OpenCourseWare step and impulse response](https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iii-fourier-series-and-laplace-transform/unit-step-and-unit-impulse-response/) · [MIT circuits lecture notes on filters and frequency response](https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/)
 
 ## Starter files
 
@@ -61,12 +59,12 @@ Choose **File → New Schematic** and save the blank sheet as **w10-build.asc** 
 
 ## Sustainability design note on energy and response time
 
-Choose one target before comparing. Does this channel need to reach 63.2% **within 6 ms** or pass **at most 70%** of a 20 Hz disturbance? The plan uses 470 nF. The alternative uses 940 nF. Reuse Part B.
+Choose a priority. Should the station reach 2.53 V **within 6 ms** after a 4 V step, or should its voltage change as little as possible during a **1 ms pulse**? Compare the planned 470 nF capacitor with 940 nF. Reuse your Part B traces.
 
-**Model one rising edge.** Set time zero at the start of the ideal step. The capacitor starts empty. Current into A is positive, so $(v_i-v_o)/R-C\,dv_o/dt=0$. In the Laplace transform, the derivative becomes $sV_o$. Rearrange $V_i-(1+sRC)V_o=0$ to get $H(s)=V_o/V_i=1/(1+sRC)$. For a 4 V step, $4H(s)/s=4/s-4/(s+1/\tau)$. The two terms give a constant and a decaying exponential. Show the rearrangement and fill in the model line once.
+**Model one rising edge.** Start the clock at the rising edge. The capacitor starts at 0 V and approaches 4 V. From Chapter 7, $v_C(t)=4(1-e^{-t/\tau})$ V with $\tau=RC$. At one time constant, the voltage has risen about 63.2% of the way to 4 V. That is why the cursor target is 2.53 V.
 
 1. **Time.** With 10 kΩ, multiply C in nF by 0.010 to get predicted $\tau$ in ms. Compare with the elapsed times you measured.
-2. **Filtering.** Put $s=j2\pi f$ in the model. At 20 Hz the percentage passed is $100/\sqrt{1+(2\pi\cdot20\cdot\tau)^2}$. Use $\tau$ in **seconds** here. A lower percentage suppresses more noise.
+2. **Brief pulse.** Read each rising trace 1 ms after the edge, at 2 ms on the simulation clock. A 1 ms pulse would end here. Which capacitor would have changed voltage less? Use the same two runs.
 3. **Energy.** At 2.00 V, $E_C=CV^2/2$. Multiply C in nF by 0.002 for µJ at this voltage. This is stored energy at one instant. Daily battery use would require a measurement of supply power over time.
 
 **Grading.** Put this note in the same lab PDF. It is worth 5% of your course grade. Earn one point each for a criterion, measured evidence, a calculated comparison with units, a trade-off and a justified recommendation.
@@ -79,11 +77,10 @@ Choose one target before comparing. Does this channel need to reach 63.2% **with
 Name ___    Date ___    Lab 10 · What stays continuous at a capacitor?
 [My labeled Part B schematic]
 A   Current sign after rise ___ and fall ___. Voltage stayed ___.
-B   Vi − (1 + sRC)Vo = 0 gives H(s) = ___.
-4H(s)/s = 4/s − ___ gives step voltage 4(1 − exp(−t/___)) V.
-Capacitance   Predicted τ    Measured τ    Passed at 20 Hz    Energy at 2 V
-470 nF        ___ ms         ___ ms         ___ %              ___ µJ
-940 nF        ___ ms         ___ ms         ___ %              ___ µJ
+B   At 2 ms on the clock, the smaller voltage was ___ V with ___ nF.
+Capacitance   Predicted τ    Measured τ    Energy at 2 V
+470 nF        ___ ms         ___ ms         ___ µJ
+940 nF        ___ ms         ___ ms         ___ µJ
 I chose a target of ___ and predicted ___.
 I recommend ___ because I measured ___ and calculated ___.
 The trade-off is ___. To check it at the school I would ___.

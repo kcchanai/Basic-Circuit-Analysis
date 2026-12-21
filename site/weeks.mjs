@@ -74,7 +74,7 @@ export const weeks = [
     films: ["switching-snapshots", "slope-current", "frozen-switch", "impatient-robot", "energy-deposit"],
     focus: "RC rise, decay and time constants",
     question: "Give me an RC step with a nonzero starting voltage. How do I find the voltage after one time constant?",
-    lab: "Trace both pulse edges. Compare the 470 nF and 940 nF filters at 20 Hz, then check timing and stored energy. Use the linked Laplace and filter notes.",
+    lab: "Trace both pulse edges. Compare the time to reach 2.53 V and the energy stored at 2.00 V for 470 nF and 940 nF.",
     note: "energy and response time",
   },
   {
@@ -109,7 +109,7 @@ export const weeks = [
     films: ["damping-dial", "one-volt-dash"],
     focus: "damping in series and parallel RLC circuits",
     question: "If I increase resistance, will the series and parallel circuits both ring less? Let me justify each prediction from its roots.",
-    lab: "Match the four responses. Sweep the parallel resistance, compare settling and resistor loss over 4 ms, then find resonance using the impedance notes.",
+    lab: "Match the four responses. Sweep the parallel resistance and use settling time and the energy lost in the first 4 ms to choose a resistor.",
     note: "damping and loss",
   },
   {

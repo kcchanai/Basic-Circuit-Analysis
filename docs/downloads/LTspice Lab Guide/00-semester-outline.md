@@ -16,7 +16,7 @@ Bloom’s revised taxonomy is a framework for organizing educational goals and l
 
 **Weeks 1, 7 and 12 use a one-page report.** Plan about 20 minutes including the PDF and upload after setup. Week 1 gives you time to get LTspice running, even if you register after classes begin. In Weeks 7 and 12, a short review lab leaves time to study for each midterm.
 
-**One design case across Weeks 1–15.** A Hawaiʻi school wants a battery-powered station that can track heat at two locations. Your circuits model individual parts of that station. Each week starts with a question the school team could answer using that lab’s measurements. Three short design notes go in their regular lab PDFs, each worth 5% of the course grade. In [Week 3](03-loaded-divider.md#sustainability-design-note-on-standby-power), weigh standby energy against sensor accuracy. In [Week 10](10-rc-switching.md#sustainability-design-note-on-energy-and-response-time), weigh filtering against response time. In [Week 15](15-damping-and-roots.md#sustainability-design-note--damping-and-loss), weigh settling time against resistor heating. In Week 16, use the Aladdin workbook to make a recommendation at the scale of a house.
+**One design case across Weeks 1–15.** A Hawaiʻi school wants a battery-powered station that can track heat at two locations. Your circuits model individual parts of that station. Each week starts with a question the school team could answer using that lab’s measurements. Three short design notes go in their regular lab PDFs, each worth 5% of the course grade. In [Week 3](03-loaded-divider.md#sustainability-design-note-on-standby-power), weigh standby energy against sensor accuracy. In [Week 10](10-rc-switching.md#sustainability-design-note-on-energy-and-response-time), compare charging time and stored energy. In [Week 15](15-damping-and-roots.md#sustainability-design-note--damping-and-loss), weigh settling time against resistor heating. In Week 16, use the Aladdin workbook to make a recommendation at the scale of a house.
 
 **What difference could your advice make?** In Engineering for One Planet (EOP), consider who benefits from a design, who pays and which requirements must still be met. Start with the short Circuit Break lesson in your weekly guide or use its transcript. Predict a result, test it and use the measurement to decide whether you would change your advice. In the Week 3 Handprint activity, compare your recommendation with the school’s existing plan. Use that same reasoning in Weeks 10 and 15 and in the homeowner’s Week 16 workbook. No separate video reports are due.
 
@@ -84,7 +84,7 @@ Spring recess is March 15–19. No new lab or practice is assigned during the br
 
 ### Week 10 · [Follow a capacitor through both edges of a pulse](10-rc-switching.md)
 
-**Due Sunday, March 28 at 11:55 p.m. HST.** Trace both pulse edges. Compare the 470 nF and 940 nF filters at 20 Hz, then check timing and stored energy. Use the linked Laplace and filter notes.
+**Due Sunday, March 28 at 11:55 p.m. HST.** Trace both pulse edges. Compare the time to reach 2.53 V and the energy stored at 2.00 V for 470 nF and 940 nF.
 
 ### Week 11 · [Where does the coil’s energy go when the drive turns off?](11-rl-switching.md)
 
@@ -106,7 +106,7 @@ Spring recess is March 15–19. No new lab or practice is assigned during the br
 
 ### Week 15 · [Does adding resistance always suppress ringing?](15-damping-and-roots.md)
 
-**Due Sunday, May 2 at 11:55 p.m. HST.** Match the four responses. Sweep the parallel resistance, compare settling and resistor loss over 4 ms, then find resonance using the impedance notes.
+**Due Sunday, May 2 at 11:55 p.m. HST.** Match the four responses. Sweep the parallel resistance and use settling time and the energy lost in the first 4 ms to choose a resistor.
 
 **Optional bonus.** If you choose the Course Evaluation Survey, submit its screenshot separately by May 5 at 11:59 p.m. HST.
 

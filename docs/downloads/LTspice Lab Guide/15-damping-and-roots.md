@@ -21,7 +21,6 @@ Bloom’s revised taxonomy groups learning goals by how much thinking they requi
 ## Read first
 
 - Chapter 8 · [Predict the waveform from the roots](../Open%20Textbook/08-second-order-transients.md#predict-the-waveform-from-the-roots), [What changes when only the series resistance changes?](../Open%20Textbook/08-second-order-transients.md#what-changes-when-only-the-series-resistance-changes), [Estimate frequency and damping from two peaks](../Open%20Textbook/08-second-order-transients.md#estimate-frequency-and-damping-from-two-peaks), [Compare the four worked responses](../Open%20Textbook/08-second-order-transients.md#compare-the-four-worked-responses), [Choose parallel RLC damping](../Open%20Textbook/08-second-order-transients.md#choose-parallel-rlc-damping-from-a-performance-requirement), [Choose R, L and C for a target response](../Open%20Textbook/08-second-order-transients.md#choose-r-l-and-c-for-a-target-response).
-- For the design note, use the syllabus reading on sinusoidal steady state and impedance. [MIT OpenCourseWare lecture notes](https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/)
 
 ## Starter files
 
@@ -88,7 +87,6 @@ Choose two resistances from the same run. For a quick comparison use **20 Ω** a
 
 1. **Read the log.** Multiply **tSet** in seconds by 1,000 for ms. This is the last crossing into the 2% band, 11.76 to 12.24 mA. Check that the trace stays in the band. Multiply **Eheat** in joules by 1,000,000 for µJ. The command integrated $V_A^2/R$ over the first 4 ms. For example, `3.8e-6` J is 3.8 µJ.
 2. **Compare.** Subtract alternative heat from planned heat. A negative result means the alternative loses more energy during startup. Use both the timing and loss to decide. To extend the result to a whole day, what would you need to measure?
-3. **Find resonance once for both designs.** With sinusoidal drive, the parallel admittance is $Y=1/R+j(\omega C-1/(\omega L))$. At resonance the terms in parentheses cancel. Thus $\omega^2=1/(LC)$. Divide $\omega$ by $2\pi$ to get $f=1/(2\pi\sqrt{0.064\times0.000010})$ Hz. Only the real term $1/R$ changes between runs. Use the step traces for settling time.
 
 **Grading.** Put this note in the same lab PDF. It is worth 5% of your course grade. Earn one point each for a criterion, measured evidence, a calculated comparison with units, a trade-off and a justified recommendation.
 
@@ -103,7 +101,7 @@ A   A ___, B ___, C ___, D ___. Series ringing at ___ Ω.
 B   I predicted ___ Ω would ring. Classes at 20 / 40 / 80 Ω   ___ / ___ / ___.
 Plan 20 Ω     Settled ___ ms, heat by 4 ms ___ µJ
 Other 40 Ω    Settled ___ ms, heat by 4 ms ___ µJ
-Plan minus other ___ µJ. Resonance from ω² = ___ gives f = ___ Hz.
+Energy saved in the first 4 ms (plan minus alternative) ___ µJ.
 My priority was ___. I recommend ___ based on ___.
 The school gains ___ but gives up ___.
 Before claiming a daily saving I would measure ___.
