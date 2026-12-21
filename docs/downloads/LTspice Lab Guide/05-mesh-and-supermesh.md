@@ -54,7 +54,7 @@ Choose **File → New Schematic** and save the blank sheet as **w05-build.asc** 
 
 ## PDF lab report
 
-**One page is enough.** Use a second if the image or note needs space. Copy these lines into your document or write them by hand. Replace the bracketed line with **one screenshot** of your own Part B drawing. Show the labels and values. Explain the reading in the caption. If AI helped draft it, mention its role and one decision you made there.
+**One or two pages is enough.** Use more if needed for clarity. Copy these lines into your document or write them by hand. Replace the bracketed line with **one screenshot** of your own Part B drawing. Show the labels and values. Explain the reading in the caption. If AI helped draft it, mention its role and one decision you made there.
 
 ```text
 Name ___    Date ___    Lab 05 · What does a current probe read in a shared branch?

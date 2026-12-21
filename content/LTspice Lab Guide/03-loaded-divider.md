@@ -65,7 +65,7 @@ The **baseline** is the school’s planned 1.5 kΩ pair, even though you tested 
 
 ## PDF lab report
 
-**One page is enough.** Use a second if the image or note needs space. Copy these lines into your document or write them by hand. Replace the bracketed line with **one screenshot** of your own Part B drawing. Show the labels and values. The design note below serves as your caption. If AI helped draft it, mention its role and one decision you made there.
+**One or two pages is enough.** Use more if needed for clarity. Copy these lines into your document or write them by hand. Replace the bracketed line with **one screenshot** of your own Part B drawing. Show the labels and values. The design note below serves as your caption. If AI helped draft it, mention its role and one decision you made there.
 
 ```text
 Name ___    Date ___    Lab 03 · What happens when a sensor loads a divider?

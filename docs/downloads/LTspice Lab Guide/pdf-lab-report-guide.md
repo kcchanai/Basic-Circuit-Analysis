@@ -47,13 +47,13 @@ Save as `ECE211_Lab03_Lastname.pdf`, substituting your two-digit lab number and 
 
 ## Standard report
 
-One page is enough for Weeks 2–6, 8–11 and 13–15. Use a second page only if it improves readability. Include the Part A readings, your Part B prediction and measurements with units, and one caption that explains the evidence. The template lists everything to turn in. The two examples below illustrate useful captions. Additional plots and simulator logs are optional.
+One or two pages is enough. Use more if needed for clarity. Include the Part A readings, your Part B prediction and measurements with units, and one caption that explains the evidence. The template lists everything to turn in. The two examples below illustrate useful captions. Additional plots and simulator logs are optional.
 
 For Weeks **3, 10 and 15**, your design note serves as the caption in the same PDF. Give the target, your measured evidence, a calculated comparison with units, a trade-off and your recommendation. Each note is worth 5% of the course grade.
 
 ## One-page report
 
-Use **one page** for Weeks 1, 7 and 12. The first week leaves time for installation and registration. The two midterm weeks keep the review short so you can prepare for the exams. Use the same compact template supplied in each lab.
+Aim for **one page** in Weeks 1, 7 and 12. Use more if needed for clarity. The first week leaves time for installation and registration. The two midterm weeks keep the review short so you can prepare for the exams. Use the same compact template supplied in each lab.
 
 ## Week 16 Aladdin workbook
 

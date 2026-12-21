@@ -167,7 +167,7 @@ export function directory(kind, items) {
         .map((item) => {
           const description = book
             ? `<p>${esc(chapterDescriptions[item.number - 1])}</p>`
-            : `<p>${item.readChapters.length ? esc(item.readChapters.map((n) => "Ch. " + n).join(" · ")) : "Aladdin student workbook"}${isShortLab(item.number) ? ' <span class="short-label">One-page report</span>' : ""}</p>`;
+            : `<p>${item.readChapters.length ? esc(item.readChapters.map((n) => "Ch. " + n).join(" · ")) : "Aladdin student workbook"}${isShortLab(item.number) ? ' <span class="short-label">Short report</span>' : ""}</p>`;
           const when = book ? "" : `<p class="row-deadline">${dueSummary(item.number)}</p>`;
           const notice = !book && [2,9].includes(item.number) ? `<p class="week-event">${weeks[item.number].extra}</p>` : "";
           return `<li><a class="catalog-row" href="${relative(route, item.route)}"><span class="entry-number">${book ? "Chapter" : "Week"} ${String(item.number).padStart(2, "0")}</span><div><h3>${esc(item.title)}</h3>${description}${when}</div></a>${notice}</li>`;
@@ -374,7 +374,7 @@ export function reader(item, body, chapters, labs) {
     book ? chapterIndex : kind === "report" ? report : labIndex,
     `<div class="wrap read-head"><div class="crumb">${navLink(route, book ? chapterIndex : labIndex, book ? "Textbook" : "Weekly labs")}<span aria-hidden="true">/</span><span>${book || weekly ? prefix(item) : section}</span></div>
   <h1 id="${esc(item.headings[0].id)}">${esc(item.title)}</h1>
-  <div class="read-meta">${book || weekly ? `<span>${esc(unitOf(item).title)}</span>` : ""}${book ? `<span>Related weeks · ${related.map((l) => l.number).join(", ")}</span>` : ""}${weekly && isShortLab(item.number) ? "<span>One-page report</span>" : ""}</div>
+  <div class="read-meta">${book || weekly ? `<span>${esc(unitOf(item).title)}</span>` : ""}${book ? `<span>Related weeks · ${related.map((l) => l.number).join(", ")}</span>` : ""}${weekly && isShortLab(item.number) ? "<span>Short report</span>" : ""}</div>
   <nav class="reader-tools" aria-label="Page resources">${tools.join("")}</nav></div>${lessons.local.length > 1 ? `\n  <nav class="wrap chapter-videos" id="chapter-videos" aria-label="Chapter videos"><strong>Videos</strong>${lessons.local.map(v => `<a href="#video-${v.id}">${esc(v.short)} · ${v.runtime}</a>`).join("")}</nav>` : ""}
   <div class="wrap reader-layout"><aside class="reader-rail">
   <div class="desktop-contents"><p class="rail-title">On this page</p><nav aria-label="On this page">${tocLinks}</nav></div>

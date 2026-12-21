@@ -92,7 +92,7 @@ Choose two resistances from the same run. For a quick comparison use **20 Ω** a
 
 ## PDF lab report
 
-**One page is enough.** Use a second if the image or note needs space. Copy these lines into your document or write them by hand. Replace the bracketed line with **one screenshot** of your own Part B drawing. Show the labels and values. The design note below serves as your caption. If AI helped draft it, mention its role and one decision you made there.
+**One or two pages is enough.** Use more if needed for clarity. Copy these lines into your document or write them by hand. Replace the bracketed line with **one screenshot** of your own Part B drawing. Show the labels and values. The design note below serves as your caption. If AI helped draft it, mention its role and one decision you made there.
 
 ```text
 Name ___    Date ___    Lab 15 · Does adding resistance always suppress ringing?

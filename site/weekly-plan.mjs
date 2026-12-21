@@ -18,7 +18,7 @@ export function planIncludes(week, chapter) {
 export function dueSummary(n) {
   const w = weeks[n];
   if (n === 16) return `Workbook due ${deadline(n)}. Submissions close then.`;
-  const item = isShortLab(n) ? "One-page PDF due" : w.note ? "Lab PDF with design note due" : "Lab PDF due";
+  const item = isShortLab(n) ? "Short lab PDF due" : w.note ? "Lab PDF with design note due" : "Lab PDF due";
   return `${item} ${deadline(n)}.`;
 }
 
@@ -70,7 +70,7 @@ export function weeklyPlan(lab, chapters, relative, esc) {
     }
     actions.push(pat);
     actions.push(action("Test your prediction in LTspice.", `Get the ${link("#starter-files", "starter files")}, follow ${section("part-a--", "Part A")} and draw ${section("part-b--", "Part B")} from scratch. ${esc(w.lab)}`));
-    actions.push(action("Submit in Lamakū.", `Upload ${link("#pdf-lab-report", isShortLab(n) ? "a one-page PDF" : "one PDF report")} to Lab ${n}. ${w.note ? `Include the ${section("sustainability-design-note", w.note + " design note")} in that PDF. ` : ""}Confirm submission.${midterm ? ` Do this before you start Exam ${midterm}.` : ""}`));
+    actions.push(action("Submit in Lamakū.", `Upload ${link("#pdf-lab-report", isShortLab(n) ? "one short PDF" : "one PDF report")} to Lab ${n}. ${w.note ? `Include the ${section("sustainability-design-note", w.note + " design note")} in that PDF. ` : ""}Confirm submission.${midterm ? ` Do this before you start Exam ${midterm}.` : ""}`));
     if (midterm) actions.push(action(`Take Exam ${midterm}.`, `Friday, ${w.due}, 6 a.m. to 11:59 p.m. HST. Use Honorlock and enter answers directly in Lamakū. Close PAT before the exam. No AI assistance is allowed.`));
   }
   const extras = [
